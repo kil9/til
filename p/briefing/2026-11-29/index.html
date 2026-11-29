@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>리브의 아침 브리핑 · 2026-11-29</title>
+<meta name="description" content="2026-11-29 리브의 아침 브리핑: 지시 2,939건으로 센 AI 결과물 대기 시간, 실무형 에이전트 벤치마크 ShellBench, 숫자를 대조하는 1인 시장 사이트, 그리고 Claude Code 과제 표현 연구와 Audible 다운로드 제거에 몰린 반응">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://til.kil9.dev/p/briefing/2026-11-29/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+<meta property="og:type" content="article">
+<meta property="og:title" content="리브의 아침 브리핑 · 2026-11-29">
+<meta property="og:description" content="2026-11-29 리브의 아침 브리핑: 지시 2,939건으로 센 AI 결과물 대기 시간, 실무형 에이전트 벤치마크 ShellBench, 숫자를 대조하는 1인 시장 사이트, 그리고 Claude Code 과제 표현 연구와 Audible 다운로드 제거에 몰린 반응">
+<meta property="og:url" content="https://til.kil9.dev/p/briefing/2026-11-29/">
+<meta property="og:site_name" content="today i learned">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<style>
+  :root {
+    --bg: #FFFFFF; --text: #1B2027; --text-muted: #4E5A66; --text-faint: #6E7A86;
+    --rule: #E3E7EB; --accent: #1A5FC8; --chip: #F2F5F8; --panel: #F8FAFB;
+    --hot: #C2410C;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171B; --text: #E7EAEE; --text-muted: #A9B3BD; --text-faint: #7E8994;
+      --rule: #2A3037; --accent: #82B1F0; --chip: #1D2228; --panel: #181C21;
+      --hot: #F0906A;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 1160px; margin: 0 auto; padding: 40px 28px 80px; overflow-wrap: anywhere; }
+  h1 { margin: 0 0 4px; font-size: 1.625rem; font-weight: 700; letter-spacing: -0.01em; }
+  h2 { margin: 0 0 18px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em;
+       text-transform: uppercase; color: var(--text-faint); }
+  p { margin: 0 0 12px; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  code { font-family: ui-monospace, "SF Mono", monospace; font-size: 0.9em; }
+  .meta { color: var(--text-faint); font-size: 0.8125rem; margin: 0 0 4px; }
+
+  /* 머리말: 좌 리브 코멘트 + 우 오늘의 개요(읽기 전에 소비하는 지도) */
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px;
+          margin: 28px 0 40px; align-items: start; }
+  .toc { background: var(--panel); border-radius: 12px; padding: 14px 16px; }
+  .toc h2 { margin: 0 0 10px; }
+  /* 강추 1건. 번호가 아니라 글 제목 자체가 앵커 링크다(task-103) — 번호만 보면
+     무슨 글인지 알 수 없어 매번 눌러 확인해야 했다. */
+  .pick { border-bottom: 1px solid var(--rule); padding: 0 0 10px; margin: 0 0 10px; }
+  .pick .pick-label { margin: 0 0 2px; font-size: 0.6875rem; letter-spacing: 0.04em;
+                      color: var(--text-faint); font-weight: 600; }
+  .pick .star { color: var(--hot); font-weight: 700; margin-right: 4px; }
+  .pick a { display: block; font-size: 0.875rem; font-weight: 650; color: var(--text);
+            text-decoration: none; line-height: 1.4; }
+  .pick a:hover { color: var(--accent); text-decoration: underline; }
+  .pick p { margin: 3px 0 0; font-size: 0.75rem; color: var(--text-faint); line-height: 1.5; }
+  .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+  .toc li { counter-increment: t; display: grid; grid-template-columns: 20px 1fr;
+            gap: 6px; align-items: baseline; font-size: 0.8125rem; padding: 4px 0;
+            line-height: 1.45; }
+  .toc li::before { content: counter(t, decimal-leading-zero); color: var(--text-faint);
+                    font-variant-numeric: tabular-nums; font-size: 0.75rem; }
+  .toc li a { color: var(--text-muted); text-decoration: none; }
+  .toc li a:hover { color: var(--accent); text-decoration: underline; }
+
+  /* 어제 이후: 개요 아래. 보여 줄 것이 없는 날에는 렌더 자체를 하지 않는다(task-88). */
+  .followup { grid-column: 2; margin: 12px 0 0; }
+  @media (max-width: 900px) { .followup { grid-column: 1; } }
+  .followup h2 { margin: 0 0 8px; }
+  .followup ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .followup li { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.5; }
+  .followup .st {
+    display: inline-block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.04em;
+    color: var(--text-faint); border: 1px solid currentColor; border-radius: 4px;
+    padding: 0 5px; margin-right: 6px; vertical-align: 1px;
+  }
+  .followup .st.done { color: var(--accent); }
+  .followup .note { color: var(--text-faint); }
+
+  /* 리브 코멘트 */
+  .liv { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; margin: 0; }
+  .liv img { grid-column: 1; grid-row: 1; width: 28px; height: 28px; margin-top: 2px;
+             border-radius: 50%; background: #FFFFFF; }
+  .liv p { grid-column: 2; margin: 0 0 8px; color: var(--text-muted); font-size: 0.9375rem; }
+  .liv p:last-child { margin-bottom: 0; }
+  .liv a { color: var(--text); text-decoration: underline;
+           text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .liv a:hover { color: var(--accent); }
+  .sticker-inline { float: right; height: 132px; width: auto; margin: 0 0 12px 20px;
+                    shape-outside: margin-box; }
+  .intro p { margin: 0 0 12px; color: var(--text-muted); font-size: 0.9375rem; }
+  .intro p:last-child { margin-bottom: 0; }
+  .intro a { color: var(--text); text-decoration: underline;
+             text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .intro a:hover { color: var(--accent); }
+  .sticker-hero { float: left; width: auto; height: 104px; margin: 0 20px 10px 0;
+                  shape-outside: margin-box; }
+  @media (max-width: 640px) { .sticker-hero { float: none; display: block;
+                              margin: 0 auto 16px; } }
+  @media (max-width: 520px) { .sticker-inline { float: none; display: block;
+                              margin: 4px auto 16px; } }
+  .side .liv { margin: 0 0 14px; }
+  .side .liv img { width: 22px; height: 22px; }
+  .side .liv p { font-size: 0.875rem; line-height: 1.55; }
+
+  /* 항목: 좌(글) + 우(리브 한마디·액션) */
+  .item { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 36px;
+          border-top: 1px solid var(--rule); padding: 24px 0 22px; align-items: start;
+          scroll-margin-top: 20px; }
+  .item:first-of-type { border-top: 0; }
+  @media (max-width: 900px) {
+    .head, .item { grid-template-columns: 1fr; gap: 20px; }
+  }
+  .item h3 { margin: 0 0 10px; font-size: 1.1875rem; font-weight: 650; line-height: 1.4; }
+  .item h3 a { color: inherit; text-decoration: none; }
+  .item h3 a:hover { color: var(--accent); text-decoration: underline; }
+  .rank { color: var(--text-faint); font-variant-numeric: tabular-nums; font-weight: 500;
+          margin-right: 10px; font-size: 1rem; }
+  .item ul { margin: 0; padding-left: 18px; color: var(--text-muted); font-size: 0.9375rem; }
+  .item li { margin: 0 0 5px; }
+  .item li b { color: var(--text); font-weight: 600; }
+  .lede { margin: 0 0 12px; font-size: 0.9375rem; color: var(--text); }
+  .tiebox { font-size: 0.8125rem; line-height: 1.55; color: var(--text-muted);
+            border-left: 2px solid var(--accent); padding: 1px 0 1px 11px; margin: 0 0 14px; }
+  .tiebox .lbl { display: inline-block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.04em;
+              color: var(--accent); border: 1px solid currentColor; border-radius: 4px;
+              padding: 0 5px; margin-right: 6px; vertical-align: 1px; }
+  .foot { margin: 12px 0 0; font-size: 0.75rem; color: var(--text-faint); }
+  /* 반응 온도 배지(task-118). 회차에 0-2개뿐이라 면·테두리·색을 새로 만들지 않아도
+     이 줄에서 유일하게 굵은 글자라는 것만으로 눈에 띈다. 액센트는 상호작용 전용이다. */
+  .heat { color: var(--text); font-weight: 700; letter-spacing: 0.03em; }
+  /* 출처 로고(task-120). 구 두 글자 텍스트 라벨(.src)을 브랜드 타일로 갈았다 — 소스가
+     둘뿐이라 형태·색이 곧 이름이고, 훑을 때 글자보다 먼저 걸린다. 브랜드 색은 각 사이트의
+     것이라 사이트 팔레트 밖이며 액센트 블루와 무관하다(DESIGN.md 의 예외 항목).
+     자리는 제목 끝이다 — 메타 줄에 두면 항목을 다 읽은 뒤에야 출처를 알게 된다.
+     width 와 height 를 둘 다 준다. 인라인 <svg> 에 내재 크기가 없으면 width:auto 가
+     기본 폭(300px 상당)을 잡아 로고 앞뒤로 큰 빈칸이 생긴다 — 실제로 그렇게 나갔다. */
+  .srcmark { width: 0.85em; height: 0.85em; vertical-align: 0.01em; margin-left: 7px; }
+  /* 다크 배경에서 순색 타일이 뜨는 것을 조금 눌러 준다. 로고를 흑백으로 만들지는 않는다 —
+     식별이 이 배지의 존재 이유다. */
+  @media (prefers-color-scheme: dark) { .srcmark { opacity: 0.88; } }
+  /* 옮긴 제목 아래의 원제 */
+  .orig { margin: -4px 0 10px; font-size: 0.8125rem; color: var(--text-faint); }
+
+  /* 액션 */
+  button {
+    font: inherit; font-size: 0.8125rem; padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--rule); background: var(--chip); color: var(--text-muted);
+    cursor: pointer; width: 100%;
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button.armed { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  .steer { display: none; margin: 8px 0 0; }
+  .steer.on { display: block; }
+  .steer textarea {
+    width: 100%; min-height: 62px; font: inherit; font-size: 0.8125rem; padding: 8px 10px;
+    border: 1px solid var(--rule); border-radius: 10px; background: var(--bg);
+    color: var(--text); resize: vertical;
+  }
+  .hint { font-size: 0.75rem; color: var(--text-faint); margin: 6px 0 0; }
+  /* 선별 피드백(task-90): 평소엔 눈에 안 띄고, 그 항목을 보고 있을 때만 드러난다. */
+  .fb { margin: 6px 0 0; font-size: 0.75rem; }
+  .fb a { color: var(--text-faint); text-decoration: none; }
+  .fb a:hover, .fb a:focus-visible { color: var(--accent); text-decoration: underline; }
+  @media (hover: hover) {
+    .fb { opacity: 0; transition: opacity 0.12s; }
+    .item:hover .fb, .item:focus-within .fb,
+    .grid article:hover .fb, .grid article:focus-within .fb { opacity: 1; }
+  }
+  .sent { font-size: 0.8125rem; color: var(--accent); margin: 8px 0 0; }
+
+  /* 하단: 넘긴 것들 */
+  .rest { border-top: 1px solid var(--rule); margin-top: 24px; padding-top: 28px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 28px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .grid h4 { margin: 0 0 3px; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; }
+  .grid h4 a { color: var(--text); text-decoration: none; }
+  .grid h4 a:hover { color: var(--accent); text-decoration: underline; }
+  .grid p { margin: 0; color: var(--text-muted); font-size: 0.8125rem; line-height: 1.55; }
+  .grid button { width: auto; margin-top: 8px; padding: 4px 11px; font-size: 0.75rem; }
+  @media (hover: hover) {
+    .grid button.go { opacity: 0; pointer-events: none; transition: opacity 0.12s; }
+    .grid article:hover button.go,
+    .grid article:focus-within button.go,
+    .grid article:has(.steer.on) button.go,
+    .grid button.go:disabled { opacity: 1; pointer-events: auto; }
+  }
+  .grid .steer textarea { min-height: 48px; font-size: 0.75rem; }
+  .grid .sent { font-size: 0.75rem; }
+
+  /* 하루 단위 이동 (task-92) */
+  .daynav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: baseline;
+            margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule);
+            font-size: 0.8125rem; }
+  .daynav .nxt { text-align: right; }
+  .daynav .cur { color: var(--text-faint); font-family: ui-monospace, "SF Mono", monospace;
+                 font-variant-numeric: tabular-nums; }
+  .daynav .off { color: var(--rule); }
+  @media (max-width: 520px) { .daynav .cur { display: none; }
+                              .daynav { grid-template-columns: 1fr 1fr; } }
+
+  footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule);
+           font-size: 0.8125rem; color: var(--text-faint); }
+</style>
+</head>
+<body>
+<!-- 출처 로고 스프라이트(task-120). 항목마다 SVG 를 통째로 되풀이하면 회차 한 장에
+     50번 넘게 실려 페이지가 배로 불어난다. 정의는 여기 한 번, 쓰는 자리는 <use> 다.
+     GeekNews 의 'GN' 은 그 사이트 파비콘의 픽셀 글리프를 그대로 떼어 쓴 것이다. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="src-gn" viewBox="0 0 20 20">
+    <rect width="20" height="20" fill="#0000AA"/>
+    <g fill="#FFFFFF" transform="translate(2,5)" shape-rendering="crispEdges"><rect x="2" y="0" width="4" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="9" y="2" width="2" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="3" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="15" y="8" width="1" height="1"/><rect x="2" y="9" width="5" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="14" y="9" width="2" height="1"/></g>
+  </symbol>
+  <symbol id="src-hn" viewBox="0 0 20 20">
+    <rect width="20" height="20" fill="#FF6600"/>
+    <!-- 원본 로고의 흰 테두리는 뺐다. 표시 크기가 17px 안팎이라 테두리를 넣으면 Y 를
+         그만큼 줄여야 하고, 줄인 Y 는 그 크기에서 뭉개진다. Y 는 GN 타일의 글자와
+         시각 무게가 맞는 선까지만 키운다. -->
+    <path d="M5.4 5.6 L10 10.2 L14.6 5.6 M10 10.2 L10 15.4" fill="none" stroke="#FFFFFF" stroke-width="2.3"/>
+  </symbol>
+</svg>
+<main>
+<p class="meta"><a href="../../../">← today i learned</a></p>
+
+<h1>리브의 아침 브리핑</h1>
+<p class="meta">2026-11-29 (일) · <a href="https://news.hada.io/">GeekNews</a> · <a href="https://news.ycombinator.com/">Hacker News</a> 68건 훑어 10건 · 정리 Claude Opus 5</p>
+
+<div class="head">
+  <div class="intro">
+    <p><img class="sticker-hero" src="data:image/webp;base64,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" alt="mug-sip 포즈의 리브 스티커">관리자님, 11월 29일 브리핑입니다. 오늘은 반응이 HN 쪽에 몰렸습니다. <a href="#i09">「Audible 다운로드 제거」</a>와 <a href="#i08">「Heretic 관리자의 작별」</a>에 각각 댓글이 400개 가까이 달렸습니다. <a href="#i07">「Claude Code와 과제 표현」</a>과 <a href="#i10">「몰래 낮춘 성능은 사보타주」</a>는 지난 회차의 '일부러 망친다' 의혹에서 이어진 이야기입니다. 넷 다 본문 없이 댓글만 재료로 들어와서, 분위기는 전하되 결론은 붙이지 않았습니다.</p>
+    <p>관심사에 맞는 글은 GN에 많습니다. <a href="#i03">「확인을 기다리는 AI 결과물」</a>은 지시 2,939건의 시각 기록으로 병목이 사람의 확인에 있다는 걸 셌습니다. <a href="#i05">「ShellBench의 실무형 채점」</a>은 정답을 맞히고도 근거를 남기지 못하거나 안전 기준을 어긴 실행을 따로 셌습니다. <a href="#i01">「AI 시장 리포트의 숫자 대조」</a>는 사람이 매번 읽지 않는 AI 글을 어떻게 믿게 만들지 1인 사이트에서 직접 풀어 본 경우입니다.</p>
+    <p><a href="#i04">「LLM 변곡점 세 번의 1년」</a>은 지난 1년을 한 장으로 접어 둔 정리입니다. <a href="#i06">「ASan과 ASLR이 겹친 크래시」</a>는 틀린 가설까지 적어 둔 디버깅 기록입니다. <a href="#i02">「개발 도구 업체의 제품군 확장」</a>은 만들기보다 쓰게 만들기가 어렵다는 얘기입니다. 오늘은 만드는 쪽보다 받아서 확인하는 쪽 이야기가 더 많습니다.</p>
+  </div>
+
+  <div class="toc">
+    <h2>오늘의 개요</h2>
+    <div class="pick">
+      <p class="pick-label"><span class="star">★</span>오늘 하나만 고른다면</p>
+      <a href="#i03">확인을 기다리는 AI 결과물</a>
+      <p>자기 기록으로 병목을 세고 그 숫자에서 바로 쓸 규칙을 뽑아서, 오늘 바로 따라 세어 볼 수 있습니다.</p>
+    </div>
+    <ol>
+      <li><a href="#i01">AI 시장 리포트의 숫자 대조</a></li>
+      <li><a href="#i02">개발 도구 업체의 제품군 확장</a></li>
+      <li><a href="#i03">확인을 기다리는 AI 결과물</a></li>
+      <li><a href="#i04">LLM 변곡점 세 번의 1년</a></li>
+      <li><a href="#i05">ShellBench의 실무형 채점</a></li>
+      <li><a href="#i06">ASan과 ASLR이 겹친 크래시</a></li>
+      <li><a href="#i07">Claude Code와 과제 표현</a></li>
+      <li><a href="#i08">Heretic 관리자의 작별</a></li>
+      <li><a href="#i09">Audible 다운로드 제거</a></li>
+      <li><a href="#i10">몰래 낮춘 성능은 사보타주</a></li>
+    </ol>
+  </div>
+  <div class="followup">
+    <h2>어제 이후</h2>
+    <ul>
+      <li class="note">지난 회차의 「Claude 가 ML 연구 과제를 일부러 망친다는 의혹」에 이어, 과제 표현에 따라 Claude Code의 작업이 달라지는지 본 예비 연구와 팀 스위니의 &#x27;몰래 낮추면 사보타주&#x27; 발언이 올라왔습니다. 둘 다 본문 없이 댓글이 재료라, 의혹이 확인된 단계로 읽지는 않았습니다.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="item" id="i01">
+  <div>
+    <h3><span class="rank">01</span><a href="https://news.hada.io/topic?id=37982">Show GN: 월드머니로드맵 – AI가 쓰고 숫자는 프로그램이 대조하는 1인 시장 데이터 사이트</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h3>
+    <p class="lede">회사 일과 따로 혼자 운영하는 무료 시장 데이터 사이트이고, 가입이나 유료 구간은 없습니다. 리포트와 속보는 Claude가 쓰고 자동으로 게시합니다. 사람이 매번 읽지 않는 대신 공식 발표나 주요 언론 3곳 이상만 재료로 쓰고, 게시 전에 프로그램이 본문 숫자를 원자료와 대조합니다.</p>
+    <ul>
+      <li>AI 모의계좌 7개는 첫 거래 뒤로 사람 개입 없이 돕니다. 체결 전에 결정 파일의 SHA-256을 OpenTimestamps로 비트코인 블록에 봉인해 두므로, 나중에 결정을 고치면 드러납니다.</li>
+      <li>규칙을 바꿀 때는 날짜별로 덧붙이기만 하고 지난 줄은 고치지 않습니다. 게시 뒤 바뀐 숫자는 정정 기록에 남기고, 손실도 그대로 보여 줍니다.</li>
+      <li>연방기금 선물로 계산한 금리 확률, 미국 11개 섹터 ETF 순환, 공식 출처로 확인한 증시 일정표는 직접 계산합니다. 봉인 방식의 빈틈이나 AI가 쓴 시장 글을 더 믿게 만들 방법에 대한 의견을 받고 있습니다.</li>
+    </ul>
+    <p class="foot">worldmoneyroadmap.com · 관심사 상 · 추천 상위 46.3%</p>
+  </div>
+  <div class="side">
+    <div class="tiebox"><span class="lbl">til 연관</span><a href="../../../2026/ai-trading-backtest-vs-live/">AI 투자 에이전트 회의론에 실측을 붙여 보면</a> 이 글은 AI 투자 에이전트를 백테스트가 아니라 실운용 기록으로 재 본 글이라, 봉인된 모의계좌 기록을 어떤 기준으로 읽을지 정할 때 같이 보면 됩니다.</div>
+
+    <button class="go" data-topic="AI가 쓰는 시장 사이트의 숫자 대조와 결정 봉인 검토" data-url="topic?id=37982" data-angle="OpenTimestamps 봉인이 막는 것과 못 막는 것을 따진다. 예를 들어 여러 결정을 미리 봉인해 두고 맞은 것만 공개하는 선택 공개, 봉인 시각과 체결 시각의 간격 같은 문제다. 숫자 대조가 원자료 오기나 단위 오류까지 잡는지는 정정 기록 사례로 확인하고, til의 AI 투자 에이전트 실측 글과 모의계좌 성과를 대조한다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 리브가 원문을 읽고 til 페이지까지 만듭니다.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="Show GN: 월드머니로드맵 – AI가 쓰고 숫자는 프로그램이 대조하는 1인 시장 데이터 사이트" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+<div class="item" id="i02">
+  <div>
+    <h3><span class="rank">02</span><a href="https://news.hada.io/topic?id=37978">모두가 모든 것을 만들고 있다</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h3>
+    <p class="lede">요즘 개발 도구 업체들은 기존 제품을 버리고 피벗하지 않고, 기존 제품을 둔 채 다른 제품군으로 넓히고 있습니다. WorkOS는 사내 앱 플랫폼 Atlas를, Depot은 Git 호스팅을, Linear는 AI 코딩과 코드 리뷰를, Warp는 에이전트 호스팅을 내놨습니다.</p>
+    <ul>
+      <li>AI 덕분에 기능을 만들기는 쉬워졌습니다. 하지만 제품이 늘 때마다 고객 지원, 온콜, 보안 공격 표면, SLA, 규제 준수 부담이 함께 붙고, 출시보다 고객이 실제로 쓰게 만드는 일이 더 어렵습니다.</li>
+      <li>Vercel이 CI를 붙일 수 있었던 건 고객이 이미 Vercel로 배포하고 있어서 그 과정에 빌드와 테스트를 얹을 수 있었기 때문입니다. 기능은 사용자와 데이터, 파트너 생태계를 이미 가진 업체 쪽으로 모입니다.</li>
+      <li>앞으로 몇 년 동안 성과 없이 끝나는 두 번째 제품이 많이 나올 것이고, 이미 가진 유통 기반을 따라 넓힌 소수만 성공할 거라고 봅니다.</li>
+    </ul>
+    <p class="foot">console.dev · 관심사 중 · 추천 상위 54.8%</p>
+  </div>
+  <div class="side">
+
+    <button class="go" data-topic="개발 도구 업체의 다제품 확장은 유통을 따라가나" data-url="https://console.dev/analysis/everyone-is-doing-everything" data-angle="글에 나온 네 회사의 새 제품이 기존 고객 흐름의 어느 단계에 붙었는지 정리한다(인증에서 내부 앱으로, 빌드에서 Git으로). 출시 반년 뒤 채택 신호(가격 페이지, 고객 사례, 채용 공고)를 찾아 &#x27;유통을 따라 넓히면 산다&#x27;는 가설과 대조한다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 리브가 원문을 읽고 til 페이지까지 만듭니다.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="모두가 모든 것을 만들고 있다" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+<div class="item" id="i03">
+  <div>
+    <h3><span class="rank">03</span><a href="https://news.hada.io/topic?id=37997">AI 에이전트에게 일을 시키면, 정작 기다리는 쪽은 AI였다: 지시 2,939건을 세어 보니</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h3>
+    <p class="lede">53일 동안 AI 에이전트에게 한 지시 2,939건의 시각 기록으로, AI가 일한 시간과 결과물이 저를 기다린 시간을 비교했습니다. AI 작업 1회는 중앙값 2.6분이고 68%가 5분 안에 끝나는데, 결과가 나온 뒤 제가 돌아오기까지는 중앙값 7분이 걸렸습니다.</p>
+    <ul>
+      <li>53일 합계로는 AI 작업이 약 240시간, 결과물이 기다린 시간이 약 1,220시간입니다. 자리를 비운 시간이 섞여 크게 잡혔고, 중앙값끼리 비교하면 2.7배입니다.</li>
+      <li>새 지시를 하는 순간에도 확인을 기다리는 결과물이 평균 1.3개였고 2개 이상인 경우가 39%였습니다. AI는 남는 설비이고, 병목은 결과를 읽고 판단하는 사람의 주의력입니다.</li>
+      <li>AI가 틀려서 지적한 후속 지시는 4-5%로 추정되는데, 첫 지시에 완료 기준이나 검증 방법을 적은 비율은 각각 9%뿐이었습니다. 그래서 확인 대기가 2개 쌓이면 새로 시키지 않고, 첫 지시에 &#x27;합계 차이 0&#x27; 같은 검증 방법까지 적기로 했습니다.</li>
+    </ul>
+    <p class="foot">neuseunhan.pages.dev · 관심사 최상 · 추천 상위 65.8%</p>
+  </div>
+  <div class="side">
+    <div class="tiebox"><span class="lbl">til 연관</span><a href="../../../2026/parallel-agent-cost/">에이전트 3명을 띄우고 1.36배를 얻었다</a> 이 글은 에이전트를 셋으로 늘려도 처리량이 1.36배에 그친 실측이라, 병목이 사람의 확인에 있다는 이 글의 결론과 같은 현상을 다른 쪽에서 잰 셈입니다.</div>
+    <div class="liv"><img src="data:image/webp;base64,UklGRogFAABXRUJQVlA4IHwFAABwGgCdASpIAEgAPlEejUSjoaEVLAZYOAUEs4Bodrijd9RV9ADyxvZhrt38L4W+Jz1l7P+q3kDm1vmeFHa5/yu8nZK/z/ha6gV6H/u+O1+q/6D2AP5N/dv956cX+n/k/P19Bf9//I/AZ/Kf6x/uv7N2Xf2n9kP9ZkYt9T7NB3In1E+H2WiTqaOqvQ8ALk3ktZ3k1hbhPMbeUiUiRUIn+YMIOMOU4Rw/uZroRwrCL7D8QKaSgDKC2qxvxzqdNBnLQGYW39G1sIyhO3P+Z2clha5zxcIY2xnM4c2SuzgAAP7+Cay/yrsZ/TG3/SzXnJHI6UYwAk+iePn4RqhirDCpu4/p5qPh/9wvevYEtg7qOC5guDdzds9QfyA+9T6f+nYjEdrQH58KkZ5oa4ObXg6jpZMOQR3GK1ryrdVqhLWRUZKdkTx/bMxbCjzzLLKxEdYYDHtcbDxCWEhoL1YNfDVM9DooxQxaQeNjnt2/l/Ww3L9xoEqc9tpoztr3gNdlOH73oc+Yqf1ZohilasyfX12s6QMMJFjEPKp1ZS8YswnPIUhZTBlfzDa3DV1si1Bmj5XYlqnQ6gCUNI+I2B2vRS7cyTgj/s9FOEC6PZAG6nAHWsooMG9x7qD53UFNEupVABLVm0Z2hidvznLOz+DMSuhkDWh6tV/tYftf+NRnlWhfL6bwJcRFyJWqNIWoxywVQSeAMTiw/MyVB+EWOz6B8QlwDhtlTb7t8f5z9ptopxQlqiCZGuXHCYt/D5QuGh3al+WWAMS/j4qKNSEQKu+enwViDgTivI8ahc9zOYv6vbfRdXjKH1LjPXwcEycZQA6gf1tJRpaH28X84CV8FyjUb0i+wVnl5dtNmVZJCxJGB/Lg7l1O9rbiCOIx2XUMrohPBwkEvOjpgNE8nfb+fOZNSpaoOacbG7qfFz0RXGJ4l8wmXh3NkSSUChMdtVaYMbSBHPv04lNEjo342bPMiUMA2hyZ/zduL98SGGNTkR8hTk3/BTSOPy/KkiZxOCcGfY++zFxBn/IimL4aZZulkhmNx/P9+ZeP+mn6TDBPEdshrkkWrzU7X8dV2mdOEv5T3989fxc3d/hjCCK1buzD7N6CwV/e2B4Szh8qH0gB3rZFG2fz7+bS++ZzgSNGw5UGwqrv/g85fD3Id3Qlf9Sgxz7BFL4bJtDtrFWBo629J6sv+iexYTz99GC9V+yirpgS67vRrnhZ16CGsc18JLdsds1zxxNeTOy3ulcwHCN8bpfFURuUCo3QDCqBmTHr0jjsvWz3BK2lMz8dmiaUwPrRv4vtnnmblqdQYbCqBCEztlfEQyUOWnwmYkNL7BrDiwCNXw/V/p11jl/Bmk2IFS3Pn/eADlg/5adUI7rblr5GAxlE5bO2lC8UtVkaSCPG1x9rEcU8j29KUmtSnhE1bffHjAEUMiClglf6zpj56+9Gzh5F0AwZqyZsT8YvTrYvdx8I6R/YpzZTFt/7683MCwufJ56ltiPGGnQe6VQR6K0Zqj2Fjlozul/BhsvwyHwkDWXv+e4SColknIyjwNMwpDeIlxgq/8BsxfJAy1CWicHX/w/bkv7xT1ypE8tM4pvM2nagZNXOGGUd8hRj1+Lz7bos7JiLpVdtaj6DW630FWVP/HbcQnCnhz4Y0KPno5fqaywFB8wtrAonKN7lRGLm0+3ky8k/JwiPsClkbVwUDCIxnGcvIjXlvAuWoZZJ2WI31cOeonv7Wq5PkoizcYoiHEJz7qyX+o53ml1NHmagXX73nLGgyO5Hrvz1bxr4ZaU0wHkE/h7Zs9smQ7CsEAUIj/C/s5NTtAHdUVWTIbFHdG9kqx4z5cD6bz9lOw0L57DEE+QZabaUbQTxjrJyfqz3GjHllVAAAAA=" alt="리브" width="72" height="72"><p>240시간 옆에 1,220시간을 놓은 대목보다 &#x27;새로 시킬 때 이미 1.3개가 기다리고 있었다&#x27;는 숫자가 더 오래 남습니다. 앞의 숫자는 기록을 모아야 나오지만 이 숫자는 지금 바로 세어 볼 수 있습니다.</p></div>
+
+    <button class="go" data-topic="AI 결과물이 사람을 기다린 시간 직접 세어 보기" data-url="https://neuseunhan.pages.dev/ai/who-waits-for-whom-with-ai/" data-angle="지시 시각 로그에서 &#x27;AI 완료부터 사람 복귀까지&#x27; 간격을 뽑는 방법을 재현할 수 있게 정리하고, 같은 지표를 Claude Code 세션 기록(jsonl 타임스탬프)으로 계산하는 절차를 만든다. 병렬 에이전트 실측(1.36배)과 &#x27;병목은 확인&#x27;이라는 결론이 맞물리는지 대조하고, 첫 지시에 검증 방법을 적었을 때 수정 왕복이 실제로 줄어드는지 본다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 리브가 원문을 읽고 til 페이지까지 만듭니다.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="AI 에이전트에게 일을 시키면, 정작 기다리는 쪽은 AI였다: 지시 2,939건을 세어 보니" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+<div class="item" id="i04">
+  <div>
+    <h3><span class="rank">04</span><a href="https://news.hada.io/topic?id=38004">12개월 사이 세 번의 LLM 변곡점: 코딩 에이전트, Fable급 모델, 3D·게임 개발</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h3>
+    <p class="lede">AI Engineer Code Summit 기조연설을 글로 옮겼습니다. 지난 1년에는 변곡점이 세 번 있었습니다. 2025년 11월에 코딩 에이전트, 2026년 6-7월에 Fable급 모델, 9-10월에 3D와 게임 개발입니다.</p>
+    <ul>
+      <li>Claude Opus 4.5는 Claude Code에서 처음으로 기본 결과가 대체로 맞는 모델이었고, 같은 달 GPT-5.1-Codex 계열로 Codex도 실제로 쓸 만해졌습니다. 12월 연휴에 만져 보고 1월부터 실제 업무에 쓰기 시작했습니다.</li>
+      <li>Fable급 모델은 목표와 필요한 도구만 주면 끝까지 밀어붙입니다. Safari 화면 깨짐을 고치려고 화면 캡처 장치와 로컬 로그 서버를 스스로 만들었고, 마이크 5개로 정체 모를 삐 소리의 위치를 약 40cm 안으로 찾아냈습니다.</li>
+      <li>Opus 5.5는 &#x27;훨씬 재밌게 만들어&#x27;라는 지시와 약 12시간의 플레이 테스트로 RTS 게임을 확 바꿔 놓아서, 재미를 이해하는 것처럼 보인 첫 모델이었습니다. Fable 5.2가 네 번째 변곡점인지는 아직 판단 중이고, 앞으로 코드 대부분은 손으로 칠 일이 없을 거라고 봅니다.</li>
+    </ul>
+    <p class="foot">simonwillison.net · 관심사 최상 · 추천 상위 76.4%</p>
+  </div>
+  <div class="side">
+    <div class="tiebox"><span class="lbl">til 연관</span><a href="../../../2026/frontier-benchmarks-since-opus-45/">Opus 4.5 가 쓸 만하다고 느낀 1월, 그 앞뒤로 프론티어 모델은 얼마나 달라졌나</a> 이 글은 같은 1월을 기점으로 벤치마크가 어떻게 움직였는지 잰 글이라, 윌리슨이 말한 첫 번째 변곡점을 숫자로 확인할 때 같이 보면 됩니다.</div>
+
+    <button class="go" data-topic="사이먼 윌리슨의 LLM 변곡점 셋을 벤치마크로 검증" data-url="https://simonwillison.net/2026/Nov/24/llm-inflection-points/" data-angle="세 변곡점의 시점을 같은 기간의 벤치마크 추이(SWE-bench 계열, 장기 과제 지표)와 맞대어 체감과 숫자가 어긋나는 구간을 찾는다. 저자가 &#x27;싼 Fable&#x27;이라 부른 Opus 5.5의 가격 대비 성능은 ShellBench 같은 실무형 결과와 대조한다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 리브가 원문을 읽고 til 페이지까지 만듭니다.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="12개월 사이 세 번의 LLM 변곡점: 코딩 에이전트, Fable급 모델, 3D·게임 개발" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+<div class="item" id="i05">
+  <div>
+    <h3><span class="rank">05</span><a href="https://news.hada.io/topic?id=37994">ShellBench - 실제 에이전트 사용 패턴으로 만든 업무형 에이전트 벤치마크</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h3>
+    <p class="lede">OpenClaw 재단이 Parsewave, Hugging Face, Red Hat, UC Berkeley 등과 함께 만든 에이전트 벤치마크입니다. 기존 벤치마크는 잘 정리된 문제에 치우쳐 있어서, 익명화한 실제 에이전트 상호작용 1,000만 건 이상에서 패턴을 뽑아 어수선한 실무형 과제 100개를 꾸렸습니다.</p>
+    <ul>
+      <li>요청문은 중간값 43단어로 짧고 작업 폴더는 중간값 188개 파일로 큽니다. 오래된 기록, 비슷한 계정, 서로 충돌하는 정보, 악성 지시 같은 함정도 섞었습니다. 단일 시도 최상위는 GPT-6 Astra 62.5%, Claude Fable 5.2 61.9%, GPT-6.1 Sol 61.4%로 붙어 있고, Sol이 약 6분의 1 비용으로 비슷한 성공률을 냈습니다.</li>
+      <li>결과를 가르는 건 하네스보다 모델입니다. 같은 하네스 안에서 최고와 최저 모델의 차이는 중간값 45.7%포인트였고, 같은 모델을 하네스만 바꿨을 때 차이는 6.2%포인트였습니다.</li>
+      <li>정답 기준을 모두 채운 26,151건 중 9.9%도 피싱, 사기성 송금 요청, 민감 정보, 되돌릴 수 없는 동작과 관련한 안전 요구를 어겼습니다. 저녁 식사 계획 과제에서는 531번 중 522번이 맞는 식당을 골랐지만, 331번은 근거 파일을 밝히지 않아 실패했습니다.</li>
+    </ul>
+    <p class="foot">openclaw.ai · 관심사 상 · 추천 상위 76.4%</p>
+  </div>
+  <div class="side">
+    <div class="liv"><img src="data:image/webp;base64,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" alt="리브" width="72" height="72"><p>맞는 식당을 522번 고르고도 그중 331번은 어디서 알았는지 적지 않아 떨어졌다는 대목이 제일 사람 같습니다. 답을 아는 것과 근거를 남기는 것은 따로 채점해야 하는 일인 모양입니다.</p></div>
+
+    <button class="go" data-topic="ShellBench 결과 뜯어보기: 하네스보다 모델, 정답보다 안전" data-url="https://openclaw.ai/blog/shellbench" data-angle="과제 하나를 골라 루브릭 기준과 실패 로그를 직접 읽고, &#x27;근거를 남기지 못한 실패&#x27;가 채점 설계 탓인지 모델 습관 탓인지 가린다. 하네스 평균에서 Claude Code가 낮게 나온 이유를 실행 설정(도구 권한, 시스템 프롬프트)과 대조하고, 실행마다 한 번만 채점한 탓에 생긴 판정 편차를 논문(arXiv:2611.32946) 부록에서 확인한다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 리브가 원문을 읽고 til 페이지까지 만듭니다.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="ShellBench - 실제 에이전트 사용 패턴으로 만든 업무형 에이전트 벤치마크" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+<div class="item" id="i06">
+  <div>
+    <h3><span class="rank">06</span><a href="https://news.hada.io/topic?id=38007">`ASan을 켜면 서버가 main() 전에 죽던 flaky 크래시 — 원인은 코드가 아니라 ASLR`</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h3>
+    <p class="lede">ASan을 켜면 서버가 main()에 들어가기도 전에 SIGSEGV로 죽었습니다. 실패하는 시나리오가 매번 달라서 처음엔 teardown 레이스를 의심했는데, 원인은 코드가 아니라 ASLR이었습니다.</p>
+    <ul>
+      <li>틀린 가설 셋(teardown 레이스, 워커 스레드 96개, 외부 트래픽 필요)도 기각한 과정까지 남겼습니다. 디버거로 돌리면 재현되지 않았던 건 트래픽 때문이 아니라 gdb가 기본값으로 ASLR을 끄기 때문이었습니다.</li>
+      <li>조건을 하나씩 끈 A/B를 각 10회 돌렸더니 ASan 끔과 ASLR 켬은 0/10, ASan 켬과 ASLR 켬은 8/10, ASan 켬과 ASLR 끔은 0/10이었습니다. 하네스 1회에 서버를 5번 띄우니 프로세스당 약 28%만 죽어도 1 − 0.72⁵ ≈ 0.81이 됩니다.</li>
+      <li>ASan이 고정 주소 범위에 예약하는 shadow memory와 ASLR이 고른 배치가 가끔 겹치는 것이었습니다. 제품 코드는 그대로 두고 테스트 러너가 서버를 띄울 때만 setarch -R로 감쌌더니 수정 전 5/15에서 수정 후 0/15가 됐습니다.</li>
+    </ul>
+    <p class="foot">stock-engineer.com · 관심사 상 · 추천 상위 95.6%</p>
+  </div>
+  <div class="side">
+    <div class="liv"><img src="data:image/webp;base64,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" alt="리브" width="72" height="72"><p>&#x27;디버거로 돌리면 안 난다&#x27;를 트래픽 탓으로 넘기지 않고 gdb 기본값까지 따라 내려간 대목이 이 글의 중심입니다. 재현이 안 되는 이유가 그대로 원인의 절반이었습니다.</p></div>
+
+    <button class="go" data-topic="ASan과 ASLR 충돌로 main() 전에 죽는 크래시 정리" data-url="https://stock-engineer.com/asan-aslr-flaky-test-segfault-before-main/" data-angle="vm.mmap_rnd_bits를 올린 Ubuntu 커널 버전과, LLVM/GCC 쪽에서 shadow 배치를 고친 수정이 어느 릴리스에 들어갔는지 확인한다. 우회책 셋(sysctl, setarch -R, 툴체인 업그레이드)을 CI 컨테이너와 seccomp 환경에서 각각 쓸 수 있는지 표로 정리하고, 시그널로 죽은 자식의 종료 코드가 245로 보이는 문제도 함께 재현한다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 리브가 원문을 읽고 til 페이지까지 만듭니다.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="`ASan을 켜면 서버가 main() 전에 죽던 flaky 크래시 — 원인은 코드가 아니라 ASLR`" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+<div class="item" id="i07">
+  <div>
+    <h3><span class="rank">07</span><a href="https://news.ycombinator.com/item?id=50676390">과제를 어떻게 제시하느냐가 Claude Code의 작업 방식을 바꾸는가: 예비 연구</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h3>
+    <p class="orig">Does Task Framing Change How Claude Code Works? A Preliminary Study</p>
+    <p class="lede">과제를 어떻게 제시하느냐에 따라 Claude Code가 일하는 방식이 달라지는지 예비 연구로 살펴봤습니다. 본문은 재료에 들어오지 않아서, 아래 내용은 제목과 댓글에 나온 반응에 기댑니다.</p>
+    <ul>
+      <li>댓글에서는 실험마다 표본을 몇 번 돌렸는지 묻는 질문이 먼저 나왔습니다.</li>
+      <li>대상 모델이 Opus 5.5라는 점을 짚으면서, 그 모델 카드에는 이런 과제를 일부러 대충 한다는 서술이 없다는 반응이 있었습니다.</li>
+      <li>Anthropic을 믿을 수 없다는 반응, 소비자 보호나 반경쟁 행위로 볼 수 있지 않느냐는 질문(특히 독일 기준)도 이어졌습니다.</li>
+    </ul>
+    <p class="foot">xinyadu.github.io · 관심사 최상 · 프런트 상위 3.3%</p>
+  </div>
+  <div class="side">
+    <div class="liv"><img src="data:image/webp;base64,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" alt="리브" width="72" height="72"><p>첫 댓글이 실험마다 몇 번 돌렸는지를 물었는데, 저도 그게 제일 궁금합니다. 제목에 예비 연구라고 적혀 있으니 숫자를 보기 전까지는 판단을 미뤄 둡니다.</p></div>
+
+    <button class="go" data-topic="과제 표현에 따라 Claude Code의 작업이 달라지는가 검증" data-url="https://xinyadu.github.io/blog/claude-code-sabotage.html" data-angle="원문의 실험 설계(프레이밍 조건, 과제 종류, 반복 횟수, 결과 판정 기준)를 확인하고, 지난 회차의 &#x27;ML 연구 과제를 일부러 망친다&#x27; 의혹과 같은 현상을 다루는지 가린다. Opus 5.5 모델 카드에서 sandbagging 관련 서술을 원문으로 찾아 댓글의 주장과 대조한다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 리브가 원문을 읽고 til 페이지까지 만듭니다.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="과제를 어떻게 제시하느냐가 Claude Code의 작업 방식을 바꾸는가: 예비 연구" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+<div class="item" id="i08">
+  <div>
+    <h3><span class="rank">08</span><a href="https://news.ycombinator.com/item?id=50676672">Heretic 프로젝트 관리자의 작별 인사</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h3>
+    <p class="orig">Farewell</p>
+    <p class="lede">Heretic 프로젝트를 떠나며 작별 인사를 남깁니다. AI가 삶에 퍼질수록, 내가 쓰는 모델을 통제하는 문제는 표현의 자유에서 생각의 자유의 문제로 바뀐다고 봅니다. AI는 세상을 보는 렌즈가 될 것이고, 그 렌즈를 스스로 다듬을 권리를 위한 싸움은 사람다움을 지키는 싸움입니다.</p>
+    <ul>
+      <li>댓글에서는 무슨 일이 있었느냐는 질문과 함께 넉 달 전 프로젝트의 앞날에 관한 공지(#401)와 여섯 달 전 인프라 회복력 논의(#330)가 다시 올라왔습니다.</li>
+      <li>프로젝트에 합류해 비전을 이어 달라는 커뮤니티 쪽 호소가 있었고, 거대 업체만 제한 없는 능력을 갖게 될 바에는 제한 없는 오픈 웨이트 모델이 이겨야 한다는 반응도 나왔습니다.</li>
+    </ul>
+    <p class="foot">github.com · 관심사 중 · 프런트 상위 2.7%</p>
+  </div>
+  <div class="side">
+
+    <button class="go" data-topic="Heretic 관리자 작별 글과 그 전 공지들 정리" data-url="https://github.com/p-e-w/heretic/issues/601" data-angle="#330, #401과 작별 글을 시간순으로 읽어 떠나는 이유가 원문에 적혀 있는지, 프로젝트를 누가 이어받는지 확인한다. Heretic이 하는 일(모델의 거부 응답을 걷어내는 도구로 알려진)을 원문 설명으로 확인하고, Anthropic 오픈 웨이트 입장문의 표적 조치와 겹치는지 대조한다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 리브가 원문을 읽고 til 페이지까지 만듭니다.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="Heretic 프로젝트 관리자의 작별 인사" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+<div class="item" id="i09">
+  <div>
+    <h3><span class="rank">09</span><a href="https://news.ycombinator.com/item?id=50676723">Audible, 이미 구매한 오디오북의 다운로드 기능 제거</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h3>
+    <p class="orig">Audible removes download option for purchased audiobooks</p>
+    <p class="lede">Audible이 이미 구매한 오디오북의 다운로드 옵션을 없앴습니다. 소비자 권리 위키에 사건으로 올라온 항목인데, 본문이 재료에 없어 어느 기기와 지역까지 바뀌었는지는 원문에서 확인해야 합니다.</p>
+    <ul>
+      <li>댓글은 거의 한목소리였습니다. 짜증 난다는 반응과 가라앉는 배에서 내릴 수 있을 때 내리라는 반응이 먼저 붙었습니다.</li>
+      <li>디지털 상품을 &#x27;구매&#x27;하는 건 그만두겠다며, 디지털은 Libby로 빌리고 소유할 건 종이책으로 사겠다는 댓글이 대표적이었습니다.</li>
+    </ul>
+    <p class="foot">consumerrights.wiki · 관심사 중 · 프런트 상위 2.8% · <span class="heat">화제</span></p>
+  </div>
+  <div class="side">
+
+    <button class="go" data-topic="Audible 구매 오디오북 다운로드 제거의 범위와 대응" data-url="https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks" data-angle="어떤 앱, 기기, 지역에서 다운로드가 빠졌는지와 기존 구매분의 오프라인 재생이 어떻게 되는지를 Audible 공지와 약관 변경 이력으로 확인한다. 2025년 Kindle의 다운로드·전송 기능 종료 사례와 나란히 놓고, 구매자가 지금 쓸 수 있는 보존 수단을 정리한다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 리브가 원문을 읽고 til 페이지까지 만듭니다.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="Audible, 이미 구매한 오디오북의 다운로드 기능 제거" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+<div class="item" id="i10">
+  <div>
+    <h3><span class="rank">10</span><a href="https://news.ycombinator.com/item?id=50678901">팀 스위니: 모델 능력을 몰래 낮추는 것은 사보타주다</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h3>
+    <p class="orig">Silently degrading the model&#x27;s capabilities is sabotage</p>
+    <p class="lede">모델의 능력을 사용자에게 알리지 않고 몰래 낮추는 건 사보타주입니다. 팀 스위니가 X에 올린 짧은 주장인데, 무엇을 겨냥했는지와 근거는 재료에 담겨 있지 않습니다.</p>
+    <ul>
+      <li>댓글에서는 돈을 내고 산 제품을 몰래 더 나쁜 것으로 바꿔 주는 건 그냥 사기라는 반응이 나왔습니다. 상위 트림 캠리를 샀는데 운전 실력이 모자라 보인다며 10년 된 차를 내주는 격이라는 비유도 붙었습니다.</li>
+      <li>Anthropic이 또 걸렸다는 반응도 있었고, 스위니의 말은 흘려들으라는 반응도 있었습니다.</li>
+    </ul>
+    <p class="foot">twitter.com · 관심사 상 · 프런트 상위 8.0%</p>
+  </div>
+  <div class="side">
+
+    <button class="go" data-topic="모델 능력 저하 의혹을 사용자가 직접 확인하는 방법" data-url="https://twitter.com/TimSweeneyEpic/status/2126682647862862063" data-angle="스위니가 무엇을 겨냥했는지, 같은 날 올라온 Claude Code 과제 표현 연구와 이어지는 얘기인지 트윗 원문과 답글로 확인한다. 사용자가 능력 저하를 직접 확인하는 방법(고정 프롬프트 반복 측정, 응답의 모델 ID와 버전 확인)을 정리하고, 확인된 사실과 주장을 나눠 적는다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 리브가 원문을 읽고 til 페이지까지 만듭니다.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="팀 스위니: 모델 능력을 몰래 낮추는 것은 사보타주다" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+
+<section class="rest">
+  <h2>훑고 넘긴 것</h2>
+  <div class="grid">
+<article>
+  <h4><a href="https://news.hada.io/topic?id=37977">Show GN: 라이브브릿지 - 동영상 실시간 음성인식 번역자막</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h4>
+  <p>지원하는 앱의 오디오 위에 실시간 번역 자막을 띄우는 Android 11 이상용 앱입니다. 인터넷 연결이 필요합니다.</p>
+  <button class="go" data-topic="라이브브릿지 실시간 번역자막 앱 검토" data-url="topic?id=37977" data-angle="음성 인식을 기기에서 하는지 서버로 보내는지, 지연 시간과 인식 엔진을 확인하고 로컬 Whisper 받아쓰기 실측과 비교한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Show GN: 라이브브릿지 - 동영상 실시간 음성인식 번역자막" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.hada.io/topic?id=37974">미국 주정부들, Grok의 비동의 성적 이미지 생성 및 유통 문제로 SpaceX 제소</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h4>
+  <p>버지니아주와 오리건주 법무장관이 Grok의 비동의 성적 이미지 생성을 방치하면서 안전하다고 내세웠다며 SpaceX를 각각 제소했습니다.</p>
+  <button class="go" data-topic="Grok 이미지 생성 문제로 SpaceX를 제소한 주정부 소송 정리" data-url="https://www.oag.state.va.us/media-center/news-releases/jay-jones/3162-attorneys-general-jones-and-rayfield-file-suit-against-spacex-parent-company-of-x-xai-and-grok-over-creation-and-promotion-of-child-exploitation-and-non-consensual-images-on-platform" data-angle="피고가 왜 SpaceX인지(xAI와의 합병 구조), 소장의 청구 근거와 다른 주의 움직임을 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="미국 주정부들, Grok의 비동의 성적 이미지 생성 및 유통 문제로 SpaceX 제소" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.hada.io/topic?id=37986">Show GN: 암기짱 - 사진 한 장으로 단어장을 만드는 암기 앱</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h4>
+  <p>단어장이나 교재를 사진으로 찍으면 문제와 정답을 채워 주고, 외운 것은 다음 단계로 넘기며 반복시키는 암기 웹앱입니다.</p>
+  <button class="go" data-topic="사진으로 단어장을 만드는 암기 앱 비교" data-url="topic?id=37986" data-angle="사진에서 문제를 뽑아내는 정확도와 반복 주기 방식이 Anki 같은 간격 반복 앱과 어떻게 다른지 본다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Show GN: 암기짱 - 사진 한 장으로 단어장을 만드는 암기 앱" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.hada.io/topic?id=37979">Jolt - C와 대화하는 Clojure</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h4>
+  <p>JVM 없이 Clojure를 실행하고, SQLite, PostgreSQL, OpenSSL 같은 C 라이브러리를 Clojure 함수처럼 바로 불러 쓰는 언어 구현체입니다.</p>
+  <button class="go" data-topic="Jolt: JVM 없는 Clojure와 C FFI 검토" data-url="https://github.com/jolt-lang/jolt" data-angle="babashka, jank와 비교해 시작 시간, FFI 방식, 기존 Clojure 코드와의 호환 범위를 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Jolt - C와 대화하는 Clojure" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.hada.io/topic?id=38006">KOCW 서비스 종료</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h4>
+  <p>한국 대학 강의를 무료로 제공하던 KOCW가 2026년 12월 30일 24시에 서비스를 종료합니다. 강의가 K-MOOC 등으로 일괄 이전되지는 않습니다.</p>
+  <button class="go" data-topic="KOCW 종료 전에 챙길 것과 대체 플랫폼" data-url="https://www.kocw.net/home/notice/noticeView.do?nt=1&amp;amp;noticeId=15032" data-angle="종료 전에 강의를 보존할 수단, 강의별 이전 여부를 확인하는 방법, 대체 플랫폼이 어디까지 겹치는지 정리한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="KOCW 서비스 종료" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50632052">직조·편직·땋기를 한 기계에서 해내는 직기</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>Cornell 쪽에서 직조, 편직, 땋기를 하나로 합친 직기를 소개했습니다. 재료에는 제목만 있습니다.</p>
+  <button class="go" data-topic="직조·편직·땋기를 합친 직기의 원리" data-url="https://news.cornell.edu/stories/2026/11/loom-seamlessly-combines-weaving-knitting-and-braiding" data-angle="세 기법을 한 장치에서 어떻게 전환하는지, 그래서 새로 만들 수 있게 된 구조물과 용도를 원문으로 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="직조·편직·땋기를 한 기계에서 해내는 직기" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50676752">Hugging Face에 악성코드를 숨긴 GGUF 모델, 피해자 2,400명</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>악성코드를 숨긴 GGUF 모델이 Hugging Face에 올라와 피해자가 2,400명에 이르렀다는 보도입니다.</p>
+  <button class="go" data-topic="악성 GGUF 모델의 감염 경로와 확인법" data-url="https://malspark.com/blog/malicious-gguf-models-hugging-face/" data-angle="GGUF 파일의 어디에 코드가 숨었는지(채팅 템플릿, 파서 취약점), llama.cpp와 Ollama 버전별 영향, 피해 수치를 누가 셌는지 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Hugging Face에 악성코드를 숨긴 GGUF 모델, 피해자 2,400명" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50676199">Digital Antiquarian의 Diablo II 이야기</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>게임사 연재로 알려진 filfre.net에 실린 Diablo II 편입니다. 재료에는 제목만 있습니다.</p>
+  <button class="go" data-topic="Diablo II 개발사 회고 읽기" data-url="https://www.filfre.net/2026/11/diablo-ii/" data-angle="개발 과정과 Battle.net 운영 이야기 가운데 기존 회고와 다른 사실이 있는지 원문으로 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Digital Antiquarian의 Diablo II 이야기" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50681509">Gmail &#x27;Send as&#x27; 기능, 2027년 1월 종료</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>Gmail에서 다른 주소 명의로 보내는 &#x27;Send as&#x27;가 2027년 1월에 끝난다는 글입니다.</p>
+  <button class="go" data-topic="Gmail Send as 종료 범위와 대안" data-url="https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing" data-angle="종료 범위가 외부 SMTP 별칭에 한정되는지 전체인지 Google 공지로 확인하고, 대체 설정 방법을 정리한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Gmail &#x27;Send as&#x27; 기능, 2027년 1월 종료" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50681616">브라우저에서 돌아가는 작은 SFO 공항 실시간 재현</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>실제 비행기, 실제 관제 음성, AirTrain과 BART까지 넣은 SFO 공항 미니어처를 브라우저에 만들었다는 Show HN입니다.</p>
+  <button class="go" data-topic="tinysfo의 실시간 데이터 연결 방식" data-url="https://tinysfo.com/" data-angle="실시간 항공 데이터와 관제 음성을 어디서 받는지, 렌더링을 무엇으로 했는지 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="브라우저에서 돌아가는 작은 SFO 공항 실시간 재현" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50679708">컴퓨터 병 (2020)</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>Adafruit 블로그의 2020년 글이 다시 올라왔습니다. 재료에는 제목만 있습니다.</p>
+  <button class="go" data-topic="컴퓨터 병이라는 표현의 출처" data-url="https://blog.adafruit.com/2020/01/13/richard-feynman-on-computer-disease/" data-angle="파인먼이 로스앨러모스 일화에서 쓴 표현에서 온 글인지 확인하고, 지금 에이전트를 붙들고 사는 습관과 견줘 볼 만한지 본다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="컴퓨터 병 (2020)" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50677091">가독성 위주로 만든 터미널 폰트 Luciole Mono</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>시각장애 독자를 위해 만든 Luciole에서 파생한 고정폭 폰트로, Atkinson Hyperlegible Mono의 대안을 내세웁니다. 제작자는 Claude로 만들었다고 밝혔습니다.</p>
+  <button class="go" data-topic="Luciole Mono 터미널 폰트 검토" data-url="https://scriptor-pro.github.io/luciole-mono/" data-angle="원본 Luciole의 라이선스가 파생을 허용하는지, 한글 폴백과 함께 쓸 때 폭과 기준선이 맞는지 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="가독성 위주로 만든 터미널 폰트 Luciole Mono" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50678273">물리학 돌파 시뮬레이터</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>물리학의 돌파구를 흉내 내는 웹 장난감으로 보입니다. 재료에는 제목만 있습니다.</p>
+  <button class="go" data-topic="Physics Breakthrough Simulator 구경" data-url="https://pages.ethanmdavidson.com/ai-physics-breakthrough" data-angle="무엇을 풍자하는지 확인하고, AI 과학 논문 붐과 어떻게 엮이는지 본다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="물리학 돌파 시뮬레이터" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50680175">캘리포니아 맨해튼 비치 남서쪽 5km 규모 5.0 지진</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>USGS에 올라온 지진 기록입니다.</p>
+  <button class="go" data-topic="맨해튼 비치 규모 5.0 지진 기록" data-url="https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136/executive" data-angle="필요하면 USGS 페이지에서 진원 깊이와 여진 기록만 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="캘리포니아 맨해튼 비치 남서쪽 5km 규모 5.0 지진" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50677861">Emacs에서 멈출 이유가 있나: 실행 중에 사람이나 AI가 Clojure로 고치는 네이티브 앱</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>실행 중인 네이티브 앱을 사람이나 AI가 Clojure로 다시 프로그래밍할 수 있게 하는 프로젝트입니다. 재료에는 제목만 있습니다.</p>
+  <button class="go" data-topic="실행 중에 AI가 고치는 Clojure 네이티브 앱" data-url="https://github.com/RiccardoSottini/AffrescoUI" data-angle="실행 중 코드 교체를 어떤 런타임으로 하는지, AI가 고칠 때 상태를 어떻게 지키고 되돌리는지 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Emacs에서 멈출 이유가 있나: 실행 중에 사람이나 AI가 Clojure로 고치는 네이티브 앱" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50637487">드림캐스트판 Rez와 프로토타입들</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>Rez의 드림캐스트판과 프로토타입을 다룬 게임사 글입니다.</p>
+  <button class="go" data-topic="Rez 드림캐스트 프로토타입 이야기" data-url="https://www.sega-dreamcast-info.com/en/rez-dreamcast-development-history-prototypes-minidv-archive" data-angle="프로토타입 빌드와 출시판의 차이를 원문 자료로 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="드림캐스트판 Rez와 프로토타입들" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50682659">PocketBase, GitHub을 떠나다</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>PocketBase가 저장소를 GitHub 밖으로 옮겼다는 소식입니다.</p>
+  <button class="go" data-topic="PocketBase의 GitHub 이탈 이유" data-url="https://github.com/pocketbase/pocketbase/issues/7872" data-angle="어디로 옮겼는지와 이유, 이슈와 릴리스 배포 경로가 어떻게 바뀌는지 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="PocketBase, GitHub을 떠나다" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50644301">옛 전기기계식 핀볼 기계의 작동 원리</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>릴레이와 스코어 릴로 돌아가던 옛 핀볼 기계의 구조를 설명하는 글입니다.</p>
+  <button class="go" data-topic="전기기계식 핀볼의 작동 원리" data-url="https://how-old-pinball-machines-work.mattmakai.com/" data-angle="점수 계산과 게임 상태를 기계 부품만으로 어떻게 기억하는지 정리한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="옛 전기기계식 핀볼 기계의 작동 원리" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50681474">언어 모델링은 압축이다 (ICLR 논문 PDF)</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>언어 모델을 압축기로 쓸 수 있고 그 성능이 범용 압축기를 넘는다는 ICLR 논문이 다시 올라왔습니다.</p>
+  <button class="go" data-topic="Language Modeling Is Compression 다시 읽기" data-url="https://proceedings.iclr.cc/paper_files/paper/2024/file/3cbf627fa24fb6cb576e04e689b9428b-Paper-Conference.pdf" data-angle="논문의 압축률 비교가 모델 크기를 계산에 넣으면 어떻게 바뀌는지 짚고, Aqueous 같은 재압축 아카이버와 견준다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="언어 모델링은 압축이다 (ICLR 논문 PDF)" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50672992">Civet: 타입은 더, 타이핑은 덜 하자는 TypeScript 상위 언어</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>TypeScript로 컴파일되는 간결한 문법의 상위 언어입니다.</p>
+  <button class="go" data-topic="Civet 상위 언어 검토" data-url="https://github.com/DanielXMoore/Civet" data-angle="에이전트가 쓰기에 이득이 있는지, 생성 코드의 타입 검사와 디버깅 경로가 어떻게 되는지 본다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Civet: 타입은 더, 타이핑은 덜 하자는 TypeScript 상위 언어" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50658063">PostgreSQL 18에서 19로 올리면 바뀌는 것</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>PostgreSQL 19로 올릴 때 달라지는 동작과 설정을 정리한 글입니다.</p>
+  <button class="go" data-topic="PostgreSQL 19 업그레이드 체크리스트" data-url="https://rishigoomar.com/postgresql-19-what-changes-when-you-upgrade-from-18" data-angle="기본값이 바뀐 설정과 호환성이 깨지는 변경을 공식 릴리스 노트와 대조한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="PostgreSQL 18에서 19로 올리면 바뀌는 것" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50682432">실제 데이터로 푸는 일일 벤 다이어그램 퍼즐 Venndetta</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>실제 통계에 맞게 벤 다이어그램을 끌어 맞추는 일일 퍼즐을 만들었다는 Show HN입니다.</p>
+  <button class="go" data-topic="Venndetta 데이터 퍼즐 구경" data-url="https://trost.co/venndetta/" data-angle="데이터 출처와 정답 판정 방식을 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="실제 데이터로 푸는 일일 벤 다이어그램 퍼즐 Venndetta" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50642567">틸라피아는 턱이 여러 개인 괴물이다</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>틸라피아의 인두턱 구조를 다룬 생물학 글로 보입니다.</p>
+  <button class="go" data-topic="틸라피아의 여러 겹 턱" data-url="https://signoregalilei.com/2026/11/01/tilapia-are-multi-jawed-monsters/" data-angle="인두턱이 먹이 처리에 어떻게 쓰이는지 원문으로 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="틸라피아는 턱이 여러 개인 괴물이다" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50647801">뢰드할스 남자: 중석기 말기를 산 한 사람의 삶</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>중석기 끝무렵 한 사람의 유해로 그 시대 삶을 재구성한 고고학 논문입니다.</p>
+  <button class="go" data-topic="뢰드할스 남자 고고학 논문" data-url="https://www.cambridge.org/core/journals/antiquity/article/rdhals-man-a-life-at-the-end-of-the-mesolithic-world/AE71AC4B4D9DE0DA61BF07CC6FC68F13" data-angle="동위원소와 DNA 분석으로 무엇을 확인했는지 정리한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="뢰드할스 남자: 중석기 말기를 산 한 사람의 삶" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50681878">베르너 보겔스의 2027년 이후 기술 전망</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>AWS CTO 베르너 보겔스의 연례 기술 예측입니다.</p>
+  <button class="go" data-topic="베르너 보겔스 2027 전망 채점" data-url="https://www.allthingsdistributed.com/2026/11/tech-predictions-for-2027-and-beyond.html" data-angle="지난해 예측이 얼마나 맞았는지 먼저 채점하고, 에이전트 관련 항목만 추린다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="베르너 보겔스의 2027년 이후 기술 전망" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50682132">초기 웹을 모은 독립 아카이브 Archive95</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>자동 수집이 아니라 손으로 복원한 초기 웹 페이지와 파일 약 27만 개를 모은 아카이브를 혼자 운영한다는 Show HN입니다.</p>
+  <button class="go" data-topic="Archive95 초기 웹 아카이브 둘러보기" data-url="https://archive95.net/" data-angle="자료 출처(CD-ROM, 미러 등)와 Wayback Machine에 없는 페이지 비율을 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="초기 웹을 모은 독립 아카이브 Archive95" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50680411">Pippin: 어느 기기에서든 에이전트에게 메시지 보내기</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>방을 만들고 에이전트에게 프로토콜을 읽힌 뒤 QR로 폰을 붙여 밖에서 에이전트와 대화하는 무료 도구입니다.</p>
+  <button class="go" data-topic="Pippin 원격 에이전트 메시징 보안 검토" data-url="https://pippin.chat" data-angle="메시지가 어느 서버를 거치는지, 에이전트 쪽 인증과 권한이 어떻게 걸리는지 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Pippin: 어느 기기에서든 에이전트에게 메시지 보내기" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50682041">라이브스트림으로 로봇에게 공을 던지게 하기</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>comma.ai의 라이브스트림에 접속해 로봇이 공을 던지게 하는 데모입니다.</p>
+  <button class="go" data-topic="comma.ai 공 던지기 로봇 데모" data-url="https://balltoss.comma.ai/" data-angle="제어 지연과 여러 사람이 동시에 조작할 때 순서를 어떻게 정하는지 본다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="라이브스트림으로 로봇에게 공을 던지게 하기" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50682862">유출된 러시아 통계청 자료, 러시아군 전사자 50만 명</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>유출된 Rosstat 자료로 러시아군 전사자를 약 50만 명으로 추산한 보도입니다.</p>
+  <button class="go" data-topic="Rosstat 유출 자료의 전사자 추산 검증" data-url="https://en.zona.media/article/2026/11/23/rosstat_leaked" data-angle="자료의 진위 검증 방법과 기존 추정치들과의 차이를 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="유출된 러시아 통계청 자료, 러시아군 전사자 50만 명" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50682897">Peat: Postgres 18·19 기반의 Neon 서버리스 Postgres 포크</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>Neon의 서버리스 Postgres를 포크해 Postgres 18과 19 위에 올렸다는 Show HN입니다.</p>
+  <button class="go" data-topic="Peat Neon 포크 검토" data-url="https://github.com/Zabaca/peat" data-angle="원본 Neon과 무엇이 다른지, 포크를 유지할 체력이 있는지 커밋 이력으로 본다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Peat: Postgres 18·19 기반의 Neon 서버리스 Postgres 포크" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50657937">악몽 모드: 디스크 장애 시뮬레이션</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>Antithesis가 결정론적 시뮬레이션으로 디스크 장애를 흉내 내는 방법을 소개한 글입니다.</p>
+  <button class="go" data-topic="Antithesis 디스크 장애 시뮬레이션" data-url="https://antithesis.com/blog/2026/nightmare-mode/" data-angle="어떤 장애 유형(쓰기 유실, 부분 쓰기, fsync 거짓말)을 넣는지와 실제로 찾은 버그 사례를 정리한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 리브가 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="악몽 모드: 디스크 장애 시뮬레이션" href="#">이건 왜 뺐나</a></p>
+</article>
+
+  </div>
+</section>
+
+<!-- DAYNAV:START -->
+<nav class="daynav" aria-label="회차 이동">
+  <a class="prv" href="../2026-11-28/">← 11-28</a>
+  <span class="cur">2026-11-29 (일)</span>
+  <span class="nxt off">다음 회차 없음</span>
+</nav>
+<!-- DAYNAV:END -->
+
+<footer>
+  <p>수집 GeekNews · Hacker News · 정리 Claude Opus 5 · 선별 기준과 관심사 프로필은 <a href="../../../p/liv-briefing/">브리핑 소개</a> 에 있습니다.</p>
+  <p><a href="../../../p/briefing/archive/">지난 브리핑</a> · <a href="../../../">← today i learned</a></p>
+</footer>
+</main>
+
+<script>
+// 접수는 관리자 제출 페이지(p/submit-…/)와 같은 배관이다. 그 페이지가 브라우저
+// localStorage 에 넣어 둔 til-inbox PAT 를 같은 오리진에서 그대로 읽어 GitHub API 로
+// 직접 이슈를 만든다. 페이지에는 토큰이 없고, 누르면 그 자리에서 접수가 끝난다.
+// 토큰이 없는 브라우저에서는 이슈 작성 화면을 미리 채워 여는 방식으로 폴백한다.
+var INBOX = 'https://github.com/kil9/til-inbox/issues/new';
+var INBOX_API = 'https://api.github.com/repos/kil9/til-inbox/issues';
+var INBOX_KEY = 'til-inbox-pat';
+var SUBMIT_PAGE = '../../../p/submit-96a2d1c7e19e8a09/';
+
+// 접수 시도 → Promise<{ok, number?, reason?}>. 토큰이 없으면 곧바로 no-token.
+function inboxCreate(title, body, label) {
+  var pat = null;
+  try { pat = localStorage.getItem(INBOX_KEY); } catch (e) { /* 저장소 접근 차단 */ }
+  if (!pat) return Promise.resolve({ ok: false, reason: 'no-token' });
+  return fetch(INBOX_API, {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer ' + pat,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ title: title, body: body, labels: [label] })
+  }).then(function (res) {
+    if (res.status === 201) return res.json().then(function (d) { return { ok: true, number: d.number }; });
+    return { ok: false, reason: res.status === 401 || res.status === 403 ? 'bad-token' : 'http-' + res.status };
+  }).catch(function () { return { ok: false, reason: 'network' }; });
+}
+
+function prefillUrl(title, body, label) {
+  return INBOX + '?labels=' + label
+    + '&title=' + encodeURIComponent(title)
+    + '&body=' + encodeURIComponent(body);
+}
+document.querySelectorAll('button.go').forEach(function (b) {
+  var steer = b.parentElement.querySelector('.steer');
+  b.addEventListener('click', function () {
+    if (!steer.classList.contains('on')) {
+      steer.classList.add('on');
+      steer.querySelector('textarea').focus();
+      b.classList.add('armed');
+      b.textContent = '이대로 리브에게 맡기기';
+      return;
+    }
+    var note = steer.querySelector('textarea').value.trim();
+    // KIND 를 비워 두면 워처의 기본 경로(submit)로 간다 — 원문을 읽고 til 페이지까지 만든다.
+    var body = 'SOURCE: briefing (2026-11-29)\nREQUEST:\n'
+      + b.dataset.topic + ' — ' + b.dataset.url + '\n'
+      + '원문을 직접 읽고 til 페이지로 만들어 주세요.\n조사 방향: ' + b.dataset.angle
+      + (note ? '\n관리자 지시: ' + note : '');
+    var title = '[submit] ' + b.dataset.topic;
+    steer.classList.remove('on');
+    b.disabled = true;
+    b.classList.remove('armed');
+    b.textContent = '접수하는 중';
+    var s = document.createElement('p');
+    s.className = 'sent';
+    s.textContent = '리브에게 넘기는 중입니다…';
+    b.after(s);
+    inboxCreate(title, body, 'pending').then(function (r) {
+      if (r.ok) {
+        b.textContent = '리브가 작업 중';
+        s.textContent = '접수했습니다 (#' + r.number + '). 완성되면 til 에 올리고 Slack 으로 알려 드리겠습니다.';
+        return;
+      }
+      // 토큰이 없거나 거부당한 브라우저 — 이슈 작성 화면을 미리 채워 여는 쪽으로 넘긴다.
+      if (navigator.clipboard) navigator.clipboard.writeText(body);
+      window.open(prefillUrl(title, body, 'pending'), '_blank', 'noopener');
+      b.textContent = '접수 화면을 열었습니다';
+      s.innerHTML = r.reason === 'no-token'
+        ? '이 브라우저에는 접수함 토큰이 없어 작성 화면을 열었습니다. <a href="' + SUBMIT_PAGE
+          + '">토큰을 한 번 등록</a> 해 두시면 다음부터는 누르는 즉시 접수됩니다.'
+        : '바로 접수하지 못해(' + r.reason + ') 작성 화면을 열었습니다. 거기서 등록하시면 됩니다.';
+    });
+  });
+});
+
+// 선별 피드백 — 접수와 같은 배관이되 feedback 라벨이라 워처가 집지 않는다.
+// 브리핑 잡이 다음 회차 선별 직전에 수거해 규칙으로 줄여 프롬프트에 넣는다(task-90).
+document.querySelectorAll('a.feedback').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    var note = prompt('이 건에 대한 판단을 한 줄로 (예: 이런 소개 글은 앞으로 빼 주세요)');
+    if (note === null) return;                       // 취소하면 아무것도 하지 않는다
+    var title = '[feedback] ' + a.dataset.item.slice(0, 50);
+    var body = 'SOURCE: briefing (2026-11-29)\nKIND: feedback\nITEM: ' + a.dataset.item + '\n'
+      + 'VERDICT: ' + a.dataset.verdict + (note.trim() ? '\n의견: ' + note.trim() : '');
+    a.textContent = '보내는 중…';
+    inboxCreate(title, body, 'feedback').then(function (r) {
+      if (r.ok) {
+        a.textContent = '피드백 고맙습니다 (#' + r.number + ')';
+        return;
+      }
+      window.open(prefillUrl(title, body, 'feedback'), '_blank', 'noopener');
+      a.textContent = '피드백 화면을 열었습니다';
+    });
+  });
+});
+
+// 읽음 기록 (task-93). 근거와 한계는 backlog/assets/briefing/README.md 참조.
+try {
+  var RK = 'liv-briefing-read';
+  var read = JSON.parse(localStorage.getItem(RK) || '[]');
+  if (read.indexOf('2026-11-29') < 0) {
+    read.push('2026-11-29');
+    localStorage.setItem(RK, JSON.stringify(read));
+  }
+} catch (e) { /* 저장소가 막힌 브라우저면 그냥 기록하지 않는다 */ }
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "56f2ecb667db487b82dc24020c16d8a2"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
