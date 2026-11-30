@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSA 가 깨진다는 것: 무엇이 무너지고, 2026년 11월 지금 어디쯤인가</title>
+<meta name="description" content="RSA 가 깨진다는 말의 정확한 뜻과, 필요한 큐비트 추정이 10억에서 2만 대로 내려온 7년, 그리고 아직 70개 수준인 실제 논리 큐비트 사이의 거리를 그림으로 정리했다.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RSA 가 깨진다는 것: 무엇이 무너지고, 2026년 11월 지금 어디쯤인가">
+<meta property="og:description" content="RSA 가 깨진다는 말의 정확한 뜻과, 필요한 큐비트 추정이 10억에서 2만 대로 내려온 7년, 그리고 아직 70개 수준인 실제 논리 큐비트 사이의 거리를 그림으로 정리했다.">
+<meta property="og:url" content="https://til.kil9.dev/2026/rsa-quantum-break/">
+<meta property="og:site_name" content="today i learned">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --text: #1B2027;
+    --text-muted: #4E5A66;
+    --text-faint: #6E7A86;
+    --rule: #E3E7EB;
+    --accent: #1A5FC8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171B;
+      --text: #E7EAEE;
+      --text-muted: #A9B3BD;
+      --text-faint: #7E8994;
+      --rule: #2A3037;
+      --accent: #82B1F0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
+  h2 { margin: 40px 0 12px; font-size: 1.0625rem; font-weight: 600; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 1.25em; }
+  li { margin: 0 0 4px; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  code { font-family: ui-monospace, "SF Mono", monospace; font-size: 0.9em; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
+  .lede { color: var(--text-muted); margin-bottom: 24px; }
+  .note { font-size: 0.875rem; color: var(--text-muted); }
+  figure.fig { margin: 20px 0 28px; }
+  figure.fig svg { display: block; width: 100%; height: auto; }
+  figure.fig figcaption { margin-top: 8px; font-size: 0.8125rem; color: var(--text-faint); }
+  svg text { font-family: inherit; fill: var(--text); }
+  svg .m { fill: var(--text-muted); }
+  svg .f { fill: var(--text-faint); }
+  svg .a { fill: var(--accent); }
+  svg .ln { stroke: var(--rule); fill: none; }
+  svg .lm { stroke: var(--text-faint); fill: none; }
+  svg .la { stroke: var(--accent); fill: none; }
+  svg .bx { fill: none; stroke: var(--text-faint); }
+  svg .bxa { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+  svg .bar { fill: var(--text-faint); }
+  svg .bar-soft { fill: var(--rule); }
+  svg .dot { fill: var(--accent); }
+  svg .dotm { fill: var(--text-faint); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0 28px; }
+  .stat { border-top: 1px solid var(--rule); padding-top: 10px; }
+  .stat .v { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat .k { font-size: 0.8125rem; color: var(--text-muted); }
+  @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+  .tbl-scroll { overflow-x: auto; margin: 12px 0 24px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.875rem; }
+  th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 600; color: var(--text-muted); }
+  .liv { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; margin: 20px 0; color: var(--text-muted); }
+  .liv img { grid-column: 1; grid-row: 1; width: 28px; height: 28px; margin-top: 2px; border-radius: 50%; background: #FFFFFF; }
+  .liv p { grid-column: 2; margin: 0 0 8px; }
+  .sources { font-size: 0.8125rem; color: var(--text-muted); }
+  .sources li { margin-bottom: 6px; }
+  footer {
+    margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule);
+    font-size: 0.8125rem; color: var(--text-faint);
+  }
+</style>
+<!-- PAGEOG:START -->
+<link rel="canonical" href="https://til.kil9.dev/2026/rsa-quantum-break/">
+<meta property="og:image" content="https://til.kil9.dev/og/default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RSA 가 깨진다는 것: 공개키에서 비밀키를 계산해 내는 기계까지의 거리. 필요 큐비트 추정은 2천만에서 2만 대로, 실증된 논리 큐비트는 70개, 전환 마감은 2029-2035">
+<!-- PAGEOG:END -->
+<!-- PAGENAV-CSS:START -->
+<style>
+  /* 하단 글 이동(TASK-98). backlog/assets/relink-pages.py 가 생성한다 — 손으로 고치지 말 것. */
+  .pagenav {
+    --pn-rule: var(--rule, #E3E7EB); --pn-faint: var(--text-faint, #6E7A86);
+    --pn-accent: var(--accent, #1A5FC8); --pn-text: var(--text, #1B2027);
+    margin: 56px 0 0; padding-top: 20px; border-top: 1px solid var(--pn-rule);
+    display: grid; gap: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .pagenav {
+      --pn-rule: var(--rule, #2A3037); --pn-faint: var(--text-faint, #7E8994);
+      --pn-accent: var(--accent, #82B1F0); --pn-text: var(--text, #E7EAEE);
+    }
+  }
+  .pagenav a { color: var(--pn-text); text-decoration: none; font-size: 0.9375rem; }
+  .pagenav a:hover, .pagenav a:focus-visible {
+    color: var(--pn-accent); text-decoration: underline; text-underline-offset: 3px;
+  }
+  .pagenav .pn-label {
+    display: inline-block; min-width: 3em; margin-right: 6px;
+    color: var(--pn-faint); font-size: 0.75rem; letter-spacing: 0.06em;
+  }
+  .pagenav .pn-topic { margin: 6px 0 0; font-size: 0.8125rem; }
+  .pagenav .pn-topic a { color: var(--pn-faint); font-size: inherit; }
+  /* 좁은 화면 가로 넘침 방지(TASK-153). 가운뎃점으로만 이은 나열·긴 경로·긴 식별자 code 는
+     끊을 곳이 없어 390px 에서 페이지를 가로로 밀어냈다. anywhere 는 grid·flex 항목의
+     최소 폭까지 줄여 주지만 표 칸에 주면 열이 글자 단위로 쪼그라드니, 표 안은 break-word 로
+     두고 표 자체의 넘침은 .table-wrap 같은 스크롤 상자에 맡긴다. */
+  main { overflow-wrap: anywhere; }
+  main table { overflow-wrap: break-word; }
+  .tbl-scroll { overflow-x: auto; }
+</style>
+<!-- PAGENAV-CSS:END -->
+<!-- PAGEVT:START -->
+<style>
+  /* 페이지 전환(TASK-152). backlog/assets/relink-pages.py 가 생성한다 — 손으로 고치지 말 것. */
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  ::view-transition-group(*) {
+    animation-duration: 280ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+</style>
+<script>
+  (function () {
+    function isHome(u) {
+      try { var p = new URL(u, location.href).pathname; return p === "/" || p === "/index.html"; }
+      catch (e) { return false; }
+    }
+    addEventListener("pagereveal", function (e) {
+      var h1 = document.querySelector("h1");
+      if (h1) h1.style.viewTransitionName = "";
+      var from = window.navigation && navigation.activation && navigation.activation.from;
+      if (!e.viewTransition || !h1 || !from || !isHome(from.url)) return;
+      h1.style.viewTransitionName = "page-title";
+      e.viewTransition.finished.finally(function () { h1.style.viewTransitionName = ""; });
+    });
+    addEventListener("pageswap", function (e) {
+      var h1 = document.querySelector("h1");
+      if (!e.viewTransition || !h1 || !e.activation || !e.activation.entry) return;
+      if (!isHome(e.activation.entry.url)) return;
+      var r = h1.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) h1.style.viewTransitionName = "page-title";
+    });
+  })();
+</script>
+<!-- PAGEVT:END -->
+<!-- PAGETOC-CSS:START -->
+<style>
+  /* 절 앵커·목차(TASK-108). backlog/assets/relink-pages.py 가 생성한다 — 손으로 고치지 말 것. */
+  h2 { text-wrap: balance; }
+  h2[id] { scroll-margin-block-start: 1rem; }
+  .h-anchor {
+    margin-left: 0.35em; font-weight: 400; text-decoration: none;
+    color: var(--text-faint, #6E7A86); opacity: 0; transition: opacity 0.12s;
+  }
+  h2:hover > .h-anchor, .h-anchor:focus-visible { opacity: 1; }
+  /* 터치 기기는 hover 가 없어 영영 안 보인다 — 옅게라도 늘 띄운다. */
+  @media (hover: none) { .h-anchor { opacity: 0.4; } }
+  .pagetoc {
+    --tc-rule: var(--rule, #E3E7EB); --tc-faint: var(--text-faint, #6E7A86);
+    --tc-accent: var(--accent, #1A5FC8); --tc-text: var(--text, #1B2027);
+    --tc-muted: var(--text-muted, #4E5A66);
+    margin: 28px 0 36px; padding: 14px 0; border-top: 1px solid var(--tc-rule);
+    border-bottom: 1px solid var(--tc-rule);
+  }
+  @media (prefers-color-scheme: dark) {
+    .pagetoc {
+      --tc-rule: var(--rule, #2A3037); --tc-faint: var(--text-faint, #7E8994);
+      --tc-accent: var(--accent, #82B1F0); --tc-text: var(--text, #E7EAEE);
+      --tc-muted: var(--text-muted, #A9B3BD);
+    }
+  }
+  .pagetoc-label {
+    margin: 0 0 8px; color: var(--tc-faint);
+    font-size: 0.75rem; letter-spacing: 0.06em;
+  }
+  .pagetoc ol {
+    margin: 0; padding: 0; list-style: none;
+    display: grid; gap: 4px;
+  }
+  .pagetoc a { color: var(--tc-text); text-decoration: none; font-size: 0.875rem; }
+  .pagetoc a:hover, .pagetoc a:focus-visible {
+    color: var(--tc-accent); text-decoration: underline; text-underline-offset: 3px;
+  }
+  /* 넓은 화면에서는 목차를 본문 왼쪽 여백에 sticky 레일로 띄운다(TASK-115). 그 아래
+     폭에서는 위의 인라인 블록 그대로라 목차가 사라지는 구간이 없다.
+     1200px 근거: 본문 720px 양옆에 240px 씩 남는 지점이고, 레일 192 + 간격 32 = 224 가
+     거기 들어간다. 더 낮추면 레일이 본문에 닿고, 더 올리면 흔한 노트북 폭에서 안 보인다.
+     `main >` 로 한정하는 이유는 <main> 이 없는 자체 스타일 페이지 때문이다 — 그런 곳에서
+     absolute 를 걸면 기준이 body 로 올라가 레일이 엉뚱한 자리에 뜬다. */
+  @media (min-width: 1200px) {
+    main { position: relative; }
+    main > .pagetoc {
+      position: absolute; top: 0; bottom: 0; right: 100%;
+      width: 192px; margin: 0 32px 0 0; padding: 0;
+      border-top: 0; border-bottom: 0;
+    }
+    /* absolute 박스를 main 높이만큼 늘려 두고 그 안을 sticky 로 붙인다. position: fixed 로
+       하면 본문이 끝난 뒤 footer·하단 내비 구간까지 레일이 따라온다. */
+    main > .pagetoc .pagetoc-inner { position: sticky; top: 48px; }
+    main > .pagetoc .pagetoc-label { display: none; }
+    main > .pagetoc ol { gap: 7px; }
+    main > .pagetoc a {
+      /* faint 는 13px 에서 라이트 대비가 4.38:1 로 AA(4.5:1)에 못 미친다. 조용한 톤은
+         유지하되 한 단계 진한 muted(7.05:1)를 쓴다. */
+      display: block; color: var(--tc-muted);
+      font-size: 0.8125rem; line-height: 1.45;
+    }
+    main > .pagetoc a.current { color: var(--tc-accent); }
+    main > .pagetoc a:hover, main > .pagetoc a:focus-visible {
+      color: var(--tc-accent); text-decoration: none;
+    }
+  }
+</style>
+<!-- PAGETOC-CSS:END -->
+</head>
+<body>
+<main>
+  <p class="home-top" style="margin:0 0 28px;font-size:0.8125rem"><a href="../../">← today i learned</a></p>
+
+  <h1>RSA 가 깨진다는 것: 무엇이 무너지고, 2026년 11월 지금 어디쯤인가</h1>
+  <p class="lede">세 줄 요약. ① RSA 가 깨진다는 건 수학이 틀렸다는 뜻이 아니라, 누구나 보는 공개키에서 비밀키를 계산해 낼 기계가 생긴다는 뜻이다. ② 그 기계에 필요한 큐비트 추정은 7년 만에 2천만 개에서 2만 개대로 내려왔다. ③ 실제 기계는 오류 보정된 큐비트 70개 수준이라 아직 멀지만, 업계는 2029-2035년을 전환 마감으로 잡고 이미 움직이고 있다.</p>
+
+  <div class="liv"><img src="data:image/webp;base64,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" alt="리브" width="72" height="72"><p>"양자컴퓨터가 RSA 를 깬다"는 헤드라인이 석 달에 한 번씩 돌아옵니다. 매번 반쯤 맞고 반쯤 과장이라, 이번엔 최신 논문·발표를 모아 그림으로 거리를 재 봤습니다.</p></div>
+
+  <!-- PAGETOC:START -->
+<nav class="pagetoc" aria-label="목차">
+  <div class="pagetoc-inner">
+  <p class="pagetoc-label">목차</p>
+  <ol>
+    <li><a href="#rsa-는-곱하기는-쉽고-되돌리기는-어렵다에-기대고-있다">RSA 는 '곱하기는 쉽고 되돌리기는 어렵다'에 기대고 있다</a></li>
+    <li><a href="#깨진다의-정확한-뜻-공개키에서-비밀키를-계산해-낸다">'깨진다'의 정확한 뜻: 공개키에서 비밀키를 계산해 낸다</a></li>
+    <li><a href="#필요한-큐비트-추정은-7년-만에-천-분의-일로-내려왔다">필요한 큐비트 추정은 7년 만에 천 분의 일로 내려왔다</a></li>
+    <li><a href="#그런데-실제-기계는-어디까지-왔나">그런데 실제 기계는 어디까지 왔나</a></li>
+    <li><a href="#그런데-왜-다들-지금-서두르나-지금-훔치고-나중에-푼다">그런데 왜 다들 지금 서두르나: '지금 훔치고 나중에 푼다'</a></li>
+    <li><a href="#그래서-일정은-2029-2035-사이에-줄이-그어져-있다">그래서 일정은: 2029-2035 사이에 줄이 그어져 있다</a></li>
+    <li><a href="#개인이-할-일은-생각보다-적다">개인이 할 일은 생각보다 적다</a></li>
+    <li><a href="#출처">출처</a></li>
+  </ol>
+  </div>
+</nav>
+<script>
+(function () {
+  function init() {
+    var toc = document.querySelector('main > .pagetoc');
+    if (!toc || !window.IntersectionObserver) return;
+    var links = toc.querySelectorAll('a[href^="#"]');
+    var pairs = [], i, h;
+    for (i = 0; i < links.length; i++) {
+      h = document.getElementById(decodeURIComponent(links[i].getAttribute('href').slice(1)));
+      if (h) pairs.push([h, links[i]]);
+    }
+    if (!pairs.length) return;
+    var cur = null;
+    function update() {
+      var best = pairs[0][1];
+      for (var j = 0; j < pairs.length; j++) {
+        if (pairs[j][0].getBoundingClientRect().top <= 80) best = pairs[j][1];
+        else break;
+      }
+      if (best === cur) return;
+      if (cur) cur.classList.remove('current');
+      cur = best;
+      cur.classList.add('current');
+    }
+    var io = new IntersectionObserver(update);
+    for (i = 0; i < pairs.length; i++) io.observe(pairs[i][0]);
+    update();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<!-- PAGETOC:END -->
+  <h2 id="rsa-는-곱하기는-쉽고-되돌리기는-어렵다에-기대고-있다" data-anchor="auto">RSA 는 '곱하기는 쉽고 되돌리기는 어렵다'에 기대고 있다<a class="h-anchor" href="#rsa-는-곱하기는-쉽고-되돌리기는-어렵다에-기대고-있다" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <p>RSA 의 비밀은 큰 소수 두 개 p, q 다. 둘을 곱한 n 은 공개키로 세상에 뿌리고, p 와 q 는 숨긴다. 곱하는 건 컴퓨터에게 순식간이지만, n 만 보고 p 와 q 를 찾아내는 소인수분해는 자릿수가 커질수록 폭발적으로 어려워진다. RSA-2048 의 n 은 십진수로 617자리다.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 680 250" role="img" aria-label="소수 두 개를 곱하는 방향은 쉽고, 곱을 소인수분해하는 방향은 어렵다는 것을 보여주는 그림">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--text-muted)"/></marker>
+        <marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker>
+      </defs>
+      <rect class="bx" x="20" y="70" width="170" height="110" rx="8"/>
+      <text x="105" y="100" text-anchor="middle" font-size="13" class="m">비밀 (개인키 재료)</text>
+      <text x="105" y="132" text-anchor="middle" font-size="20" font-weight="700">p × q</text>
+      <text x="105" y="160" text-anchor="middle" font-size="12" class="f">예: 61 × 53</text>
+      <rect class="bxa" x="490" y="70" width="170" height="110" rx="8"/>
+      <text x="575" y="100" text-anchor="middle" font-size="13" class="a">공개 (공개키)</text>
+      <text x="575" y="132" text-anchor="middle" font-size="20" font-weight="700">n</text>
+      <text x="575" y="160" text-anchor="middle" font-size="12" class="f">예: 3233</text>
+      <line class="lm" x1="200" y1="100" x2="478" y2="100" stroke-width="1.5" marker-end="url(#ar)"/>
+      <text x="340" y="88" text-anchor="middle" font-size="13">곱하기: 순식간</text>
+      <line class="la" x1="480" y1="150" x2="202" y2="150" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ara)"/>
+      <text x="340" y="174" text-anchor="middle" font-size="13" class="a">소인수분해: 617자리면 사실상 불가능</text>
+      <text x="340" y="216" text-anchor="middle" font-size="12" class="f">일반 컴퓨터의 최고 기록은 RSA-250 (829비트, 2020년, CPU 약 2,700 코어-년)</text>
+      <text x="340" y="236" text-anchor="middle" font-size="12" class="f">RSA-2048 은 그보다 2.5배 긴 수다</text>
+    </svg>
+    <figcaption>그림 1. RSA 는 화살표 하나가 일방통행이라는 사실 위에 서 있다. 점선 화살표를 빠르게 달릴 수 있는 기계가 나오면 끝이다.</figcaption>
+  </figure>
+
+  <h2 id="깨진다의-정확한-뜻-공개키에서-비밀키를-계산해-낸다" data-anchor="auto">'깨진다'의 정확한 뜻: 공개키에서 비밀키를 계산해 낸다<a class="h-anchor" href="#깨진다의-정확한-뜻-공개키에서-비밀키를-계산해-낸다" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <p>1994년 피터 쇼어가 찾은 쇼어 알고리즘은 양자컴퓨터에서 소인수분해를 다항 시간에 푼다. 그러니까 '깨진다'는 건 암호문을 하나하나 뚫는다는 게 아니라, 공개키 n 만 받아서 p, q 를 구하고 그걸로 비밀키를 통째로 재구성한다는 뜻이다. 비밀키를 손에 넣으면 할 수 있는 일은 두 가지다.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 680 280" role="img" aria-label="공개키가 쇼어 알고리즘을 거쳐 비밀키가 되고, 그 결과 과거 통신 해독과 서명 위조가 가능해지는 흐름도">
+      <rect class="bxa" x="20" y="110" width="130" height="60" rx="8"/>
+      <text x="85" y="136" text-anchor="middle" font-size="14" font-weight="600">공개키 n</text>
+      <text x="85" y="156" text-anchor="middle" font-size="11" class="f">인증서에 누구나 보임</text>
+      <line class="lm" x1="152" y1="140" x2="198" y2="140" stroke-width="1.5" marker-end="url(#ar)"/>
+      <rect class="bx" x="200" y="100" width="140" height="80" rx="8" stroke-dasharray="4 3"/>
+      <text x="270" y="132" text-anchor="middle" font-size="14" font-weight="600">쇼어 알고리즘</text>
+      <text x="270" y="152" text-anchor="middle" font-size="11" class="f">오류 보정된</text>
+      <text x="270" y="166" text-anchor="middle" font-size="11" class="f">대형 양자컴퓨터 필요</text>
+      <line class="lm" x1="342" y1="140" x2="388" y2="140" stroke-width="1.5" marker-end="url(#ar)"/>
+      <rect class="bx" x="390" y="110" width="110" height="60" rx="8"/>
+      <text x="445" y="136" text-anchor="middle" font-size="14" font-weight="600">p, q</text>
+      <text x="445" y="156" text-anchor="middle" font-size="11" class="f">→ 비밀키 복원</text>
+      <path class="lm" d="M502,130 C540,130 540,60 572,60" stroke-width="1.5" marker-end="url(#ar)"/>
+      <path class="lm" d="M502,150 C540,150 540,220 572,220" stroke-width="1.5" marker-end="url(#ar)"/>
+      <text x="576" y="50" font-size="13" font-weight="600">① 엿보기</text>
+      <text x="576" y="68" font-size="11" class="m">녹화해 둔 과거 통신을</text>
+      <text x="576" y="83" font-size="11" class="m">사후에 해독</text>
+      <text x="576" y="210" font-size="13" font-weight="600">② 사칭하기</text>
+      <text x="576" y="228" font-size="11" class="m">인증서·업데이트·</text>
+      <text x="576" y="243" font-size="11" class="m">거래 서명을 위조</text>
+    </svg>
+    <figcaption>그림 2. 쇼어 알고리즘이 하는 일은 '공개키 → 비밀키' 한 단계다. 피해는 그 뒤에 두 갈래로 난다.</figcaption>
+  </figure>
+
+  <p>중요한 건 RSA 하나가 아니라는 점이다. 같은 쇼어 알고리즘의 변형이 타원곡선 암호(ECC)도 푼다. 요즘 HTTPS 의 키 교환(ECDHE), SSH 키, 비트코인·이더리움 서명이 다 ECC 라서, 'RSA 가 깨진다'는 말은 사실상 '지금 쓰는 공개키 암호 전체가 깨진다'는 말의 대표 표현이다. 반면 AES 같은 대칭키 암호와 해시는 양자컴퓨터로도 키 길이를 두 배로 늘리면 되는 정도라 공황 대상이 아니다.</p>
+
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>암호</th><th>어디에 쓰나</th><th>양자 이후</th></tr></thead>
+    <tbody>
+      <tr><td>RSA</td><td>인증서 서명, 구형 키 교환</td><td>깨짐 (쇼어)</td></tr>
+      <tr><td>ECC (ECDH, ECDSA, Ed25519)</td><td>HTTPS 키 교환, SSH, 암호화폐 서명</td><td>깨짐 (쇼어 변형, RSA 보다 오히려 적은 자원)</td></tr>
+      <tr><td>AES-256, SHA-256</td><td>실제 데이터 암호화, 해시</td><td>버팀 (그로버 알고리즘은 제곱근 가속이라 키 길이로 상쇄)</td></tr>
+      <tr><td>ML-KEM, ML-DSA (격자 기반)</td><td>2024년 NIST 표준이 된 대체재</td><td>버티도록 설계됨</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="필요한-큐비트-추정은-7년-만에-천-분의-일로-내려왔다" data-anchor="auto">필요한 큐비트 추정은 7년 만에 천 분의 일로 내려왔다<a class="h-anchor" href="#필요한-큐비트-추정은-7년-만에-천-분의-일로-내려왔다" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <p>"언제 깨지나"의 첫 번째 축은 '깨는 데 큐비트가 몇 개 드나'다. 이 숫자는 하드웨어가 아니라 알고리즘·오류 보정 기법이 좋아지면서 빠르게 줄고 있다. 2019년 구글의 기드니와 에케로가 2천만 개(8시간)를 제시했고, 2025년 5월 기드니가 같은 하드웨어 가정으로 100만 개 미만(1주 미만)까지 끌어내렸다. 2026년에는 하드웨어 구조 자체를 바꾼 제안이 쏟아지며 10만, 1만 대까지 내려왔다.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 680 330" role="img" aria-label="RSA-2048 을 깨는 데 필요한 물리 큐비트 추정치의 로그 막대 차트. 2012년 약 10억에서 2026년 약 1만 4천까지 줄었고, 현재 가장 큰 칩은 약 1,100개다">
+      <text x="20" y="22" font-size="13" font-weight="600">RSA-2048 을 깨는 데 필요한 물리 큐비트 (추정, 로그 눈금)</text>
+      <!-- axis: log10 3 → x=200, 66px per decade, log 9 → 596 -->
+      <line class="ln" x1="200" y1="40" x2="200" y2="270"/>
+      <line class="ln" x1="266" y1="40" x2="266" y2="270"/>
+      <line class="ln" x1="332" y1="40" x2="332" y2="270"/>
+      <line class="ln" x1="398" y1="40" x2="398" y2="270"/>
+      <line class="ln" x1="464" y1="40" x2="464" y2="270"/>
+      <line class="ln" x1="530" y1="40" x2="530" y2="270"/>
+      <line class="ln" x1="596" y1="40" x2="596" y2="270"/>
+      <text x="200" y="288" text-anchor="middle" font-size="11" class="f">1천</text>
+      <text x="266" y="288" text-anchor="middle" font-size="11" class="f">1만</text>
+      <text x="332" y="288" text-anchor="middle" font-size="11" class="f">10만</text>
+      <text x="398" y="288" text-anchor="middle" font-size="11" class="f">100만</text>
+      <text x="464" y="288" text-anchor="middle" font-size="11" class="f">1천만</text>
+      <text x="530" y="288" text-anchor="middle" font-size="11" class="f">1억</text>
+      <text x="596" y="288" text-anchor="middle" font-size="11" class="f">10억</text>
+
+      <text x="190" y="64" text-anchor="end" font-size="12">2012 파울러 외</text>
+      <rect class="bar" x="200" y="52" width="396" height="18"/>
+      <text x="590" y="65" text-anchor="end" font-size="11" style="fill:var(--bg)">약 10억</text>
+
+      <text x="190" y="100" text-anchor="end" font-size="12">2019 기드니·에케로</text>
+      <rect class="bar" x="200" y="88" width="286" height="18"/>
+      <text x="492" y="101" font-size="11" class="m">2천만 · 8시간</text>
+
+      <text x="190" y="136" text-anchor="end" font-size="12">2025.5 기드니</text>
+      <rect class="bar" x="200" y="124" width="196" height="18"/>
+      <text x="402" y="137" font-size="11" class="m">100만 미만 · 1주 미만</text>
+
+      <text x="190" y="172" text-anchor="end" font-size="12">2026.2 아이스버그 퀀텀</text>
+      <rect class="bar" x="200" y="160" width="132" height="18"/>
+      <text x="338" y="173" font-size="11" class="m">10만 미만 · 약 1달</text>
+
+      <text x="190" y="208" text-anchor="end" font-size="12">2026.10 알리스&amp;밥</text>
+      <rect class="bar" x="200" y="196" width="89" height="18"/>
+      <text x="295" y="209" font-size="11" class="m">22,593 (고양이 큐비트) · 3.1일</text>
+
+      <text x="190" y="244" text-anchor="end" font-size="12">2026.3 케인 외 (중성원자)</text>
+      <rect class="bar" x="200" y="232" width="76" height="18"/>
+      <text x="282" y="245" font-size="11" class="m">1.1만-1.4만 · 대신 수개월 단위로 느림</text>
+
+      <line class="la" x1="203" y1="40" x2="203" y2="270" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="206" y="312" font-size="11" class="a">↑ 지금 가장 큰 칩 ≈ 1,100개 (오류 보정 전 물리 큐비트)</text>
+    </svg>
+    <figcaption>그림 3. 막대가 위에서 아래로 줄어드는 속도가 이 분야의 체감 속도다. 단, 아래쪽 세 개는 저마다 다른 종류의 하드웨어를 가정한 이론 추정이라 서로 직접 비교할 수 없고, 어느 것도 실증이 아니다.</figcaption>
+  </figure>
+
+  <p>큐비트 수와 시간은 서로 바꿔 먹을 수 있다. 큐비트를 적게 쓰는 설계는 대체로 오래 걸린다. 그래서 위 숫자들을 '이제 1만 4천 개면 된다'로 읽으면 과장이고, '조건만 맞으면 몇 만 개 수준의 기계로도 며칠-몇 달에 깰 수 있다는 이론적 경로가 여럿 생겼다'로 읽는 편이 정확하다.</p>
+
+  <div class="liv"><img src="data:image/webp;base64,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" alt="리브" width="72" height="72"><p>2026년 3월 구글은 비트코인이 쓰는 256비트 타원곡선을 논리 큐비트 1,200-1,450개로 푸는 회로도 냈습니다. RSA 보다 ECC 가 먼저 떨어질 수 있다는 얘기라, 코인 쪽이 더 시끄러운 데는 이유가 있습니다.</p></div>
+
+  <h2 id="그런데-실제-기계는-어디까지-왔나" data-anchor="auto">그런데 실제 기계는 어디까지 왔나<a class="h-anchor" href="#그런데-실제-기계는-어디까지-왔나" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <p>여기서 구분해야 할 게 물리 큐비트와 논리 큐비트다. 물리 큐비트는 칩에 박힌 실제 소자이고 오류가 많다. 여러 물리 큐비트를 묶어 오류를 계속 고쳐 주면 믿고 쓸 수 있는 논리 큐비트 하나가 된다. 쇼어 알고리즘에 필요한 건 논리 큐비트이고, RSA-2048 에는 약 1,400개가 든다(기드니 2025 기준).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 680 230" role="img" aria-label="RSA-2048 에 필요한 논리 큐비트 약 1,400개와 2026년 실증된 논리 큐비트 70개, 30개를 비교한 막대 차트">
+      <text x="20" y="22" font-size="13" font-weight="600">오류 보정된 논리 큐비트: 필요량 vs 실증 (선형 눈금)</text>
+      <!-- scale: 1500 → 440px, x0 = 200 -->
+      <line class="ln" x1="200" y1="36" x2="200" y2="196"/>
+      <text x="190" y="60" text-anchor="end" font-size="12">RSA-2048 (필요)</text>
+      <rect class="bar-soft" x="200" y="48" width="411" height="20"/>
+      <rect class="bxa" x="200" y="48" width="411" height="20" rx="0"/>
+      <text x="606" y="62" text-anchor="end" font-size="11" class="a">약 1,400</text>
+
+      <text x="190" y="96" text-anchor="end" font-size="12">256비트 ECC (필요)</text>
+      <rect class="bar-soft" x="200" y="84" width="352" height="20"/>
+      <rect class="bxa" x="200" y="84" width="352" height="20"/>
+      <text x="547" y="98" text-anchor="end" font-size="11" class="a">1,200-1,450</text>
+
+      <text x="190" y="140" text-anchor="end" font-size="12">IBM·시카고대 (2026.7)</text>
+      <rect class="bar" x="200" y="128" width="21" height="20"/>
+      <text x="227" y="142" font-size="11" class="m">70</text>
+
+      <text x="190" y="176" text-anchor="end" font-size="12">인플렉션 (2026.9)</text>
+      <rect class="bar" x="200" y="164" width="9" height="20"/>
+      <text x="215" y="178" font-size="11" class="m">30</text>
+
+      <text x="200" y="218" font-size="11" class="f">실증된 것은 '오류를 고치며 계산을 돌렸다'는 수준이고, 쇼어 알고리즘 규모의 긴 계산은 아직이다.</text>
+    </svg>
+    <figcaption>그림 4. 필요량은 테두리 막대, 실증은 채운 막대. 2026년 최대 실증이 필요량의 약 5%다. 필요한 연산 길이(게이트 수천만-수억 개)까지 따지면 거리는 훨씬 멀다.</figcaption>
+  </figure>
+
+  <div class="stats">
+    <div class="stat"><div class="v">21</div><div class="k">실제 양자컴퓨터에서 쇼어 알고리즘으로 인수분해한 가장 큰 수 (2012년 이후 그대로)</div></div>
+    <div class="stat"><div class="v">약 5%</div><div class="k">RSA-2048 필요 논리 큐비트 대비 2026년 최대 실증 (70 / 1,400)</div></div>
+    <div class="stat"><div class="v">28-49%</div><div class="k">10년 안에 'RSA-2048 을 24시간 안에 깨는 기계'가 나올 확률 (전문가 26명 설문, 2025)</div></div>
+  </div>
+
+  <p>가끔 "중국 연구진이 양자컴퓨터로 RSA 를 깼다"는 뉴스가 돈다. 대부분 D-Wave 같은 어닐링 장비나 고전-양자 혼합 기법으로 22-48비트짜리 작은 수를 분해한 결과다. 2048비트와는 규모가 아예 다르고, 쇼어 알고리즘처럼 키 길이를 늘려도 버티는 방법이 아니라서 RSA-2048 위협의 증거로 보지 않는 것이 연구자들의 대체적인 평가다.</p>
+
+  <h2 id="그런데-왜-다들-지금-서두르나-지금-훔치고-나중에-푼다" data-anchor="auto">그런데 왜 다들 지금 서두르나: '지금 훔치고 나중에 푼다'<a class="h-anchor" href="#그런데-왜-다들-지금-서두르나-지금-훔치고-나중에-푼다" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <p>기계가 10년 뒤에 나온다면 10년 뒤에 바꾸면 될 것 같지만, 공격자는 오늘 오가는 암호문을 그냥 저장해 둘 수 있다. 기계가 나오는 날 과거 녹화분을 한꺼번에 푼다. 그래서 '비밀로 남아야 하는 기간'이 긴 데이터일수록 이미 늦었을 수 있다.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 680 220" role="img" aria-label="지금 저장한 암호문을 양자컴퓨터 등장 후 해독하는 시나리오와, 데이터 보존 기간과 전환 기간의 합이 양자컴퓨터 등장 시점을 넘으면 위험하다는 모스카 부등식을 보여주는 타임라인">
+      <line class="lm" x1="30" y1="110" x2="650" y2="110" stroke-width="1.5" marker-end="url(#ar)"/>
+      <circle class="dot" cx="80" cy="110" r="6"/>
+      <text x="80" y="92" text-anchor="middle" font-size="12" font-weight="600">오늘</text>
+      <text x="80" y="136" text-anchor="middle" font-size="11" class="m">암호문 녹화·저장</text>
+      <circle class="dotm" cx="470" cy="110" r="6"/>
+      <text x="470" y="92" text-anchor="middle" font-size="12" font-weight="600">Q-Day</text>
+      <text x="470" y="136" text-anchor="middle" font-size="11" class="m">쓸 만한 양자컴퓨터 등장</text>
+      <text x="580" y="92" text-anchor="middle" font-size="12" class="a">일괄 해독</text>
+      <path class="la" d="M80,152 L80,162 L580,162 L580,152" stroke-width="1.5"/>
+      <text x="330" y="180" text-anchor="middle" font-size="11" class="a">x: 이 데이터가 비밀이어야 하는 기간 (의료·외교·영업비밀은 수십 년)</text>
+      <path class="lm" d="M80,58 L80,48 L300,48 L300,58" stroke-width="1"/>
+      <text x="190" y="40" text-anchor="middle" font-size="11" class="m">y: 내 시스템을 새 암호로 바꾸는 데 걸리는 기간</text>
+      <text x="340" y="210" text-anchor="middle" font-size="12" font-weight="600">x + y 가 Q-Day 까지 남은 시간보다 길면, 오늘 이미 위험하다 (모스카 부등식)</text>
+    </svg>
+    <figcaption>그림 5. 구글이 '암호화 쪽 위협은 이미 현재형, 서명 쪽은 미래형'이라고 구분한 이유가 이 그림이다. 서명은 위조가 실시간으로만 의미 있어서 기계가 나오기 전에만 바꾸면 된다.</figcaption>
+  </figure>
+
+  <h2 id="그래서-일정은-2029-2035-사이에-줄이-그어져-있다" data-anchor="auto">그래서 일정은: 2029-2035 사이에 줄이 그어져 있다<a class="h-anchor" href="#그래서-일정은-2029-2035-사이에-줄이-그어져-있다" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <figure class="fig">
+    <svg viewBox="0 0 680 300" role="img" aria-label="2024년부터 2035년까지 양자 암호 전환 타임라인. NIST 표준 발표, 기드니 추정, 구글 2029 목표, NIST 2030 비권장, NSA 2033, 2035 금지가 표시됨">
+      <!-- years 2024..2035: x = 40 + (y-2024)*54 -->
+      <line class="lm" x1="30" y1="150" x2="660" y2="150" stroke-width="1.5"/>
+      <rect class="bar-soft" x="94" y="142" width="540" height="16"/>
+      <text x="364" y="176" text-anchor="middle" font-size="11" class="f">2025 전문가 설문: 이 구간(2035년까지) 안에 Q-Day 가 올 확률 28-49%</text>
+      <g font-size="11" class="f">
+        <text x="40" y="196" text-anchor="middle" class="f">2024</text>
+        <text x="148" y="196" text-anchor="middle" class="f">2026</text>
+        <text x="256" y="196" text-anchor="middle" class="f">2028</text>
+        <text x="364" y="196" text-anchor="middle" class="f">2030</text>
+        <text x="472" y="196" text-anchor="middle" class="f">2032</text>
+        <text x="634" y="196" text-anchor="middle" class="f">2035</text>
+      </g>
+      <!-- above: what happened -->
+      <circle class="dotm" cx="83" cy="150" r="5"/>
+      <line class="ln" x1="83" y1="145" x2="83" y2="40"/>
+      <text x="87" y="36" font-size="11">2024.8 NIST 양자내성 표준 확정</text>
+      <text x="87" y="50" font-size="11" class="f">ML-KEM · ML-DSA · SLH-DSA</text>
+      <circle class="dotm" cx="116" cy="150" r="5"/>
+      <line class="ln" x1="116" y1="145" x2="116" y2="70"/>
+      <text x="120" y="78" font-size="11">2025.5 기드니: 100만 미만</text>
+      <circle class="dotm" cx="161" cy="150" r="5"/>
+      <line class="ln" x1="161" y1="145" x2="161" y2="100"/>
+      <text x="165" y="106" font-size="11">2026.3 구글: 자사 전환 2029년 목표</text>
+      <circle class="dotm" cx="193" cy="150" r="5"/>
+      <line class="ln" x1="193" y1="145" x2="193" y2="126"/>
+      <text x="197" y="130" font-size="11">2026.7-10 논리 70개 · 추정 2만 대</text>
+      <!-- below: deadlines -->
+      <circle class="dot" cx="310" cy="150" r="6"/>
+      <line class="la" x1="310" y1="156" x2="310" y2="222"/>
+      <text x="306" y="236" text-anchor="end" font-size="12" class="a">2029 구글</text>
+      <circle class="dot" cx="364" cy="150" r="6"/>
+      <line class="la" x1="364" y1="156" x2="364" y2="246"/>
+      <text x="360" y="260" text-anchor="end" font-size="12" class="a">2030 NIST: RSA·ECC 비권장</text>
+      <circle class="dot" cx="526" cy="150" r="6"/>
+      <line class="la" x1="526" y1="156" x2="526" y2="222"/>
+      <text x="530" y="236" font-size="12" class="a">2033 NSA 국가안보 시스템</text>
+      <circle class="dot" cx="634" cy="150" r="6"/>
+      <line class="la" x1="634" y1="156" x2="634" y2="270"/>
+      <text x="630" y="284" text-anchor="end" font-size="12" class="a">2035 NIST: RSA·ECC 사용 금지</text>
+    </svg>
+    <figcaption>그림 6. 위쪽은 이미 일어난 일, 아래쪽은 마감선이다. 마감선이 전부 전문가들이 '10년 안에 올 수도'라고 본 구간 안쪽에 그어져 있다. 과거 암호 교체는 10-20년씩 걸렸다.</figcaption>
+  </figure>
+
+  <p>전환은 이미 꽤 진행됐다. 크롬·파이어폭스·사파리 최신판과 클라우드플레어는 기존 X25519 와 새 ML-KEM 을 겹쳐 쓰는 하이브리드 키 교환(X25519MLKEM768)을 기본으로 켜 두었고, 클라우드플레어 집계로 이를 지원하는 클라이언트는 2024년 초 3% 미만에서 2026년 2월 60% 이상이 됐다. OpenSSH 도 10.0 부터 양자내성 하이브리드 키 교환이 기본이다. 남은 큰 숙제는 서명 쪽(인증서 체계 전체)과, 업데이트가 안 되는 장비·오래된 사내 시스템이다.</p>
+
+  <h2 id="개인이-할-일은-생각보다-적다" data-anchor="auto">개인이 할 일은 생각보다 적다<a class="h-anchor" href="#개인이-할-일은-생각보다-적다" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <ul>
+    <li>브라우저·OS·SSH 클라이언트를 최신으로 유지한다. 키 교환은 이미 알아서 양자내성으로 바뀌는 중이다.</li>
+    <li>서버를 운영한다면 TLS 라이브러리와 OpenSSH 버전을 올려 하이브리드 키 교환이 협상되는지 확인한다.</li>
+    <li>암호화폐는 한 번 송금에 쓴 주소(공개키가 체인에 드러난 주소)를 재사용하지 않는다. 공개키가 노출돼야 쇼어 알고리즘의 입력이 생긴다.</li>
+    <li>수십 년 비밀이어야 하는 자료를 지금 공개키 암호로만 보호해 전송하고 있다면, 그건 지금 문제다.</li>
+  </ul>
+
+  <div class="liv"><img src="data:image/webp;base64,UklGRogFAABXRUJQVlA4IHwFAABwGgCdASpIAEgAPlEejUSjoaEVLAZYOAUEs4Bodrijd9RV9ADyxvZhrt38L4W+Jz1l7P+q3kDm1vmeFHa5/yu8nZK/z/ha6gV6H/u+O1+q/6D2AP5N/dv956cX+n/k/P19Bf9//I/AZ/Kf6x/uv7N2Xf2n9kP9ZkYt9T7NB3In1E+H2WiTqaOqvQ8ALk3ktZ3k1hbhPMbeUiUiRUIn+YMIOMOU4Rw/uZroRwrCL7D8QKaSgDKC2qxvxzqdNBnLQGYW39G1sIyhO3P+Z2clha5zxcIY2xnM4c2SuzgAAP7+Cay/yrsZ/TG3/SzXnJHI6UYwAk+iePn4RqhirDCpu4/p5qPh/9wvevYEtg7qOC5guDdzds9QfyA+9T6f+nYjEdrQH58KkZ5oa4ObXg6jpZMOQR3GK1ryrdVqhLWRUZKdkTx/bMxbCjzzLLKxEdYYDHtcbDxCWEhoL1YNfDVM9DooxQxaQeNjnt2/l/Ww3L9xoEqc9tpoztr3gNdlOH73oc+Yqf1ZohilasyfX12s6QMMJFjEPKp1ZS8YswnPIUhZTBlfzDa3DV1si1Bmj5XYlqnQ6gCUNI+I2B2vRS7cyTgj/s9FOEC6PZAG6nAHWsooMG9x7qD53UFNEupVABLVm0Z2hidvznLOz+DMSuhkDWh6tV/tYftf+NRnlWhfL6bwJcRFyJWqNIWoxywVQSeAMTiw/MyVB+EWOz6B8QlwDhtlTb7t8f5z9ptopxQlqiCZGuXHCYt/D5QuGh3al+WWAMS/j4qKNSEQKu+enwViDgTivI8ahc9zOYv6vbfRdXjKH1LjPXwcEycZQA6gf1tJRpaH28X84CV8FyjUb0i+wVnl5dtNmVZJCxJGB/Lg7l1O9rbiCOIx2XUMrohPBwkEvOjpgNE8nfb+fOZNSpaoOacbG7qfFz0RXGJ4l8wmXh3NkSSUChMdtVaYMbSBHPv04lNEjo342bPMiUMA2hyZ/zduL98SGGNTkR8hTk3/BTSOPy/KkiZxOCcGfY++zFxBn/IimL4aZZulkhmNx/P9+ZeP+mn6TDBPEdshrkkWrzU7X8dV2mdOEv5T3989fxc3d/hjCCK1buzD7N6CwV/e2B4Szh8qH0gB3rZFG2fz7+bS++ZzgSNGw5UGwqrv/g85fD3Id3Qlf9Sgxz7BFL4bJtDtrFWBo629J6sv+iexYTz99GC9V+yirpgS67vRrnhZ16CGsc18JLdsds1zxxNeTOy3ulcwHCN8bpfFURuUCo3QDCqBmTHr0jjsvWz3BK2lMz8dmiaUwPrRv4vtnnmblqdQYbCqBCEztlfEQyUOWnwmYkNL7BrDiwCNXw/V/p11jl/Bmk2IFS3Pn/eADlg/5adUI7rblr5GAxlE5bO2lC8UtVkaSCPG1x9rEcU8j29KUmtSnhE1bffHjAEUMiClglf6zpj56+9Gzh5F0AwZqyZsT8YvTrYvdx8I6R/YpzZTFt/7683MCwufJ56ltiPGGnQe6VQR6K0Zqj2Fjlozul/BhsvwyHwkDWXv+e4SColknIyjwNMwpDeIlxgq/8BsxfJAy1CWicHX/w/bkv7xT1ypE8tM4pvM2nagZNXOGGUd8hRj1+Lz7bos7JiLpVdtaj6DW630FWVP/HbcQnCnhz4Y0KPno5fqaywFB8wtrAonKN7lRGLm0+3ky8k/JwiPsClkbVwUDCIxnGcvIjXlvAuWoZZJ2WI31cOeonv7Wq5PkoizcYoiHEJz7qyX+o53ml1NHmagXX73nLGgyO5Hrvz1bxr4ZaU0wHkE/h7Zs9smQ7CsEAUIj/C/s5NTtAHdUVWTIbFHdG9kqx4z5cD6bz9lOw0L57DEE+QZabaUbQTxjrJyfqz3GjHllVAAAAA=" alt="리브" width="72" height="72"><p>정리하면, '내일 RSA 가 깨진다'는 과장이고 '아직 한참 멀었으니 괜찮다'도 틀렸습니다. 깨는 데 드는 비용은 해마다 줄고 있고, 바꾸는 데는 해가 여러 번 바뀌니까요. 반년쯤 뒤에 그림 3 막대가 또 짧아졌는지 다시 볼 생각입니다.</p></div>
+
+  <hr>
+  <h2 id="출처" data-anchor="auto">출처<a class="h-anchor" href="#출처" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <ul class="sources">
+    <li>Gidney, <a href="https://arxiv.org/abs/2505.15917">How to factor 2048 bit RSA integers with less than a million noisy qubits</a> (arXiv, 2025.5) · <a href="https://blog.google/security/tracking-cost-of-quantum-factori/">Google 보안 블로그 해설</a></li>
+    <li>The Quantum Insider, <a href="https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048/">Alice &amp; Bob Estimates 22,593 Qubits to Break RSA-2048</a> (2026.10.29)</li>
+    <li>Quantum Sentinel, <a href="https://quantumsentinel.uk/when-will-quantum-computers-break-rsa-2029-2035/">When Will Quantum Computers Break RSA-2048? The Published Estimates, 2019 to 2026</a> (아이스버그 퀀텀·케인 외 추정 정리)</li>
+    <li>PostQuantumSecurity.org, <a href="https://www.postquantumsecurity.org/trackers/qubit-estimates.html">How Many Qubits Does It Take to Break RSA and ECC? (Live Tracker)</a></li>
+    <li>Google Quantum AI, <a href="https://research.google/pubs/securing-elliptic-curve-cryptocurrencies-against-quantum-vulnerabilities-resource-estimates-and-mitigations/">Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities</a> (2026.3)</li>
+    <li>Google, <a href="https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/">Quantum frontiers may be closer than they appear</a> (2026.3) · Dark Reading, <a href="https://www.darkreading.com/application-security/google-2029-deadline-quantum-safe-cryptography">Google Sets 2029 Deadline for Quantum-Safe Cryptography</a></li>
+    <li>IBM, <a href="https://newsroom.ibm.com/2026-07-30-ibm-and-the-university-of-chicago-demonstrate-quantum-advantage,-establishing-trusted-quantum-computation-on-logical-circuits">IBM and the University of Chicago Demonstrate Quantum Advantage</a> (2026.7.30) · <a href="https://news.uchicago.edu/story/ibm-uchicago-demonstrate-quantum-advantage-outperforming-traditional-computers-quantum">UChicago News</a></li>
+    <li>Infleqtion, <a href="https://infleqtion.com/infleqtion-achieves-30-entangled-logical-qubits-on-its-sqale-quantum-computer/">Infleqtion Achieves 30 Entangled Logical Qubits</a> (2026.9)</li>
+    <li>Global Risk Institute, <a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/">Quantum Threat Timeline Report 2025</a></li>
+    <li>Encryption Consulting, <a href="https://www.encryptionconsulting.com/nist-ir-8547-final-pqc-transition/">NIST IR 8547 Is Final: RSA and ECC Now Have an Expiry Date</a> · CryptoNext, <a href="https://www.cryptonext-security.com/en/blog/new-nist-report-2030-becomes-the-deadline-for-post-quantum-migration/">2030 Becomes the Deadline for Post-Quantum Migration</a></li>
+    <li>Cloudflare, <a href="https://blog.cloudflare.com/radar-origin-pq-key-transparency-aspa/">Radar 포스트퀀텀 집계 확장</a> (2026.2)</li>
+    <li>PostQuantum.com, <a href="https://postquantum.com/post-quantum/quantum-48-bit-rsa-2048/">Quantum Computer Factors Record 48-Bit Number</a> · arXiv, <a href="https://arxiv.org/html/2410.14397v1">The State of Factoring on Quantum Computers</a></li>
+  </ul>
+  <p class="note">수치는 2026-11-30 기준 공개 보도·논문에서 가져왔다. 2026년 추정치들은 대부분 프리프린트이고 서로 다른 하드웨어를 가정하므로 순위표가 아니라 추세로 읽는 것이 맞다. NIST IR 8547 의 최종본 여부는 2차 보도 기준이다.</p>
+
+  <!-- PAGENAV:START -->
+<nav class="pagenav" aria-label="글 이동">
+  <a href="../pine-on-downloads-folder/"><span class="pn-label">이전</span>Pine 을 다운로드 폴더에 켜 두는 것은 기본 설정으로는 권하지 않는다: 읽고 알리는 일만 맡기고, 옮기는 일은 모델 밖에 둔다</a>
+  <p class="pn-topic"><a href="../../?topic=security">보안 글 더 보기 →</a></p>
+</nav>
+<!-- PAGENAV:END -->
+  <footer><p><a href="../../">← today i learned</a></p></footer>
+</main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "56f2ecb667db487b82dc24020c16d8a2"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
