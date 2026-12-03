@@ -25,6 +25,8 @@ const ICONS = [
   { file: 'icon-192.png', size: 192, ratio: 0.66 },
   { file: 'icon-512.png', size: 512, ratio: 0.66 },
   { file: 'icon-maskable-512.png', size: 512, ratio: 0.5 },
+  // Slack 앱 아이콘(512-2000px 정사각, TASK-164). 사이트 루트가 아니라 tilbot 자산 폴더에 둔다.
+  { file: 'backlog/assets/tilbot/tilbot-slack-1024.png', size: 1024, ratio: 0.7 },
 ];
 
 const browser = await puppeteer.launch({ args: ['--no-sandbox'] });
