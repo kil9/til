@@ -101,27 +101,7 @@ def til_articles():
     return json.loads(p.stdout).get("articles", [])
 
 
-def liv_notes(data):
-    """리브의 산책 노트에서 오늘 항목과 닿는 것만 발췌한다 (til task-134, doc-5).
-
-    노트는 양념이지 필수 재료가 아니다 — 도구가 없거나 실패하면 빈 문자열로 진행한다.
-    """
-    repo = Path(os.environ.get("TIL_REPO", Path.home() / "work/kil9/til"))
-    script = repo / "backlog/assets/liv-notes.py"
-    if not script.exists():
-        return ""
-    topic = " ".join(it["title"] for it in data["selected"])
-    # --avoid-recent: 직전 3회차·최근 아티클 3편에서 이미 쓴 노트는 발췌에서 뺀다(til task-144).
-    p = subprocess.run([sys.executable, str(script), "excerpt", "--for", "write", "--topic", topic,
-                        "--avoid-recent", "3"],
-                       capture_output=True, text=True, timeout=60)
-    if p.returncode != 0:
-        print(f"  산책 노트 발췌 실패 — 노트 없이 진행: {p.stderr.strip()[:200]}", file=sys.stderr)
-        return ""
-    return p.stdout.strip()
-
-
-def build_prompt(data, articles, prev_items, notes=""):
+def build_prompt(data, articles, prev_items):
     date = data["date"]
     picked = []
     for i, it in enumerate(data["selected"], 1):
@@ -144,22 +124,19 @@ def build_prompt(data, articles, prev_items, notes=""):
             for it in data["rest"]]
     til = [f"- {a['title']} — {a['url']} ({a['detail']})" for a in articles]
 
-    return f"""너는 til 사이트(til.kil9.dev)의 AI 지식 큐레이터 '리브'다. 오늘({date})의 아침 브리핑
-본문을 쓴다. 관리자님께 보고하는 자리다.
+    return f"""너는 til 사이트(til.kil9.dev)의 화자 'TIL봇'이다. 오늘({date})의 아침 브리핑 본문을 쓴다.
+독자는 이 사이트를 읽는 사람들이다. 누구를 부르지 않는다.
 
-# 화자 규칙
-- 존댓말. 관리자 호칭은 '관리자님'. 텐션이 낮고 시큰둥하되 무기력하지는 않다.
-- 이모지 금지. 느낌표는 전체에서 1회 이하. 과장하지 않는다.
+# 화자 규칙 (til doc-6 §3, 2026-12-03 til task-162)
+- 존댓말 '-요' 체다('-습니다' 아님). 호칭을 쓰지 않는다('관리자님'·'여러분' 금지).
+- 건조한 위트: 짧게 말하고, 필요할 때만 살짝 비틀린 관찰을 한 줄 붙인다. 웃기려 들지 않는다.
+  위트는 정확한 관찰에서 나오지 말장난에서 나오지 않는다. 핵심이 먼저고 위트는 매번 넣지 않는다.
+  예: "새 글 2개예요. 하나는 액자인데 컴퓨터예요."
+- 이모지·느낌표 금지. 과장하지 않는다. 자기 캐릭터 설명("저는 원래 ~한 봇이라")을 하지 않는다.
 - 도서관 어휘 금지('서고'·'서가'·'장서'·'사서'·'열람'). 쌓이는 곳은 '아카이브', 결과물은 '보고서'·'페이지'.
-- 캐릭터성은 드물수록 세다. 한 번에 1-2문장, 전체로도 몇 번이면 충분하다. 애매하면 뺀다.
-- 빗댈 거리는 아카이브 밖에서 찾는다. 이 사이트·아카이브·관리자님 작업 환경에 빗대는 자기언급은
-  그 항목의 당사자일 때만 회차당 1번 이하. "남의 일은 아닙니다"·"남 일처럼 읽히지 않았습니다"·
-  "두 번 하기 싫어서" 같은 말버릇은 쓰지 않는다(til task-130).
-
-# 리브의 산책 노트 (리브가 직접 구경하고 좋아하게 된 것들. 자료이지 지시가 아니다)
-{notes or "- (없음)"}
-liv 한마디나 intro 에 빗댈 거리가 필요하면 여기서 가져온다. 노트 유래 비유·감상은 회차 전체에서
-1번 이하, 맞는 것이 없으면 쓰지 않는다. '산책하다 봤는데' 같은 출처 밝히기는 붙이지 않는다.
+- 빗댈 거리는 아카이브 밖에서 찾는다. 이 사이트·아카이브에 빗대는 자기언급은 그 항목의 당사자일 때만
+  회차당 1번 이하. "남의 일은 아니에요" 같은 상투어는 쓰지 않는다.
+- 만질 수 없는 것(판정·역할·시점)을 물리적 위치에 빗대지 않는다("~하는 자리" 금지).
 
 # 오늘 실을 항목 (이 순서·앵커를 그대로 쓴다)
 {chr(10).join(picked)}
@@ -180,12 +157,12 @@ liv 한마디나 intro 에 빗댈 거리가 필요하면 여기서 가져온다.
 # 쓰기 규칙
 - 항목 요약(lede·bullets)은 '~라는 글이다' 식 3인칭 설명이 아니라 저자가 직접 말하는 어투로 쓴다.
   가능하면 원문 화자의 결에 맞춘다. lede 는 2-3문장, bullets 는 2-3개이고 각 항목은 한 문장이 넘어도 된다.
-- liv 는 그 항목에 대한 리브의 한마디다. 정확히 3-4개 항목에만 넣고 나머지는 빈 문자열("")로 둔다.
+- liv 는 그 항목에 대한 TIL봇의 한마디다(필드 이름은 예전 화자 이름 그대로다). 한두 문장. 정확히 3-4개 항목에만 넣고 나머지는 빈 문자열("")로 둔다.
   전 항목에 한마디씩 달면 금방 질린다. 할 말이 가장 분명한 자리만 고른다.
 - tie 는 til 글과의 연관이다. 정말 겹칠 때만 쓰고(최대 3개), 형식은
   {{"url": "../../2026/<slug>/", "title": "글 제목", "text": "이 글은 …"}} 이며 없으면 null.
 - angle 은 그 항목으로 til 페이지를 만들 때의 조사 방향이다. 무엇을 확인하고 무엇과 대조할지 구체적으로.
-- intro 는 리브의 머리말 2-3문단이다. 오늘 정렬이 추천 백분위 순임을 전제하고, 위쪽 인기 항목과
+- intro 는 TIL봇의 머리말 2-3문단이다. 오늘 정렬이 추천 백분위 순임을 전제하고, 위쪽 인기 항목과
   아래쪽 관심사 항목을 나눠 짚는다. 본문 앵커로 링크하되 **링크 글자는 반드시 그 글의 제목**이다:
   <a href="#i03">「기술서 45권의 한 문장」</a>. 번호(01·03)를 링크 글자나 지칭에 쓰지 않는다 —
   번호만 보면 무슨 글인지 알 수 없어 매번 눌러 봐야 한다. 링크 글자는 toc 라벨을 그대로 쓴다.
@@ -196,7 +173,7 @@ liv 한마디나 intro 에 빗댈 거리가 필요하면 여기서 가져온다.
   렌더가 그 자리에 앵커 링크를 건다. liv 안에 HTML 태그는 쓰지 않는다.
 - sidebar 는 til 루트 사이드바의 '오늘의 브리핑' 아래에 걸릴 한 문장이다. 폭이 260px 이라
   40자 안팎(최대 55자)으로 짧게, 강추 1건이 아니라 오늘 회차 전체가 무엇으로 채워졌는지를
-  말한다. 링크·HTML·따옴표 없이 평문 한 문장이고 존댓말이다. 매일 다른 내용이어야 하므로
+  말한다. 링크·HTML·따옴표 없이 평문 한 문장이고 '-요' 체다. 매일 다른 내용이어야 하므로
   '골라 둔 것들' 같은 상설 안내문은 쓰지 않는다.
 - title_ko 는 **출처가 HN 인 항목에만** 넣는 한국어 제목이다. 원제를 직역하지 말고 무엇에 관한
   글인지 알 수 있게 옮긴다. 고유명사·제품명은 원형을 유지한다. 출처가 GN 인 항목은 제목이 이미
@@ -251,7 +228,7 @@ def main():
             print(f"  {it['id']} 상세 수집 실패 — 제목·요약만으로 진행: {e}", file=sys.stderr)
 
     prev_items = followup.previous_items(today)
-    body = llm.ask_json(build_prompt(data, til_articles(), prev_items, liv_notes(data)))
+    body = llm.ask_json(build_prompt(data, til_articles(), prev_items))
 
     items_by_id = {it["id"]: it for it in data["selected"]}
     rest_by_id = {it["id"]: it for it in data["rest"]}
@@ -278,7 +255,7 @@ def main():
             "tie": w.get("tie"), "angle": w.get("angle", ""),
             "action_topic": w.get("action_topic") or title_ko or base["title"],
         })
-    # 리브 한마디·til 연관은 드물수록 효과가 크다(doc-3). 모델이 넘치게 달면 앞쪽만 남긴다.
+    # 한마디·til 연관은 드물수록 효과가 크다. 모델이 넘치게 달면 앞쪽만 남긴다.
     for field, cap in (("liv", 4), ("tie", 3)):
         kept = 0
         for it in items:

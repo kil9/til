@@ -44,7 +44,7 @@ for attempt in 1 2 3; do
   if git -C "$REPO" diff --cached --quiet; then
     pushed=1; break
   fi
-  git -C "$REPO" commit --quiet -m "[auto] 리브 주간 리캡 $TODAY"
+  git -C "$REPO" commit --quiet -m "[auto] 주간 리캡 $TODAY"
   if git -C "$REPO" push --quiet origin main 2>/dev/null; then
     pushed=1; break
   fi

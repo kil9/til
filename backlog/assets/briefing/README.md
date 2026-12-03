@@ -1,4 +1,6 @@
-# 리브의 아침 브리핑 — 페이지 템플릿과 노출 정책 (task-81)
+# 아침 브리핑 — 페이지 템플릿과 노출 정책 (task-81)
+
+> 2026-12-03(task-162)부터 화자는 리브가 아니라 TIL봇(doc-6)이다. 말투는 존댓말 '-요'·호칭 없음, 마크는 인라인 SVG(`render.tilbot_mark`)이고 산책 노트 발췌는 쓰지 않는다. JSON 필드 이름 `liv` 는 상태 호환을 위해 그대로 둔다. 그 전 회차 페이지는 리브 그대로 남는다.
 
 파일럿(`drafts/daily-report-pilot.html`, 비커밋 v5)을 정리한 결과물이다. 발행 잡(task-85)이
 이 템플릿에 값을 채워 페이지를 만든다.
@@ -27,7 +29,7 @@
 | `{{ROOT_REL}}` | 사이트 루트 상대경로. `p/briefing/` 은 `../../`, `p/briefing/<날짜>/` 는 `../../../` |
 | `{{ARCHIVE_REL}}` | 아카이브 상대경로(task-87). 그전까지는 `{{ROOT_REL}}p/briefing/` |
 | `{{SCANNED}}` / `{{PICKED}}` | 훑은 건수 / 선별 건수 |
-| `{{INTRO}}` | 리브 머리말. `<p>` 여러 개, 첫 문단에 `.sticker-hero` 스티커 하나 |
+| `{{INTRO}}` | TIL봇 머리말. `<p>` 여러 개, 첫 문단에 `.mark-hero`(56px 마크) 하나 |
 | `{{PICK_ANCHOR}}` / `{{PICK_TITLE}}` / `{{PICK_LINE}}` | 강추 1건의 앵커(`i05` 등) · 그 글 제목(앵커 링크의 글자) · 왜 권하는지 한 줄 |
 | `{{TOC_ITEMS}}` | `<li><a href="#i01">…</a></li>` 목록. 순서는 본문과 같다 |
 | `{{DAYNAV}}` | 이전/다음 회차 이동 내비(task-92). `<!-- DAYNAV:START -->`\~`END` 마커 안에 들어간다 |
@@ -59,7 +61,7 @@
 
 ```html
 <div class="tiebox"><span class="lbl">til 연관</span><a href="{{ROOT_REL}}2026/<slug>/">글 제목</a> 이 …</div>
-<div class="liv"><img src="data:image/webp;base64,…" alt="리브" width="72" height="72"><p>한마디</p></div>
+<div class="tilbot"><svg class="tilbot-mark" viewBox="0 0 100 100" …>…</svg><p>한마디</p></div>
 ```
 
 ## 주간 리캡 (task-91, 형식은 task-117)
@@ -84,7 +86,7 @@
 | 헤드라인 | 모델 | `{{TITLE}}` + `{{DESCRIPTION}}`(`.dek` 로 제목 아래 한 줄) |
 | 타임라인 | 코드 | `{{TIMELINE}}` |
 | 이야기 | 모델 | `{{BODY}}` |
-| 마무리 | 모델 | `{{CLOSING}}`(리브 코멘트 자리) |
+| 마무리 | 모델 | `{{CLOSING}}`(TIL봇 코멘트, 마크는 `{{MARK}}`) |
 
 - **헤드라인에 새 필드를 만들지 않았다.** 기존 `title`·`description` 이 이미 그 역할이라
   headline 필드를 따로 파면 모델이 둘을 어정쩡하게 나눠 쓴다. 프롬프트가 둘이 같은 말을

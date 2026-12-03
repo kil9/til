@@ -3,7 +3,7 @@
 
 템플릿과 자산은 til 저장소(전용 클론)에서 읽는다.
   backlog/assets/briefing/{template,item,item-rest}.html
-  backlog/assets/liv/stickers-pastel/*-256.webp, avatar-expression-*-72.webp
+  backlog/assets/tilbot/tilbot-avatar.svg (화자 마크, 2026-12-03 task-162 부터 — 그전엔 리브 스티커·표정 아바타)
   index.html 의 파비콘 base64
 
 같은 내용을 두 곳에 쓴다.
@@ -27,9 +27,15 @@ BASE = Path(__file__).resolve().parent
 STATE = BASE / "state"
 KST = timezone(timedelta(hours=9))
 
-# 아침 브리핑에 어울리는 컷만 추린다. 날짜로 돌려 매일 같은 그림이 되지 않게 한다.
-HERO_STICKERS = ["mug-sip", "paper-pile", "chin-rest", "point-side", "magnify", "carry-stack", "box-hug"]
-AVATARS = ["base", "curious", "troubled", "satisfied", "awkward", "yawn"]
+
+
+def tilbot_mark(repo, cls, size, label=True):
+    """TIL봇 마크를 인라인 SVG 로 낸다(til doc-6 §2). 외곽선은 currentColor 라 CSS 가 다크 반전한다.
+    표정이 없는 마크라 리브 때처럼 아바타를 돌려 쓰지 않는다."""
+    svg = (repo / "backlog/assets/tilbot/tilbot-avatar.svg").read_text(encoding="utf-8").strip()
+    inner = re.sub(r"^<svg[^>]*>|</svg>$", "", svg)
+    aria = 'role="img" aria-label="TIL봇"' if label else 'aria-hidden="true"'
+    return f'<svg class="{cls}" viewBox="0 0 100 100" width="{size}" height="{size}" {aria}>{inner}</svg>'
 # 이보다 크면 경고. 실측은 100KB 안팎(본문이 대부분, 자산 29KB)이라 구 상한 100KB 는
 # 매 회차 걸려 경고가 일상이 됐다 — 매일 뜨는 경고는 곧 안 보게 된다. 여유를 5배로 잡아
 # '뜨면 진짜 이상한 것' 으로 되돌린다. 연 365회차라도 500KB × 365 = 178MB 로 Pages 한도
@@ -258,18 +264,14 @@ def foot(it):
 
 def render(data, repo, root_rel, dates=(), nav_prefix="../"):
     tdir = repo / "backlog/assets/briefing"
-    liv_dir = repo / "backlog/assets/liv"
-    day = datetime.fromisoformat(data["date"]).toordinal()
-    hero = liv_dir / "stickers-pastel" / f"{HERO_STICKERS[day % len(HERO_STICKERS)]}-256.webp"
+    mark = tilbot_mark(repo, "tilbot-mark", 28)
 
     labels = label_by_anchor(data)
     intro = [numbers_to_titles(p, labels, "머리말") for p in data.get("intro", [])]
     if intro:
-        sticker = (f'<img class="sticker-hero" src="data:image/webp;base64,{b64(hero)}" '
-                   f'alt="{esc(hero.stem.replace("-256", ""))} 포즈의 리브 스티커">')
-        intro[0] = intro[0].replace("<p>", "<p>" + sticker, 1)
+        intro[0] = intro[0].replace("<p>", "<p>" + tilbot_mark(repo, "mark-hero", 56, label=False), 1)
 
-    items_html, avatar_i = [], 0
+    items_html = []
     for it in data["items"]:
         tie = ""
         if it.get("tie"):
@@ -278,10 +280,7 @@ def render(data, repo, root_rel, dates=(), nav_prefix="../"):
                    f'<a href="{esc(root_rel + t["url"].lstrip("./"))}">{esc(t["title"])}</a> {esc(t["text"])}</div>\n')
         liv = ""
         if it.get("liv"):
-            av = liv_dir / f"avatar-expression-{AVATARS[avatar_i % len(AVATARS)]}-72.webp"
-            avatar_i += 1
-            liv = ('    <div class="liv">'
-                   f'<img src="data:image/webp;base64,{b64(av)}" alt="리브" width="72" height="72">'
+            liv = (f'    <div class="tilbot">{mark}'
                    f'<p>{titles_to_links(esc(it["liv"]), labels, skip=it["anchor"])}</p></div>\n')
         items_html.append(fill(tdir.joinpath("item.html").read_text(encoding="utf-8"), {
             "ANCHOR": esc(it["anchor"]), "RANK": esc(it["rank"]), "URL": esc(it["url"]),

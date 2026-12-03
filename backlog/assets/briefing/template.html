@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>리브의 아침 브리핑 · {{DATE}}</title>
+<title>아침 브리핑 · {{DATE}}</title>
 <meta name="description" content="{{DESCRIPTION}}">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://til.kil9.dev/p/briefing/{{DATE}}/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
 <meta property="og:type" content="article">
-<meta property="og:title" content="리브의 아침 브리핑 · {{DATE}}">
+<meta property="og:title" content="아침 브리핑 · {{DATE}}">
 <meta property="og:description" content="{{DESCRIPTION}}">
 <meta property="og:url" content="https://til.kil9.dev/p/briefing/{{DATE}}/">
 <meta property="og:site_name" content="today i learned">
@@ -44,7 +44,7 @@
   code { font-family: ui-monospace, "SF Mono", monospace; font-size: 0.9em; }
   .meta { color: var(--text-faint); font-size: 0.8125rem; margin: 0 0 4px; }
 
-  /* 머리말: 좌 리브 코멘트 + 우 오늘의 개요(읽기 전에 소비하는 지도) */
+  /* 머리말: 좌 TIL봇 머리말 + 우 오늘의 개요(읽기 전에 소비하는 지도) */
   .head { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px;
           margin: 28px 0 40px; align-items: start; }
   .toc { background: var(--panel); border-radius: 12px; padding: 14px 16px; }
@@ -82,15 +82,16 @@
   .followup .st.done { color: var(--accent); }
   .followup .note { color: var(--text-faint); }
 
-  /* 리브 코멘트 */
-  .liv { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; margin: 0; }
-  .liv img { grid-column: 1; grid-row: 1; width: 28px; height: 28px; margin-top: 2px;
-             border-radius: 50%; background: #FFFFFF; }
-  .liv p { grid-column: 2; margin: 0 0 8px; color: var(--text-muted); font-size: 0.9375rem; }
-  .liv p:last-child { margin-bottom: 0; }
-  .liv a { color: var(--text); text-decoration: underline;
+  /* TIL봇 코멘트(til task-160·162). 마크는 인라인 SVG, 외곽선만 다크 반전한다. */
+  .tilbot { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; margin: 0; }
+  .tilbot .tilbot-mark { grid-column: 1; grid-row: 1; width: 28px; height: 28px; margin-top: 2px; }
+  .tilbot-mark, .mark-hero { color: #1C1D1F; }
+  @media (prefers-color-scheme: dark) { .tilbot-mark, .mark-hero { color: #F2F2F0; } }
+  .tilbot p { grid-column: 2; margin: 0 0 8px; color: var(--text-muted); font-size: 0.9375rem; }
+  .tilbot p:last-child { margin-bottom: 0; }
+  .tilbot a { color: var(--text); text-decoration: underline;
            text-decoration-color: var(--accent); text-underline-offset: 3px; }
-  .liv a:hover { color: var(--accent); }
+  .tilbot a:hover { color: var(--accent); }
   .sticker-inline { float: right; height: 132px; width: auto; margin: 0 0 12px 20px;
                     shape-outside: margin-box; }
   .intro p { margin: 0 0 12px; color: var(--text-muted); font-size: 0.9375rem; }
@@ -98,17 +99,14 @@
   .intro a { color: var(--text); text-decoration: underline;
              text-decoration-color: var(--accent); text-underline-offset: 3px; }
   .intro a:hover { color: var(--accent); }
-  .sticker-hero { float: left; width: auto; height: 104px; margin: 0 20px 10px 0;
-                  shape-outside: margin-box; }
-  @media (max-width: 640px) { .sticker-hero { float: none; display: block;
-                              margin: 0 auto 16px; } }
+  .mark-hero { float: left; width: 56px; height: 56px; margin: 2px 16px 8px 0; }
   @media (max-width: 520px) { .sticker-inline { float: none; display: block;
                               margin: 4px auto 16px; } }
-  .side .liv { margin: 0 0 14px; }
-  .side .liv img { width: 22px; height: 22px; }
-  .side .liv p { font-size: 0.875rem; line-height: 1.55; }
+  .side .tilbot { margin: 0 0 14px; }
+  .side .tilbot .tilbot-mark { width: 22px; height: 22px; }
+  .side .tilbot p { font-size: 0.875rem; line-height: 1.55; }
 
-  /* 항목: 좌(글) + 우(리브 한마디·액션) */
+  /* 항목: 좌(글) + 우(TIL봇 한마디·액션) */
   .item { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 36px;
           border-top: 1px solid var(--rule); padding: 24px 0 22px; align-items: start;
           scroll-margin-top: 20px; }
@@ -230,7 +228,7 @@
 <main>
 <p class="meta"><a href="{{ROOT_REL}}">← today i learned</a></p>
 
-<h1>리브의 아침 브리핑</h1>
+<h1>아침 브리핑</h1>
 <p class="meta">{{DATE_KO}} · <a href="https://news.hada.io/">GeekNews</a> · <a href="https://news.ycombinator.com/">Hacker News</a> {{SCANNED}}건 훑어 {{PICKED}}건 · 정리 Claude Opus 5</p>
 
 <div class="head">
@@ -313,7 +311,7 @@ document.querySelectorAll('button.go').forEach(function (b) {
       steer.classList.add('on');
       steer.querySelector('textarea').focus();
       b.classList.add('armed');
-      b.textContent = '이대로 리브에게 맡기기';
+      b.textContent = '이대로 TIL봇에게 맡기기';
       return;
     }
     var note = steer.querySelector('textarea').value.trim();
@@ -329,11 +327,11 @@ document.querySelectorAll('button.go').forEach(function (b) {
     b.textContent = '접수하는 중';
     var s = document.createElement('p');
     s.className = 'sent';
-    s.textContent = '리브에게 넘기는 중입니다…';
+    s.textContent = 'TIL봇에게 넘기는 중이에요…';
     b.after(s);
     inboxCreate(title, body, 'pending').then(function (r) {
       if (r.ok) {
-        b.textContent = '리브가 작업 중';
+        b.textContent = 'TIL봇이 작업 중';
         s.textContent = '접수했습니다 (#' + r.number + '). 완성되면 til 에 올리고 Slack 으로 알려 드리겠습니다.';
         return;
       }

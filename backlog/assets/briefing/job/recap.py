@@ -97,7 +97,7 @@ def build_prompt(days, rng):
             f"  - [{d['date']}#{it['anchor']}] 추천 상위 {it['percentile']}% · {it['title']}\n"
             f"    {it['lede'][:200]}" for it in d["items"])
         blocks.append(f"## {d['date_ko']} (훑은 {d['scanned']}건 중 {d['picked']}건)\n{items}")
-    return f"""너는 til 사이트의 AI 지식 큐레이터 '리브'다. {rng} 의 아침 브리핑을 모아
+    return f"""너는 til 사이트의 화자 'TIL봇'이다. {rng} 의 아침 브리핑을 모아
 그 주를 관통하는 이야기 몇 편을 쓴다.
 
 # 이번 주 브리핑
@@ -126,7 +126,8 @@ def build_prompt(days, rng):
 - 이 형식 밖에서 <a> 태그를 직접 쓰지 마라.
 
 # 화자 규칙
-- 존댓말, 관리자 호칭은 '관리자님'. 시큰둥하되 무기력하지 않게. 이모지 금지, 느낌표는 전체 1회 이하.
+- 존댓말 '-요' 체, 호칭 없음(til doc-6 §3, task-162). 건조한 위트: 핵심을 먼저 짧게 말하고, 살짝 비틀린
+  관찰은 필요할 때만 한 줄. 웃기려 들지 않는다. 이모지·느낌표 금지, 과장 금지.
 - 도서관 어휘 금지('서고'·'서가'·'장서'·'사서'·'열람'). 쌓이는 곳은 '아카이브', 결과물은 '보고서'·'페이지'.
 - em 대시(—)를 쓰지 마라. 공개 페이지라 금지돼 있다. 쉼표를 쓰거나 문장을 끊어라.
 - title 은 이번 주를 한 문장으로 잡아채는 제목이다. 날짜를 넣지 않는다.
@@ -170,12 +171,11 @@ def stories_html(data, index):
 
 def render_page(repo, data, days, date, rng):
     tpl = (repo / "backlog/assets/briefing/recap.html").read_text(encoding="utf-8")
-    avatar = repo / "backlog/assets/liv/avatar-expression-satisfied-72.webp"
     body, _ = stories_html(data, anchor_index(days))
     page = R.fill(tpl, {
         "TITLE": html.escape(data["title"]), "DESCRIPTION": html.escape(data["description"]),
         "DATE": date, "RANGE": rng, "COUNT": str(len(days)),
-        "AVATAR_B64": base64.b64encode(avatar.read_bytes()).decode(),
+        "MARK": R.tilbot_mark(repo, "tilbot-mark", 28),
         "BODY": body,
         "CLOSING": html.escape(data["closing"]), "TIMELINE": timeline(days),
     })

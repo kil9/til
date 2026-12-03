@@ -38,11 +38,11 @@
   p { margin: 0 0 16px; }
   a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   .meta { color: var(--text-faint); font-size: 0.8125rem; line-height: 1.6; }
-  .liv { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; margin: 28px 0 0; }
-  .liv img { grid-column: 1; grid-row: 1; width: 28px; height: 28px; margin-top: 2px;
-             border-radius: 50%; background: #FFFFFF; }
-  .liv p { grid-column: 2; margin: 0 0 8px; color: var(--text-muted); font-size: 0.9375rem; }
-  .liv p:last-child { margin-bottom: 0; }
+  .tilbot { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; margin: 28px 0 0; }
+  .tilbot .tilbot-mark { grid-column: 1; grid-row: 1; width: 28px; height: 28px; margin-top: 2px; color: #1C1D1F; }
+  @media (prefers-color-scheme: dark) { .tilbot .tilbot-mark { color: #F2F2F0; } }
+  .tilbot p { grid-column: 2; margin: 0 0 8px; color: var(--text-muted); font-size: 0.9375rem; }
+  .tilbot p:last-child { margin-bottom: 0; }
   /* 헤드라인 — 제목 아래 한 줄이 제목이 말하지 않은 것을 보탠다 */
   .dek { margin: 0 0 10px; font-size: 1.0625rem; font-weight: 600; line-height: 1.5;
          letter-spacing: -0.005em; color: var(--text-muted); }
@@ -84,8 +84,8 @@
 
 {{BODY}}
 
-  <div class="liv">
-    <img src="data:image/webp;base64,{{AVATAR_B64}}" alt="리브" width="72" height="72">
+  <div class="tilbot">
+    {{MARK}}
     <p>{{CLOSING}}</p>
   </div>
 

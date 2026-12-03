@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# liv-briefing — 리브의 아침 브리핑을 만들어 til 에 발행한다 (task-80 재료, task-85 발행).
+# liv-briefing — 아침 브리핑(화자 TIL봇, 2026-12-03 전엔 리브)을 만들어 til 에 발행한다 (task-80 재료, task-85 발행).
 #   수집(collect.py) → 1차 선별(select.py) → 상세 + 2차 정리(compose.py)
 #   → 렌더(render.py) → 전용 클론에서 commit·push → Slack 알림
 #
@@ -113,7 +113,7 @@ for attempt in 1 2 3; do
     pushed=1
     break
   fi
-  git -C "$REPO" commit --quiet -m "[auto] 리브 아침 브리핑 $TODAY"
+  git -C "$REPO" commit --quiet -m "[auto] 아침 브리핑 $TODAY"
   if git -C "$REPO" push --quiet origin main 2>/dev/null; then
     pushed=1
     break
