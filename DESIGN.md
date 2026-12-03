@@ -110,6 +110,15 @@ components:
     backgroundColor: "{colors.bg}"
     rounded: "{rounded.full}"
     size: "28px"
+  tilbot-note:
+    backgroundColor: "{colors.box}"
+    textColor: "{colors.text}"
+    typography: "{typography.secondary}"
+    rounded: "{rounded.md}"
+    padding: "14px 16px"
+  tilbot-mark:
+    textColor: "#1C1D1F"
+    size: "28px"
   code-block:
     backgroundColor: "{colors.box}"
     textColor: "{colors.text}"
@@ -291,7 +300,7 @@ Two-Mode Parity 의 적용 대상이 아니다 — 로고의 색은 이 사이�
 ## Shapes
 
 각진 것이 기본이다. 카드·칩·검색 입력·표에는 `border-radius` 가 없다(`0`). 곡률이 붙는 것은 셋뿐이다:
-**`8px`** — 코드 블록, 리브 코멘트, 삽화 이미지. **`50%`** — 아바타(리브 28px·36px, 관리자 36px).
+**`8px`** — 코드 블록, 리브 코멘트, 삽화 이미지. **`50%`** — 아바타(리브 28px·36px, 관리자 36px). TIL봇 마크는 육각형이라 반경을 주지 않는다.
 그 밖의 반경 값(`4px`·`10px`·`12px`)은 자체 스타일을 유지한 채 이관된 개별 아티클에만 남아 있고,
 공통 셸에서는 쓰지 않는다.
 
@@ -368,6 +377,21 @@ Two-Mode Parity 의 적용 대상이 아니다 — 로고의 색은 이 사이�
 - **Avatar:** 28x28, `border-radius: 50%`, 배경 흰색(다크에서 원형 경계가 깨지지 않게), `margin-top: 2px`.
   표정 6종 중 그 문단의 정서에 맞는 것을 고르고 한 페이지에서 같은 표정을 반복하지 않는다.
 - **금지:** 이름 라벨(`리브 —`)을 텍스트로 붙이지 않는다. 아바타가 화자를 나타낸다.
+
+### TIL봇 코멘트 (`.tilbot`) — 신규 페이지의 대화 블록
+
+`.liv` 의 후속이다(m-17). 화자만 TIL봇(doc-6)으로 바뀌고 면·배치는 `.liv` 와 같아서, 두 블록이 섞인
+아카이브에서도 같은 컴포넌트로 읽힌다. 기존 `.liv` 페이지는 바꾸지 않는다.
+
+- **Shape/Color/Layout:** `.liv` 와 같다(`--box`, `8px`, `14px 16px`, grid `auto 1fr`, flex 금지).
+- **Mark:** 28x28 인라인 SVG(`backlog/assets/tilbot/tilbot-avatar.svg`), `margin-top: 2px`. 육각형이라
+  `border-radius`·흰 원 배경이 없다. 외곽선은 `currentColor` 라 `color: #1C1D1F` / 다크 `#F2F2F0` 으로
+  반전하고, 안쪽 초록 면(`#356857`·`#2E5A4C`·`#274D41`)은 두 모드에서 같다. 라이트·다크·`--box` 바탕
+  세 곳에서 28·48px 로 확인했다(TASK-160).
+- **표정 없음:** 아바타는 한 종류다. `.liv` 처럼 정서에 맞춰 고르는 단계가 없다.
+- **16px 이하:** 틈이 사라지므로 테두리 8·틈 6 으로 굵힌 `tilbot-mark-small.svg` 를 쓴다.
+- **금지:** 정본 `tilbot-mark.svg` 를 그대로 인라인하지 않는다(clipPath id 가 코멘트 수만큼 겹친다).
+  이름 라벨을 텍스트로 붙이지 않는다.
 
 ### 스티커 (`.sticker-inline`)
 
