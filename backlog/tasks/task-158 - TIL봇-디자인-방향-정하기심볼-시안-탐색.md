@@ -1,9 +1,10 @@
 ---
 id: TASK-158
 title: TIL봇 디자인 방향 정하기(심볼 시안 탐색)
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-03T07:37:00Z'
+updated_date: '2026-12-03T13:24:00Z'
 labels: []
 milestone: m-17
 dependencies: []
@@ -19,8 +20,8 @@ ordinal: 5000
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 사용자가 TIL봇 심볼 하나를 고른다
-- [ ] #2 고른 안의 설정(외형·쓰임·표기)을 doc 으로 남긴다
-- [ ] #3 사이트 교체 작업을 m-17 태스크로 등록한다
+- [x] #2 고른 안의 설정(외형·쓰임·표기)을 doc 으로 남긴다
+- [x] #3 사이트 교체 작업을 m-17 태스크로 등록한다
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -68,4 +69,6 @@ codex 한도에 걸리면 Antigravity CLI: agy --dangerously-skip-permissions --
 - 표정(눈코입)이 있으면 어떤 화풍이든 공공기관 마스코트처럼 읽혔다. 로고형으로 간 이유다.
 - 색을 지정하지 않으면 모델이 한 회차 안에서 같은 계열로 수렴한다(6회차 전부 코발트, 7·8회차 전부 주황).
 - 네 갈래 반짝이 여백은 AI 제품 기호와 겹쳐 피한다(8회차 c1).
+
+2026-12-03 마무리: 말투는 건조한 위트(사용자 선택). 설정은 doc-6, 사이트 교체는 TASK-160(코멘트 블록·아바타)·161(소개·사이드바·파비콘)·162(아침 브리핑)·163(스티커·삽화)·164(Slack 봇)·165(저장소 규칙 정리).
 <!-- SECTION:NOTES:END -->
