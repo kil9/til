@@ -764,7 +764,7 @@ TEMPLATE = """<!doctype html>
 <meta name="description" content="리브가 구경하다 본 것과 좋아하게 된 것">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="{{CANONICAL}}">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
 <style>
   :root {
     --bg: #FFFFFF; --text: #1B2027; --text-muted: #4E5A66; --text-faint: #6E7A86;
@@ -890,7 +890,7 @@ TEMPLATE = """<!doctype html>
 <h1>{{TITLE}}</h1>
 <p class="meta">{{META}}</p>
 {{MAIN}}
-<footer><a href="{{UP}}../liv-today/">리브</a> · <a href="{{UP}}../../">today i learned</a></footer>
+<footer><a href="{{UP}}../../">today i learned</a></footer>
 </main>
 <script>
 // 취향의 그림·문장을 누르면 기록 속 그 노트로 간다(접힌 날이면 펼친다). 그림은 노트 곁에 따라붙고,

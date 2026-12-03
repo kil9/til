@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>26년 묵은 NIST 타원곡선 시드의 수수께끼를 Claude 가 30분 만에 풀었다: 답은 숨긴 문장의 해시가 아니라 1997년 유닉스 시계로 돌린 lrand48 이었다</title>
 <meta name="description" content="Anthropic Frontier Red Team 의 10월 16일 글을 받아 원문의 재현 코드, Valsorda 의 바운티 종결 글, Weis 의 2023년 조사까지 읽었다. P-256 을 비롯한 NIST 소수체 곡선 다섯 개와 ANSI X9.62 곡선 다섯 개의 시드는 srand48(time()) 으로 초기화한 C 라이브러리 난수를 20바이트씩 끊어 후보로 삼고 곡선 조건을 통과할 때까지 돌린 n번째 후보였다. 생성 레시피, 곡선별 타임스탬프와 후보 번호, 발견 과정, 건너뛴 후보 876 같은 남은 의문, 백도어 의혹에 뜻하는 바를 정리했다.">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
 <meta property="og:type" content="article">
 <meta property="og:title" content="26년 묵은 NIST 타원곡선 시드의 수수께끼를 Claude 가 30분 만에 풀었다: 답은 숨긴 문장의 해시가 아니라 1997년 유닉스 시계로 돌린 lrand48 이었다">
 <meta property="og:description" content="Anthropic Frontier Red Team 의 10월 16일 글을 받아 원문의 재현 코드, Valsorda 의 바운티 종결 글, Weis 의 2023년 조사까지 읽었다. P-256 을 비롯한 NIST 소수체 곡선 다섯 개와 ANSI X9.62 곡선 다섯 개의 시드는 srand48(time()) 으로 초기화한 C 라이브러리 난수를 20바이트씩 끊어 후보로 삼고 곡선 조건을 통과할 때까지 돌린 n번째 후보였다. 생성 레시피, 곡선별 타임스탬프와 후보 번호, 발견 과정, 건너뛴 후보 876 같은 남은 의문, 백도어 의혹에 뜻하는 바를 정리했다.">

@@ -7,7 +7,9 @@
 
 외곽선은 fill="currentColor" 다 — 페이지 CSS 가 color 를 #1C1D1F / 다크 #F2F2F0 으로 준다.
 
-  python3 backlog/assets/tilbot/build-avatar.py   # 같은 디렉터리에 avatar·small svg 를 쓴다
+  python3 backlog/assets/tilbot/build-avatar.py   # 같은 디렉터리에 avatar·small·favicon svg 를 쓴다
+  node backlog/assets/tilbot/render-icons.mjs      # 루트 홈 화면 PNG 아이콘을 굽는다
+  cp backlog/assets/tilbot/tilbot-favicon.svg favicon.svg   # 바꾸면 참조 URL 의 ?v= 를 올린다
 """
 import math
 from pathlib import Path
@@ -26,7 +28,7 @@ def path(pts):
     return "M" + " L".join(f"{x:.2f},{y:.2f}" for x, y in pts) + "Z"
 
 
-def mark(stroke=4.0, gap=3.0, outline=True, outer=46.0):
+def mark(stroke=4.0, gap=3.0, outline=True, outer=46.0, outline_attr='fill="currentColor"', style=""):
     k = math.cos(math.radians(30))  # 변까지 거리 = 꼭짓점 반지름 * cos30
     inner = outer - stroke / k
     core = inner - gap / k if outline else outer
@@ -34,13 +36,13 @@ def mark(stroke=4.0, gap=3.0, outline=True, outer=46.0):
     c = (50.0, 50.0)
     parts = []
     if outline:
-        parts.append(f'<path fill="currentColor" fill-rule="evenodd" d="{path(hexpts(outer))} {path(hexpts(inner))}"/>')
+        parts.append(f'<path {outline_attr} fill-rule="evenodd" d="{path(hexpts(outer))} {path(hexpts(inner))}"/>')
     parts += [
         f'<path fill="{TOP}" d="{path([c, lt, t, rt])}"/>',
         f'<path fill="{LEFT}" d="{path([c, b, lb, lt])}"/>',
         f'<path fill="{RIGHT}" d="{path([c, rt, rb, b])}"/>',
     ]
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' + "".join(parts) + "</svg>"
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' + style + "".join(parts) + "</svg>"
 
 
 VARIANTS = {
@@ -49,6 +51,9 @@ VARIANTS = {
     # 16px 이하(파비콘 등): 테두리·틈을 두 배로 굵힌다. 면만 쓰는 판(outline=False)도 16px 에서
     # 읽히지만 외곽선+틈이라는 마크의 정체가 사라져 고르지 않았다(2026-12-03).
     "tilbot-mark-small.svg": mark(stroke=8, gap=6),
+    # 사이트 파비콘(/favicon.svg, TASK-161). small 판에 외곽선 색을 박고 다크 탭에서 반전한다.
+    "tilbot-favicon.svg": mark(stroke=8, gap=6, outline_attr='class="o"',
+                               style="<style>.o{fill:#1C1D1F}@media (prefers-color-scheme:dark){.o{fill:#F2F2F0}}</style>"),
 }
 
 if __name__ == "__main__":

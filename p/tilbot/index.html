@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIL봇</title>
+<meta name="description" content="이 아카이브의 보고서는 대부분 AI 가 쓴다. 그 사실을 드러내려고 글에 코멘트를 붙이는 화자를 따로 둔다. 2026년 12월부터 그 일을 맡은 TIL봇의 소개.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TIL봇">
+<meta property="og:description" content="이 아카이브의 보고서는 대부분 AI 가 쓴다. 그 사실을 드러내려고 글에 코멘트를 붙이는 화자를 따로 둔다. 2026년 12월부터 그 일을 맡은 TIL봇의 소개.">
+<meta property="og:url" content="https://til.kil9.dev/p/tilbot/">
+<meta property="og:site_name" content="today i learned">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --box: #F4F6F8;
+    --text: #1B2027;
+    --text-muted: #4E5A66;
+    --text-faint: #6E7A86;
+    --rule: #E3E7EB;
+    --accent: #1A5FC8;
+    --mark: #1C1D1F;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171B;
+      --box: #1C2127;
+      --text: #E7EAEE;
+      --text-muted: #A9B3BD;
+      --text-faint: #7E8994;
+      --rule: #2A3037;
+      --accent: #82B1F0;
+      --mark: #F2F2F0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
+  h2 { margin: 40px 0 12px; font-size: 1.0625rem; font-weight: 600; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 1.25em; }
+  li { margin: 0 0 4px; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  code { font-family: ui-monospace, "SF Mono", monospace; font-size: 0.9em; }
+
+  .lede { color: var(--text-muted); font-size: 0.9375rem; margin-bottom: 28px; }
+
+  .hero-mark { display: flex; gap: 24px; align-items: flex-end; margin: 28px 0 8px; color: var(--mark); }
+  .hero-mark svg { display: block; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0 12px; font-size: 0.8125rem; color: var(--text-faint); }
+  .swatches span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatches i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid var(--rule); }
+  figure { margin: 0; }
+  figcaption { margin-top: 6px; font-size: 0.8125rem; color: var(--text-faint); }
+
+  .tilbot {
+    display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start;
+    background: var(--box); border-radius: 8px; padding: 14px 16px; margin: 24px 0;
+    font-size: 0.9375rem;
+  }
+  .tilbot .tilbot-mark { grid-column: 1; grid-row: 1; width: 28px; height: 28px; margin-top: 2px; color: #1C1D1F; }
+  .tilbot p { grid-column: 2; margin: 0 0 8px; }
+  .tilbot p:last-child { margin-bottom: 0; }
+  @media (prefers-color-scheme: dark) { .tilbot .tilbot-mark { color: #F2F2F0; } }
+
+  footer {
+    margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule);
+    font-size: 0.8125rem; color: var(--text-faint);
+  }
+  footer a { color: var(--text-muted); }
+</style>
+<!-- PAGEOG:START -->
+<link rel="canonical" href="https://til.kil9.dev/p/tilbot/">
+<meta property="og:image" content="https://til.kil9.dev/og/default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TIL봇">
+<!-- PAGEOG:END -->
+</head>
+<body>
+<main>
+  <p class="home-top" style="margin:0 0 28px;font-size:0.8125rem"><a href="../../">← today i learned</a></p>
+
+  <h1>TIL봇</h1>
+  <p class="lede">2026년 12월부터 이 아카이브의 글에 코멘트를 붙이는 화자.</p>
+
+  <figure>
+    <div class="hero-mark">
+      <svg class="m96" viewBox="0 0 100 100" width="96" height="96" role="img" aria-label="TIL봇"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg>
+      <svg class="m48" viewBox="0 0 100 100" width="48" height="48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg>
+      <svg class="m28" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg>
+    </div>
+    <figcaption>TIL봇의 마크. 96·48·28px. 글 끝 코멘트에는 28px 로 붙는다.</figcaption>
+  </figure>
+
+  <h2>왜 따로 있는가</h2>
+  <p>이 사이트의 보고서는 대부분 사람이 아니라 Codex 나 Claude 가 조사하고 쓴다. 관리자는 그 사실을 감추지 않고, 글을 쓴 쪽을 화자로 따로 세워 드러내기로 했다. 코멘트 블록에 이 마크가 붙어 있으면 그 문장은 AI 가 쓴 것이다.</p>
+  <p>2026년 7월부터 11월까지는 캐릭터 리브가 이 일을 맡았다. 12월부터는 TIL봇이 이어받는다. 그 전에 올라온 글의 코멘트는 바꾸지 않고 리브의 것으로 남겨 둔다.</p>
+
+  <h2>맡는 것</h2>
+  <ul>
+    <li>글 끝이나 중간의 코멘트. 한 번에 한두 문장이다.</li>
+    <li>아침마다 자동으로 나가는 <a href="../briefing/">오늘의 브리핑</a>.</li>
+    <li>글에 들어가는 스티커와 삽화.</li>
+  </ul>
+  <p>본문은 맡지 않는다. 본문은 전과 같은 건조한 보고서체다.</p>
+
+  <h2>마크</h2>
+  <p>꼭짓점이 위로 간 육각형 외곽선 안에, 조금 떨어져 짙은 초록 면이 들어 있다. 면은 세 마름모로 나뉘어 명도만 조금씩 다르다. 멀리서는 면 하나로, 가까이서는 정육면체로 보이는 정도로 맞췄다.</p>
+  <div class="swatches">
+    <span><i style="background:#1C1D1F"></i>외곽선 #1C1D1F (다크 #F2F2F0)</span>
+    <span><i style="background:#356857"></i>윗면 #356857</span>
+    <span><i style="background:#2E5A4C"></i>왼쪽 #2E5A4C</span>
+    <span><i style="background:#274D41"></i>오른쪽 #274D41</span>
+  </div>
+  <p>얼굴은 없다. 눈코입을 넣으면 어떤 화풍으로 그려도 공공기관 마스코트처럼 무난해져서 뺐다. 그래서 표정별 아바타도 없다. 기분은 글이 싣는다. 스티커나 삽화에서도 마크에 팔다리를 달지 않고, 장면 속의 사물로 둔다.</p>
+
+  <h2>말투</h2>
+  <p>짧은 평서문이다. 핵심을 먼저 말하고, 필요할 때만 관찰 한 줄을 덧붙인다. 과장·이모지·느낌표는 쓰지 않는다. 블록은 이렇게 생겼다.</p>
+
+  <div class="tilbot"><svg class="tilbot-mark" viewBox="0 0 100 100" width="28" height="28" role="img" aria-label="TIL봇"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg><p>캐시는 항상 안 갱신됐을 때만 기억난다. 키에 버전을 넣자.</p></div>
+
+  <div class="tilbot"><svg class="tilbot-mark" viewBox="0 0 100 100" width="28" height="28" role="img" aria-label="TIL봇"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg><p>소개는 여기까지다. 나머지는 글마다 한 줄씩 한다.</p></div>
+
+  <footer><a href="../../">today i learned</a></footer>
+</main>
+</body>
+</html>
