@@ -1,9 +1,10 @@
 ---
 id: TASK-159
 title: 리브 그림 참고 이미지 수집(X 계정)
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-03T10:03:00Z'
+updated_date: '2026-12-03T12:35:00Z'
 labels: []
 milestone: m-16
 dependencies: []
@@ -21,7 +22,13 @@ m-16 의 리브 그림 자동 생성(nuc14 ~/jobs/liv-sketch)은 하루 2장 중
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Claude in Chrome 확장이 세션에 연결된다(list_connected_browsers 에 브라우저가 보인다)
-- [ ] #2 comp-sources.md 의 계정들에서 고른 그림이 comp-refs/ 에 계정마다 2-3장씩 들어 있다
-- [ ] #3 liv-sketch 수동 실행에서 참고 이미지를 쓴 컷이 하나 이상 생성된다
+- [x] #1 Claude in Chrome 확장이 세션에 연결된다(list_connected_browsers 에 브라우저가 보인다)
+- [x] #2 comp-sources.md 의 계정들에서 고른 그림이 comp-refs/ 에 계정마다 2-3장씩 들어 있다
+- [x] #3 liv-sketch 수동 실행에서 참고 이미지를 쓴 컷이 하나 이상 생성된다
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-03 완료. Claude in Chrome 이 연결돼(Windows Chrome 1대) 사진 탭(/media?filter=photo)에서 골랐다. 사용자 확인 뒤 22장을 comp-refs/ 에 받았다(계정 6개, 2-5장씩; 노출 위주인 2개 계정은 0장). 상세 목록은 kil9/liv 쪽 comp-sources.md. sketch.py 는 jpg 참고 그림을 PNG 로 바꿔 넘기도록 고쳤다. 시험 실행에서 comp-tisumiki-3 컷이 검수 통과·push 됐다.
+<!-- SECTION:NOTES:END -->
