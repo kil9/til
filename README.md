@@ -5,7 +5,7 @@
 - 라이브 사이트: <https://til.kil9.dev/>
 - 각 페이지는 자체 완결형(self-contained) HTML 이며, 한 페이지당 디렉터리 하나를 차지한다.
 - 루트 `index.html` 은 퍼블리시된 페이지를 나열하는 갤러리 랜딩 페이지다. 기본 뷰는 최근 글 피드이고, 전체 목록은 사이드바 월별 목차 또는 [/p/archive/](https://til.kil9.dev/p/archive/)(월별 격자 색인, 갤러리 미노출)에서 훑는다.
-- 이 아카이브의 화자는 전속 AI 지식 큐레이터 캐릭터 **리브 투데이**다. 신규 페이지부터 적용되며, 설정·문체 규칙은 `backlog/docs/doc-3 - 리브-투데이-캐릭터-설정.md` 와 [AGENTS.md](AGENTS.md) §2-2 에 있다. 2026-12-03 부터 공개 화자는 TIL봇(`backlog/docs/doc-6 - TIL봇-캐릭터-설정.md`, 소개 [/p/tilbot/](https://til.kil9.dev/p/tilbot/))이 이어받았고 리브는 사적 용도로 옮겼다. 옛 소개 `/p/liv-today/`·설정화 시트는 내리고 `/p/tilbot/` 으로 넘긴다.
+- 이 아카이브의 화자는 2026-07-15 부터 12-02 까지 캐릭터 **리브 투데이**(`backlog/docs/doc-3 - 리브-투데이-캐릭터-설정.md`)였다. 2026-12-03 부터 공개 화자는 TIL봇(`backlog/docs/doc-6 - TIL봇-캐릭터-설정.md`, 소개 [/p/tilbot/](https://til.kil9.dev/p/tilbot/))이 이어받았고 리브는 사적 용도로 옮겼다. 옛 소개 `/p/liv-today/`·설정화 시트는 내리고 `/p/tilbot/` 으로 넘긴다.
 
 ## URL 구조
 

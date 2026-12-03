@@ -44,7 +44,7 @@ class Card:
         self.title = title
         self.summary = summary
         self.tag = tag            # "AI · Human-in-the-Loop"
-        self.author = author      # data-author. 없으면 None = 리브(TASK-128)
+        self.author = author      # data-author. 없으면 None = 화자(2026-12-03 부터 TIL봇, 그 전은 리브)
 
     @property
     def path(self):

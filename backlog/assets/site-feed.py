@@ -23,11 +23,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sitelib import ROOT, SITE, by_date, gallery_cards, xml_escape  # noqa: E402
 
 TITLE = "today i learned"
-SUBTITLE = "리브가 조사·정리해 올리는 아카이브."
-AUTHOR = "리브"
+SUBTITLE = "TIL봇이 조사·정리해 올리는 아카이브."
+# 기본 저자는 화자다. 2026-12-03 부터 TIL봇(TASK-165), 그 전 글은 리브라 entry 에 따로 박는다.
+AUTHOR = "TIL봇"
+LEGACY_AUTHOR, LEGACY_UNTIL = "리브", "2026-12-03T23:00"   # TIL봇 소개(/p/tilbot/) 게시 시각
 
 # 카드가 없지만 사람이 도달해야 하는 공개 페이지. 관리자 제출 도구·브리핑은 뺀다.
 EXTRA_SITEMAP_PATHS = ["/", "/p/archive/"]
+
+
+def entry_author(card):
+    """entry 에 따로 박을 저자. 피드 기본 저자(TIL봇)면 None 이라 생략된다."""
+    if card.author:
+        return card.author
+    return LEGACY_AUTHOR if card.date < LEGACY_UNTIL else None
 
 
 def atom(cards):
@@ -52,7 +61,7 @@ def atom(cards):
             f"    <published>{c.rfc3339}</published>",
             f"    <updated>{c.rfc3339}</updated>",
             f'    <category term="{xml_escape(c.topic)}"/>',
-        ] + ([f"    <author><name>{xml_escape(c.author)}</name></author>"] if c.author else []) + [
+        ] + ([f"    <author><name>{xml_escape(author)}</name></author>"] if (author := entry_author(c)) else []) + [
             f'    <summary type="text">{xml_escape(c.summary)}</summary>',
             "  </entry>",
         ]
