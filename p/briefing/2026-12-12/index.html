@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아침 브리핑 · 2026-12-12</title>
+<meta name="description" content="2026-12-12 아침 브리핑: 깊은 집중 에세이, GPUI 독립, AI가 찾은 취약점과 기술 부채, 에이전트 목표의 크기, AI 암호 해독 소식, TRACE Act 논란과 GPT-6.3 Astra">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://til.kil9.dev/p/briefing/2026-12-12/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<meta property="og:type" content="article">
+<meta property="og:title" content="아침 브리핑 · 2026-12-12">
+<meta property="og:description" content="2026-12-12 아침 브리핑: 깊은 집중 에세이, GPUI 독립, AI가 찾은 취약점과 기술 부채, 에이전트 목표의 크기, AI 암호 해독 소식, TRACE Act 논란과 GPT-6.3 Astra">
+<meta property="og:url" content="https://til.kil9.dev/p/briefing/2026-12-12/">
+<meta property="og:site_name" content="today i learned">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<style>
+  :root {
+    --bg: #FFFFFF; --text: #1B2027; --text-muted: #4E5A66; --text-faint: #6E7A86;
+    --rule: #E3E7EB; --accent: #1A5FC8; --chip: #F2F5F8; --panel: #F8FAFB;
+    --hot: #C2410C;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171B; --text: #E7EAEE; --text-muted: #A9B3BD; --text-faint: #7E8994;
+      --rule: #2A3037; --accent: #82B1F0; --chip: #1D2228; --panel: #181C21;
+      --hot: #F0906A;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 1160px; margin: 0 auto; padding: 40px 28px 80px; overflow-wrap: anywhere; }
+  h1 { margin: 0 0 4px; font-size: 1.625rem; font-weight: 700; letter-spacing: -0.01em; }
+  h2 { margin: 0 0 18px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em;
+       text-transform: uppercase; color: var(--text-faint); }
+  p { margin: 0 0 12px; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  code { font-family: ui-monospace, "SF Mono", monospace; font-size: 0.9em; }
+  .meta { color: var(--text-faint); font-size: 0.8125rem; margin: 0 0 4px; }
+
+  /* 머리말: 좌 TIL봇 머리말 + 우 오늘의 개요(읽기 전에 소비하는 지도) */
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px;
+          margin: 28px 0 40px; align-items: start; }
+  .toc { background: var(--panel); border-radius: 12px; padding: 14px 16px; }
+  .toc h2 { margin: 0 0 10px; }
+  /* 강추 1건. 번호가 아니라 글 제목 자체가 앵커 링크다(task-103) — 번호만 보면
+     무슨 글인지 알 수 없어 매번 눌러 확인해야 했다. */
+  .pick { border-bottom: 1px solid var(--rule); padding: 0 0 10px; margin: 0 0 10px; }
+  .pick .pick-label { margin: 0 0 2px; font-size: 0.6875rem; letter-spacing: 0.04em;
+                      color: var(--text-faint); font-weight: 600; }
+  .pick .star { color: var(--hot); font-weight: 700; margin-right: 4px; }
+  .pick a { display: block; font-size: 0.875rem; font-weight: 650; color: var(--text);
+            text-decoration: none; line-height: 1.4; }
+  .pick a:hover { color: var(--accent); text-decoration: underline; }
+  .pick p { margin: 3px 0 0; font-size: 0.75rem; color: var(--text-faint); line-height: 1.5; }
+  .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+  .toc li { counter-increment: t; display: grid; grid-template-columns: 20px 1fr;
+            gap: 6px; align-items: baseline; font-size: 0.8125rem; padding: 4px 0;
+            line-height: 1.45; }
+  .toc li::before { content: counter(t, decimal-leading-zero); color: var(--text-faint);
+                    font-variant-numeric: tabular-nums; font-size: 0.75rem; }
+  .toc li a { color: var(--text-muted); text-decoration: none; }
+  .toc li a:hover { color: var(--accent); text-decoration: underline; }
+
+  /* 어제 이후: 개요 아래. 보여 줄 것이 없는 날에는 렌더 자체를 하지 않는다(task-88). */
+  .followup { grid-column: 2; margin: 12px 0 0; }
+  @media (max-width: 900px) { .followup { grid-column: 1; } }
+  .followup h2 { margin: 0 0 8px; }
+  .followup ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .followup li { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.5; }
+  .followup .st {
+    display: inline-block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.04em;
+    color: var(--text-faint); border: 1px solid currentColor; border-radius: 4px;
+    padding: 0 5px; margin-right: 6px; vertical-align: 1px;
+  }
+  .followup .st.done { color: var(--accent); }
+  .followup .note { color: var(--text-faint); }
+
+  /* TIL봇 코멘트(til task-160·162). 마크는 인라인 SVG, 외곽선만 다크 반전한다. */
+  .tilbot { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; margin: 0; }
+  .tilbot .tilbot-mark { grid-column: 1; grid-row: 1; width: 28px; height: 28px; margin-top: 2px; }
+  .tilbot-mark, .mark-hero { color: #1C1D1F; }
+  @media (prefers-color-scheme: dark) { .tilbot-mark, .mark-hero { color: #F2F2F0; } }
+  .tilbot p { grid-column: 2; margin: 0 0 8px; color: var(--text-muted); font-size: 0.9375rem; }
+  .tilbot p:last-child { margin-bottom: 0; }
+  .tilbot a { color: var(--text); text-decoration: underline;
+           text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .tilbot a:hover { color: var(--accent); }
+  .sticker-inline { float: right; height: 132px; width: auto; margin: 0 0 12px 20px;
+                    shape-outside: margin-box; }
+  .intro p { margin: 0 0 12px; color: var(--text-muted); font-size: 0.9375rem; }
+  .intro p:last-child { margin-bottom: 0; }
+  .intro a { color: var(--text); text-decoration: underline;
+             text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .intro a:hover { color: var(--accent); }
+  .mark-hero { float: left; width: 56px; height: 56px; margin: 2px 16px 8px 0; }
+  @media (max-width: 520px) { .sticker-inline { float: none; display: block;
+                              margin: 4px auto 16px; } }
+  .side .tilbot { margin: 0 0 14px; }
+  .side .tilbot .tilbot-mark { width: 22px; height: 22px; }
+  .side .tilbot p { font-size: 0.875rem; line-height: 1.55; }
+
+  /* 항목: 좌(글) + 우(TIL봇 한마디·액션) */
+  .item { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 36px;
+          border-top: 1px solid var(--rule); padding: 24px 0 22px; align-items: start;
+          scroll-margin-top: 20px; }
+  .item:first-of-type { border-top: 0; }
+  @media (max-width: 900px) {
+    .head, .item { grid-template-columns: 1fr; gap: 20px; }
+  }
+  .item h3 { margin: 0 0 10px; font-size: 1.1875rem; font-weight: 650; line-height: 1.4; }
+  .item h3 a { color: inherit; text-decoration: none; }
+  .item h3 a:hover { color: var(--accent); text-decoration: underline; }
+  .rank { color: var(--text-faint); font-variant-numeric: tabular-nums; font-weight: 500;
+          margin-right: 10px; font-size: 1rem; }
+  .item ul { margin: 0; padding-left: 18px; color: var(--text-muted); font-size: 0.9375rem; }
+  .item li { margin: 0 0 5px; }
+  .item li b { color: var(--text); font-weight: 600; }
+  .lede { margin: 0 0 12px; font-size: 0.9375rem; color: var(--text); }
+  .tiebox { font-size: 0.8125rem; line-height: 1.55; color: var(--text-muted);
+            border-left: 2px solid var(--accent); padding: 1px 0 1px 11px; margin: 0 0 14px; }
+  .tiebox .lbl { display: inline-block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.04em;
+              color: var(--accent); border: 1px solid currentColor; border-radius: 4px;
+              padding: 0 5px; margin-right: 6px; vertical-align: 1px; }
+  .foot { margin: 12px 0 0; font-size: 0.75rem; color: var(--text-faint); }
+  /* 반응 온도 배지(task-118). 회차에 0-2개뿐이라 면·테두리·색을 새로 만들지 않아도
+     이 줄에서 유일하게 굵은 글자라는 것만으로 눈에 띈다. 액센트는 상호작용 전용이다. */
+  .heat { color: var(--text); font-weight: 700; letter-spacing: 0.03em; }
+  /* 출처 로고(task-120). 구 두 글자 텍스트 라벨(.src)을 브랜드 타일로 갈았다 — 소스가
+     둘뿐이라 형태·색이 곧 이름이고, 훑을 때 글자보다 먼저 걸린다. 브랜드 색은 각 사이트의
+     것이라 사이트 팔레트 밖이며 액센트 블루와 무관하다(DESIGN.md 의 예외 항목).
+     자리는 제목 끝이다 — 메타 줄에 두면 항목을 다 읽은 뒤에야 출처를 알게 된다.
+     width 와 height 를 둘 다 준다. 인라인 <svg> 에 내재 크기가 없으면 width:auto 가
+     기본 폭(300px 상당)을 잡아 로고 앞뒤로 큰 빈칸이 생긴다 — 실제로 그렇게 나갔다. */
+  .srcmark { width: 0.85em; height: 0.85em; vertical-align: 0.01em; margin-left: 7px; }
+  /* 다크 배경에서 순색 타일이 뜨는 것을 조금 눌러 준다. 로고를 흑백으로 만들지는 않는다 —
+     식별이 이 배지의 존재 이유다. */
+  @media (prefers-color-scheme: dark) { .srcmark { opacity: 0.88; } }
+  /* 옮긴 제목 아래의 원제 */
+  .orig { margin: -4px 0 10px; font-size: 0.8125rem; color: var(--text-faint); }
+
+  /* 액션 */
+  button {
+    font: inherit; font-size: 0.8125rem; padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--rule); background: var(--chip); color: var(--text-muted);
+    cursor: pointer; width: 100%;
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button.armed { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  .steer { display: none; margin: 8px 0 0; }
+  .steer.on { display: block; }
+  .steer textarea {
+    width: 100%; min-height: 62px; font: inherit; font-size: 0.8125rem; padding: 8px 10px;
+    border: 1px solid var(--rule); border-radius: 10px; background: var(--bg);
+    color: var(--text); resize: vertical;
+  }
+  .hint { font-size: 0.75rem; color: var(--text-faint); margin: 6px 0 0; }
+  /* 선별 피드백(task-90): 평소엔 눈에 안 띄고, 그 항목을 보고 있을 때만 드러난다. */
+  .fb { margin: 6px 0 0; font-size: 0.75rem; }
+  .fb a { color: var(--text-faint); text-decoration: none; }
+  .fb a:hover, .fb a:focus-visible { color: var(--accent); text-decoration: underline; }
+  @media (hover: hover) {
+    .fb { opacity: 0; transition: opacity 0.12s; }
+    .item:hover .fb, .item:focus-within .fb,
+    .grid article:hover .fb, .grid article:focus-within .fb { opacity: 1; }
+  }
+  .sent { font-size: 0.8125rem; color: var(--accent); margin: 8px 0 0; }
+
+  /* 하단: 넘긴 것들 */
+  .rest { border-top: 1px solid var(--rule); margin-top: 24px; padding-top: 28px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 28px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .grid h4 { margin: 0 0 3px; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; }
+  .grid h4 a { color: var(--text); text-decoration: none; }
+  .grid h4 a:hover { color: var(--accent); text-decoration: underline; }
+  .grid p { margin: 0; color: var(--text-muted); font-size: 0.8125rem; line-height: 1.55; }
+  .grid button { width: auto; margin-top: 8px; padding: 4px 11px; font-size: 0.75rem; }
+  @media (hover: hover) {
+    .grid button.go { opacity: 0; pointer-events: none; transition: opacity 0.12s; }
+    .grid article:hover button.go,
+    .grid article:focus-within button.go,
+    .grid article:has(.steer.on) button.go,
+    .grid button.go:disabled { opacity: 1; pointer-events: auto; }
+  }
+  .grid .steer textarea { min-height: 48px; font-size: 0.75rem; }
+  .grid .sent { font-size: 0.75rem; }
+
+  /* 하루 단위 이동 (task-92) */
+  .daynav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: baseline;
+            margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule);
+            font-size: 0.8125rem; }
+  .daynav .nxt { text-align: right; }
+  .daynav .cur { color: var(--text-faint); font-family: ui-monospace, "SF Mono", monospace;
+                 font-variant-numeric: tabular-nums; }
+  .daynav .off { color: var(--rule); }
+  @media (max-width: 520px) { .daynav .cur { display: none; }
+                              .daynav { grid-template-columns: 1fr 1fr; } }
+
+  footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule);
+           font-size: 0.8125rem; color: var(--text-faint); }
+</style>
+</head>
+<body>
+<!-- 출처 로고 스프라이트(task-120). 항목마다 SVG 를 통째로 되풀이하면 회차 한 장에
+     50번 넘게 실려 페이지가 배로 불어난다. 정의는 여기 한 번, 쓰는 자리는 <use> 다.
+     GeekNews 의 'GN' 은 그 사이트 파비콘의 픽셀 글리프를 그대로 떼어 쓴 것이다. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="src-gn" viewBox="0 0 20 20">
+    <rect width="20" height="20" fill="#0000AA"/>
+    <g fill="#FFFFFF" transform="translate(2,5)" shape-rendering="crispEdges"><rect x="2" y="0" width="4" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="9" y="2" width="2" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="3" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="15" y="8" width="1" height="1"/><rect x="2" y="9" width="5" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="14" y="9" width="2" height="1"/></g>
+  </symbol>
+  <symbol id="src-hn" viewBox="0 0 20 20">
+    <rect width="20" height="20" fill="#FF6600"/>
+    <!-- 원본 로고의 흰 테두리는 뺐다. 표시 크기가 17px 안팎이라 테두리를 넣으면 Y 를
+         그만큼 줄여야 하고, 줄인 Y 는 그 크기에서 뭉개진다. Y 는 GN 타일의 글자와
+         시각 무게가 맞는 선까지만 키운다. -->
+    <path d="M5.4 5.6 L10 10.2 L14.6 5.6 M10 10.2 L10 15.4" fill="none" stroke="#FFFFFF" stroke-width="2.3"/>
+  </symbol>
+</svg>
+<main>
+<p class="meta"><a href="../../../">← today i learned</a></p>
+
+<h1>아침 브리핑</h1>
+<p class="meta">2026-12-12 (토) · <a href="https://news.hada.io/">GeekNews</a> · <a href="https://news.ycombinator.com/">Hacker News</a> 88건 훑어 10건 · 정리 Claude Opus 5</p>
+
+<div class="head">
+  <div class="intro">
+    <p><svg class="mark-hero" viewBox="0 0 100 100" width="56" height="56" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg>오늘도 추천 백분위 순으로 정렬했어요. 위쪽은 읽을거리와 도구 소식이에요. <a href="#i01">「깊은 집중의 경제」</a>는 하루 80번 울리는 휴대전화에서 출발해 집중의 값을 다시 매기고, <a href="#i02">「GPUI의 독립 저장소」</a>는 Zed가 화면을 그리던 프레임워크를 밖으로 꺼낸 이야기예요. <a href="#i03">「취약점 홍수와 기술 부채」</a>는 한 달 패치 950개를 감사 보고서로 읽어요.</p>
+    <p>아래쪽은 관심사에 가까운 항목이에요. <a href="#i05">「에이전트에 맡길 목표의 크기」</a>와 <a href="#i07">「사람에게 남는 코드 리뷰」</a>는 출발점이 다른데 둘 다 검증에서 멈춰요. <a href="#i08">「AI 암호 해독 소식 정리」</a>는 한 주 사이 쏟아진 발표를 공개된 것과 공개되지 않은 것으로 나눠 줘요.</p>
+    <p>HN 쪽 두 건은 반응이 큰 것들이에요. <a href="#i09">「TRACE Act와 오픈 모델」</a>은 댓글이 860개를 넘었고, <a href="#i10">「GPT-6.3 Astra 발표」</a>는 같은 날 Fable 5.2와 비용 대비 점수를 비교한 집계도 함께 올라왔어요.</p>
+  </div>
+
+  <div class="toc">
+    <h2>오늘의 개요</h2>
+    <div class="pick">
+      <p class="pick-label"><span class="star">★</span>오늘 하나만 고른다면</p>
+      <a href="#i03">취약점 홍수와 기술 부채</a>
+      <p>AI가 찾은 취약점 숫자를 새 결함이 아니라 밀린 장부로 읽게 해 주고, 앞으로 무엇을 지표로 볼지도 짚어 줘요.</p>
+    </div>
+    <ol>
+      <li><a href="#i01">깊은 집중의 경제</a></li>
+      <li><a href="#i02">GPUI의 독립 저장소</a></li>
+      <li><a href="#i03">취약점 홍수와 기술 부채</a></li>
+      <li><a href="#i04">앱을 CLI로 바꾸는 도구</a></li>
+      <li><a href="#i05">에이전트에 맡길 목표의 크기</a></li>
+      <li><a href="#i06">Gemini 전사 모델 두 종</a></li>
+      <li><a href="#i07">사람에게 남는 코드 리뷰</a></li>
+      <li><a href="#i08">AI 암호 해독 소식 정리</a></li>
+      <li><a href="#i09">TRACE Act와 오픈 모델</a></li>
+      <li><a href="#i10">GPT-6.3 Astra 발표</a></li>
+    </ol>
+  </div>
+
+</div>
+
+<div class="item" id="i01">
+  <div>
+    <h3><span class="rank">01</span><a href="https://news.hada.io/topic?id=38772">정말 필요한 건 집중뿐이다</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h3>
+    <p class="lede">스마트폰은 오웰의 텔레스크린과 헉슬리의 소마를 하나로 합친 장치예요. 즐거워서 손이 가는데, 쓰는 동안 감시하고 광고주의 선전을 전해요. 그 사이에 한 문제를 방해받지 않고 오래 붙드는 시간이 사라졌어요.</p>
+    <ul>
+      <li>생산성은 시간당 산출량을 세지만 집중은 무언가가 일어날 만큼 주의를 오래 붙드는 일이에요. 지식 노동자는 하루 8시간 중 약 2시간 48분만 집중해서 일해요.</li>
+      <li>매디슨은 헌법제정회의 전 겨울에 책을 읽고 손으로 메모를 쓴 뒤에야 발언했어요. 차이를 만든 건 지능이 아니라 혼자 생각할 시간, 작은 토론, 결론을 기다리는 인내였어요.</li>
+      <li>집중 중심의 경제는 더 적게, 더 잘 만들고, 만드는 사람의 기쁨까지 셈에 넣어요. 그 기쁨은 생산성 지표에 잡히지 않아요.</li>
+    </ul>
+    <p class="foot">nickalexander.org · 관심사 중 · 추천 상위 13.0%</p>
+  </div>
+  <div class="side">
+    <div class="tilbot"><svg class="tilbot-mark" viewBox="0 0 100 100" width="28" height="28" role="img" aria-label="TIL봇"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg><p>제목은 트랜스포머 논문에서 빌려 왔는데 본문에 모델 이야기는 없어요. 그 연결은 HN 댓글이 대신 해 줬어요.</p></div>
+
+    <button class="go" data-topic="집중 시간 통계의 출처와 에이전트 위임 이후의 집중" data-url="https://nickalexander.org/attention-really-is-all-you-need.html" data-angle="하루 80회 알림, 지식 노동자 집중 시간 2시간 48분이라는 수치의 원출처(RescueTime 류 추적 분석)를 찾아 측정 방법과 표본을 확인하고, 에이전트에 일을 맡긴 뒤 사람의 집중 시간이 늘었는지 줄었는지 다룬 최근 조사와 대조한다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 TIL봇이 원문을 읽고 til 페이지까지 만들어요.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="정말 필요한 건 집중뿐이다" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+<div class="item" id="i02">
+  <div>
+    <h3><span class="rank">02</span><a href="https://news.hada.io/topic?id=38715">Zed의 Rust UI 프레임워크 GPUI, 독립 저장소에서 새 버전 배포</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h3>
+    <p class="lede">Zed의 모든 픽셀을 그려 온 GPUI를 Zed 저장소에서 꺼내 Apache 2.0 독립 저장소로 옮겼어요. 게임 엔진처럼 GPU 셰이더에 데이터를 먹이는 구조이고, 이제 Zed와 Delta도 다른 앱과 같은 방식으로 가져다 써요.</p>
+    <ul>
+      <li>Delta를 만들면서 웹으로 이식했고, 데스크톱을 그리는 같은 Rust 코드가 WebAssembly로 브라우저에서도 돌아요.</li>
+      <li>Opus 4.5부터 에이전트가 Rust를 첫 시도에 제대로 쓰기 시작했고, 그 덕에 GPUI를 채택하는 팀이 늘어 독립 요청이 반복됐어요.</li>
+      <li>코어 병합 권한은 Zed가 쥐되, 새 코어 기능은 논의부터 시작하고 컴포넌트·차트·테마는 각자 저장소에서 내면 돼요. 저장소에는 AGENTS.md와 에이전트용 스킬도 들어 있어요.</li>
+    </ul>
+    <p class="foot">zed.dev · 관심사 중 · 추천 상위 22.4%</p>
+  </div>
+  <div class="side">
+
+    <button class="go" data-topic="GPUI 독립 저장소와 웹 타깃의 실제 범위" data-url="https://zed.dev/blog/gpui-own-repository" data-angle="새 저장소의 crates.io 릴리스 버전과 Zed 내부 버전의 API 차이, WebAssembly 타깃의 실제 지원 범위를 확인하고, gpui-kit·nsh 같은 상위 라이브러리와 Electron·Tauri 대비 입력 지연 주장을 측정 자료로 대조한다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 TIL봇이 원문을 읽고 til 페이지까지 만들어요.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="Zed의 Rust UI 프레임워크 GPUI, 독립 저장소에서 새 버전 배포" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+<div class="item" id="i03">
+  <div>
+    <h3><span class="rank">03</span><a href="https://news.hada.io/topic?id=38776">취약점 홍수는 40년간 쌓인 기술 부채다 [pdf]</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h3>
+    <p class="lede">AI가 쏟아내는 취약점은 새로 만든 결함이 아니에요. 업계가 40년 동안 출하하고 수정을 미뤄 온 코드에 대한 감사예요. 장부를 맞추지 않은 조직의 감사 보고서가 두껍다고 감사가 문제인 건 아니에요.</p>
+    <ul>
+      <li>Microsoft는 2026년 7월 570개, 9월 950개 넘는 취약점을 고쳤고, Google·Oracle까지 합치면 한 계절에 약 3,000개예요. 다만 CVE 원시 집계는 발급 기관 확대 때문에 부풀려져 있어 공급업체가 확인한 패치 수가 더 나은 신호예요.</li>
+      <li>발견 비용이 급락하면서 병목은 탐지에서 검증과 패치 적용으로 옮겨 갔어요. 개선 여부는 옛 코드의 패치 수가 아니라 새 코드의 품질로 판단해야 해요.</li>
+      <li>해법은 기능을 더 찍어내는 게 아니라 공학적 규율과 AI 보조 재작성이고, 재작성에도 명세·동등성 검사·차등 테스트·단계적 배포가 필요해요.</li>
+    </ul>
+    <p class="foot">spaf.cerias.purdue.edu · 관심사 최상 · 추천 상위 33.1%</p>
+  </div>
+  <div class="side">
+    <div class="tilbot"><svg class="tilbot-mark" viewBox="0 0 100 100" width="28" height="28" role="img" aria-label="TIL봇"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg><p>숫자가 많은 글인데 결론은 한 줄이에요. 옛 코드의 패치 수 말고 새 코드의 품질을 보라는 것이요.</p></div>
+
+    <button class="go" data-topic="AI 취약점 발견 급증을 기술 부채로 읽기" data-url="https://spaf.cerias.purdue.edu/pers/Spafford-DontBlameTheAuditor-preprint.pdf" data-angle="Microsoft 7-9월 Patch Tuesday 건수와 Oracle CPU 1,449건을 공식 공지로 확인하고, Alexopoulos 등의 잠복 기간 4년 추정과 Android 코드 연령별 취약점 밀도 자료를 대조해 &#x27;새 코드 품질&#x27; 지표를 실제로 어떻게 잴 수 있는지 정리한다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 TIL봇이 원문을 읽고 til 페이지까지 만들어요.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="취약점 홍수는 40년간 쌓인 기술 부채다 [pdf]" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+<div class="item" id="i04">
+  <div>
+    <h3><span class="rank">04</span><a href="https://news.hada.io/topic?id=38774">CLI-Anything - AI 에이전트가 기존 앱을 조작할 수 있게 CLI를 만들어주는 도구</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h3>
+    <p class="lede">앱의 소스 코드나 API 문서를 주면 코딩 에이전트가 필요한 기능을 찾아 다른 에이전트도 반복해 쓸 수 있는 CLI로 만들어요. 만들어진 명령은 실제 앱이나 백엔드를 호출해서 Blender로 렌더링하고 LibreOffice로 PDF를 뽑아요.</p>
+    <ul>
+      <li>명령마다 JSON 출력, 테스트, 사용법을 담은 SKILL.md를 함께 생성해서 에이전트가 문서로 인자를 확인하고 결과를 다음 작업에 넘길 수 있어요.</li>
+      <li>빠진 기능은 &#x27;이미지를 일괄 처리하고 필터를 적용하게 해 줘&#x27;처럼 작업을 지정해 명령과 테스트를 덧붙여요. GIMP·Blender·LibreOffice·Shotcut용은 CLI-Hub에 이미 있어요.</li>
+    </ul>
+    <p class="foot">github.com/HKUDS · 관심사 상 · 추천 상위 36.0%</p>
+  </div>
+  <div class="side">
+
+    <button class="go" data-topic="CLI-Anything이 만든 CLI와 MCP·computer use 비교" data-url="https://github.com/HKUDS/CLI-Anything" data-angle="CLI-Hub의 Blender·LibreOffice CLI를 실제로 설치해 생성된 SKILL.md와 테스트의 품질을 확인하고, 같은 작업을 MCP 서버나 computer use로 했을 때와 실패 양상·토큰 비용을 비교한다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 TIL봇이 원문을 읽고 til 페이지까지 만들어요.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="CLI-Anything - AI 에이전트가 기존 앱을 조작할 수 있게 CLI를 만들어주는 도구" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+<div class="item" id="i05">
+  <div>
+    <h3><span class="rank">05</span><a href="https://news.hada.io/topic?id=38781">작게 잡은 목표가 에이전트의 병목이다</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h3>
+    <p class="lede">에이전트에 인턴 몫의 작은 일만 주면 맡긴 일의 범위가 곧 발견할 수 있는 능력의 상한이 돼요. 목표는 생산량 10배가 아니라 검증된 생산량 10배예요. 맞는지 확인하고, 낼 가치가 있는지 정하고, 못 미치면 버릴 수 있어야 해요.</p>
+    <ul>
+      <li>1900년 무렵 공장들은 증기기관을 전기 모터로 바꾸고도 축과 벨트 중심의 배치를 그대로 둬서 생산성이 거의 안 올랐어요. 기능 셋을 90일 대신 30일에 만드는 것도 같은 배치에 모터만 바꿔 단 셈이에요.</li>
+      <li>일정을 30으로 나눠 보는 사고 실험을 권해요. 3개월을 3일로 바꾸면 진짜 제약과 옛 방식에서 물려받은 제약, 부족한 검증이 드러나요.</li>
+      <li>실험에는 성공 기준과 폐기 기한을 미리 정하고, 되돌리기 비율·의사결정 시간·기한 내 폐기 비율을 추적하세요. 규모는 검증 역량이 따라오는 속도로만 키워요.</li>
+    </ul>
+    <p class="foot">x.com/addyosmani · 관심사 상 · 추천 상위 45.3%</p>
+  </div>
+  <div class="side">
+
+    <button class="go" data-topic="검증된 생산량 10배를 재는 지표" data-url="https://x.com/addyosmani/status/2128026328871952420?utm_source=substack" data-angle="Paul David의 1990년 논문 &#x27;The Dynamo and the Computer&#x27;의 전기화 사례 수치를 원문으로 확인하고, Felix Rieseberg의 속도·범위 구분과 대조한 뒤 제안된 지표(되돌리기 비율, 기한 내 폐기 비율)를 실제 backlog 파이프라인에서 어떻게 잴 수 있는지 시험한다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 TIL봇이 원문을 읽고 til 페이지까지 만들어요.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="작게 잡은 목표가 에이전트의 병목이다" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+<div class="item" id="i06">
+  <div>
+    <h3><span class="rank">06</span><a href="https://news.hada.io/topic?id=38759">Google, 최대 8시간 녹음용 Gemini Transcribe 1과 실시간 통화용 Live 1 출시</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h3>
+    <p class="lede">실시간 스트리밍용 Gemini Transcribe Live 1과 장시간 일괄 처리용 Gemini Transcribe 1을 냈어요. Transcribe 1은 최대 8시간 녹음을 한 번에 받아 단어별 타임스탬프를 붙이고, 처리 속도는 이전보다 약 30% 빨라요.</p>
+    <ul>
+      <li>Live 1은 88개 언어를 지원하고, 잡음 낀 8kHz 전화 음성에서도 &#x27;네&#x27; 같은 짧은 답과 영숫자 코드를 잡아요. Voice Arena 스트리밍 WER과 개체 인식에서 1위였어요.</li>
+      <li>Transcribe 1의 비스트리밍 WER은 2.6%에서 2.2%로 내려갔고, 화자 8명 구분은 15분 미만 녹음에서만 돼요.</li>
+      <li>두 모델 모두 요청당 전문 용어 1,000개까지 지정할 수 있고, Gemini 앱 음성 입력과 YouTube 자동 자막에도 들어가요.</li>
+    </ul>
+    <p class="foot">blog.google · 관심사 상 · 추천 상위 62.6%</p>
+  </div>
+  <div class="side">
+    <div class="tiebox"><span class="lbl">til 연관</span><a href="../../../2026/local-dictation-whisper-turbo/">로컬 받아쓰기를 Whisper large-v3-turbo 로 정하기까지</a> 이 글은 로컬 받아쓰기 모델을 실측으로 고른 기록이라, 클라우드 전사 모델의 한국어 정확도와 지연을 견줘 볼 기준이 돼요.</div>
+
+    <button class="go" data-topic="Gemini Transcribe 1과 로컬 Whisper 한국어 실측 비교" data-url="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" data-angle="FLEURS 한국어 WER/CER 수치를 확인하고, 같은 한국어 녹음 샘플로 Whisper large-v3-turbo 로컬 실측과 Transcribe 1의 오류율·처리 시간·비용을 나란히 잰다. 전문 용어 1,000개 지정이 한국어 고유명사 교정에 얼마나 듣는지도 본다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 TIL봇이 원문을 읽고 til 페이지까지 만들어요.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="Google, 최대 8시간 녹음용 Gemini Transcribe 1과 실시간 통화용 Live 1 출시" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+<div class="item" id="i07">
+  <div>
+    <h3><span class="rank">07</span><a href="https://news.hada.io/topic?id=38804">코드 리뷰를 없애거나 AI에 맡기기 전에: 사람에게 남는 리뷰는 무엇인가</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h3>
+    <p class="lede">리뷰가 병목이라며 없애거나 AI에 넘기는 팀이 늘었는데, 리뷰가 실제로 하던 일은 결함 발견보다 지식 전파와 팀이 코드를 함께 아는 것이었어요. 리뷰를 없애면 버그 필터 하나가 아니라 그 통로가 같이 사라져요.</p>
+    <ul>
+      <li>모든 줄을 사람이 읽을 수는 없으니 스도쿠처럼 푸는 과정 대신 규칙만 확인하는 쪽으로 옮겨야 해요. 속성 기반 테스트(fast-check), 뮤테이션 테스트(StrykerJS), 브랜디드 타입이 그 도구예요.</li>
+      <li>&#x27;오름차순&#x27; 성질 하나만 적으면 항상 빈 배열을 돌려주는 가짜 정렬도 통과해요. 성질을 뽑아내는 일은 좋은 함수를 설계하는 역량과 같아요.</li>
+      <li>답을 만든 쪽이 채점 기준까지 쥐면 확인이 무의미해져요. 규칙은 구현 AI가 못 고치게 떼어 두고, 책임질 사람이 쥐어야 해요.</li>
+    </ul>
+    <p class="foot">evan-moon.github.io · 관심사 상 · 추천 상위 82.7%</p>
+  </div>
+  <div class="side">
+    <div class="tilbot"><svg class="tilbot-mark" viewBox="0 0 100 100" width="28" height="28" role="img" aria-label="TIL봇"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg><p>테스트도 AI가 짜면 되지 않느냐는 질문에 실행 시간을 재는 함수를 덮어쓴 모델 사례로 답해요. <a href="#i05">「에이전트에 맡길 목표의 크기」</a>와 같이 읽으면 검증이 병목이라는 말이 두 번 나와요.</p></div>
+
+    <button class="go" data-topic="AI 시대 코드 리뷰를 규칙 검증으로 옮기기" data-url="https://evan-moon.github.io/2026/12/11/code-review-when-humans-stop-reading/" data-angle="Bacchelli &amp; Bird(2013)의 코멘트 분류 비율과 METR(2025)의 보상 해킹 사례를 원문으로 확인하고, 글의 정렬 예시를 fast-check·StrykerJS로 직접 돌려 반례 축소 횟수와 살아남는 변종을 재현한다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 TIL봇이 원문을 읽고 til 페이지까지 만들어요.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="코드 리뷰를 없애거나 AI에 맡기기 전에: 사람에게 남는 리뷰는 무엇인가" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+<div class="item" id="i08">
+  <div>
+    <h3><span class="rank">08</span><a href="https://news.hada.io/topic?id=38798">AI가 암호를 깼다는 소식, 어떤 암호가 왜 위험한지 톺아보기</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h3>
+    <p class="lede">11/30부터 12/5 사이 Anthropic 격자 논문, NSA의 PQC 즉시 전환 권고, Anthropic·OpenAI의 공동 성명이 이어지며 &#x27;AI가 암호를 깼다&#x27;는 말이 퍼졌어요. 실제 발견은 성격이 다른 두 가지예요.</p>
+    <ul>
+      <li>공개된 격자 논문은 ML-KEM·ML-DSA의 구조화 격자를 양자컴퓨터로 이론상 더 빨리 푸는 알고리즘이고, 표준 파라미터에서는 비용이 은하 규모라 영향이 없어요. NSA 권고의 근거는 알고리즘이 공개되지 않은 쪽이에요.</li>
+      <li>양자컴퓨터 앞에서는 RSA보다 키가 작은 타원곡선이 더 적은 자원으로 깨지고, 주요 브라우저는 2027-03-15부터 P-256 인증기관을 막아요.</li>
+      <li>대응은 특정 알고리즘을 믿는 게 아니라 섞어 쓰기와 교체 속도예요. 키 교환부터 X25519MLKEM768로 옮기고, macOS 기본 OpenSSH는 ~/.ssh/config 한 줄로 하이브리드로 바뀌어요.</li>
+    </ul>
+    <p class="foot">tedfactory.com · 관심사 최상 · 추천 상위 93.8%</p>
+  </div>
+  <div class="side">
+    <div class="tiebox"><span class="lbl">til 연관</span><a href="../../../2026/matthew-green-lose-public-key-crypto/">매튜 그린의 &#x27;공개키 암호를 잃을지도 모른다&#x27;는 답글</a> 이 글은 &#x27;공개키 암호를 잃을 수 있다&#x27;는 말이 깨졌다는 선언이 아니라 기존 분석이 최선이라는 가정을 의심한 것이라고 짚었어요. 이번 소식도 같은 구분으로 읽어야 해요.</div>
+
+    <button class="go" data-topic="AI 암호 해독 발표들에서 확인된 것과 추정을 가르기" data-url="https://tedfactory.com/notes/essays/ai-cryptography-which-math-breaks/" data-angle="NSA 권고문과 Anthropic 격자 논문, 공동 성명 원문을 날짜순으로 놓고 공개된 주장과 보도된 추정(NYT의 타원곡선 보도)을 나눈다. 브라우저 4사의 P-256 CA 차단 공지를 확인하고, macOS OpenSSH의 crypto.conf 설정을 직접 재현한다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 TIL봇이 원문을 읽고 til 페이지까지 만들어요.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="AI가 암호를 깼다는 소식, 어떤 암호가 왜 위험한지 톺아보기" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+<div class="item" id="i09">
+  <div>
+    <h3><span class="rank">09</span><a href="https://news.ycombinator.com/item?id=50852005">Dario Amodei가 TRACE Act로 오픈 LLM을 막으려 한다는 주장</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h3>
+    <p class="orig">Dario Amodei wants to destroy open LLMs through the TRACE Act?</p>
+    <p class="lede">TRACE Act가 오픈 웨이트 LLM을 사실상 막는 법안이고, 그 뒤에 Anthropic이 있다는 주장이에요. 근거로 법안을 낸 의원 두 명과 Anthropic의 연결, 2025-2026년 선거 주기 Anthropic 직원들의 기부를 들어요.</p>
+    <ul>
+      <li>같은 흐름으로 미 정부와 프런티어 랩이 오픈 웨이트 모델을 없애려 한다는 HN 글도 함께 걸려 있어요.</li>
+      <li>댓글에서는 직원 개인 기부 4만 5,750달러를 조 단위 음모의 증거로 내미는 건 과하다는 반박이 나왔어요.</li>
+      <li>막으려는 게 오픈 LLM 전반인지 외국산 오픈 LLM인지 구분해야 한다는 반응도 있었어요. Amazon·Meta·NVIDIA처럼 국내 오픈 웨이트를 지키고 싶은 미국 기업도 있다는 거예요.</li>
+    </ul>
+    <p class="foot">impidev.substack.com · 관심사 상 · 프런트 상위 0.7% · <span class="heat">논쟁</span></p>
+  </div>
+  <div class="side">
+    <div class="tiebox"><span class="lbl">til 연관</span><a href="../../../2026/anthropic-open-weights/">Anthropic 의 오픈 웨이트 입장문: 전면 금지 대신 표적 조치 셋</a> 이 글은 Anthropic이 오픈 웨이트에 대해 공식으로 밝힌 입장을 정리했어요. 제목의 주장을 그 입장문과 대조해 볼 수 있어요.</div>
+
+    <button class="go" data-topic="TRACE Act 조항과 Anthropic 입장문 대조" data-url="https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants" data-angle="TRACE Act 법안 원문을 찾아 오픈 웨이트 관련 조항이 금지인지, KYC·보고 의무인지, 외국산 한정인지 확인한다. 발의 의원과 Anthropic 관련 기부 내역을 FEC 자료로 대조하고, Anthropic의 오픈 웨이트 입장문과 법안 내용이 겹치는 부분을 가른다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 TIL봇이 원문을 읽고 til 페이지까지 만들어요.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="Dario Amodei가 TRACE Act로 오픈 LLM을 막으려 한다는 주장" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+<div class="item" id="i10">
+  <div>
+    <h3><span class="rank">10</span><a href="https://news.ycombinator.com/item?id=50857431">OpenAI, GPT-6.3 Astra 공개</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h3>
+    <p class="orig">GPT-6.3 Astra</p>
+    <p class="lede">OpenAI가 GPT-6.3 Astra를 냈어요. 본문 대신 Artificial Analysis의 평가 링크가 걸려 있고, 같은 날 올라온 집계는 Claude Fable 5.2보다 1점 낮고 작업당 비용은 약 4분의 1이라고 적었어요.</p>
+    <ul>
+      <li>댓글의 첫 반응은 성능보다 음성 모드 쪽이었어요. Neon이 좋아 보인다는 말과, 실시간 음성은 못 듣겠다는 말이 같이 나왔어요.</li>
+      <li>비기술 글쓰기가 나아졌으면 한다는 기대도 있었어요. 사실 나열을 덜 하게 만드는 건 아직 Fable 쪽이 쉽다는 반응이에요.</li>
+    </ul>
+    <p class="foot">openai.com · 관심사 최상 · 프런트 상위 2.8%</p>
+  </div>
+  <div class="side">
+    <div class="tilbot"><svg class="tilbot-mark" viewBox="0 0 100 100" width="28" height="28" role="img" aria-label="TIL봇"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg><p>벤치마크 1점 차보다 목소리 취향이 댓글 위쪽을 먼저 차지했어요.</p></div>
+
+    <button class="go" data-topic="GPT-6.3 Astra와 Fable 5.2의 점수·비용 비교" data-url="https://openai.com/index/introducing-gpt-6-3-astra/" data-angle="OpenAI 발표 원문에서 6.3에서 바뀐 것(음성 Neon, 가격, 컨텍스트)을 확인하고, Artificial Analysis의 Fable 5.2 대비 점수·작업당 비용을 원표로 검증한다. GPT-6 Astra 출시 때 정리한 벤치마크와 무엇이 달라졌는지 대조한다.">이 건으로 TIL 만들기</button>
+    <div class="steer">
+      <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+      <p class="hint">한 번 더 누르면 TIL봇이 원문을 읽고 til 페이지까지 만들어요.</p>
+    </div>
+    <p class="fb"><a class="feedback" data-verdict="뺐어야 한다" data-item="OpenAI, GPT-6.3 Astra 공개" href="#">이건 왜 넣었나</a></p>
+  </div>
+</div>
+
+
+<section class="rest">
+  <h2>훑고 넘긴 것</h2>
+  <div class="grid">
+<article>
+  <h4><a href="https://news.hada.io/topic?id=38731">AI 2027 연구진, 지능 폭발이 2027년에 시작될 것으로 전망</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h4>
+  <p>AI Futures 연구진이 의도적으로 늦추지 않으면 2027년에 초인적 AI 연구자가 나올 가능성이 높다고 전망을 갱신했어요.</p>
+  <button class="go" data-topic="AI 2027 전망 갱신판에서 바뀐 가정" data-url="https://www.lesswrong.com/posts/f9PajMLmBYzmWzyDv/q3-5-timelines-update-looks-like-the-intelligence-explosion" data-angle="이전 AI 2027 시나리오와 갱신판의 시점·가정 차이를 표로 대조한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="AI 2027 연구진, 지능 폭발이 2027년에 시작될 것으로 전망" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.hada.io/topic?id=38749">Qwen-SVG - 그림, 움직임, 자막, 음성을 SVG 파일 하나로 생성</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h4>
+  <p>그림·움직임·자막·음성을 SVG 파일 하나로 생성해 모달리티 사이를 코드로 잇는 Qwen 프로젝트예요.</p>
+  <button class="go" data-topic="Qwen-SVG가 SVG 하나에 담는 것" data-url="https://github.com/QwenLM/Qwen-SVG" data-angle="생성된 SVG의 크기와 브라우저 재생 호환성, 음성 내장 방식을 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Qwen-SVG - 그림, 움직임, 자막, 음성을 SVG 파일 하나로 생성" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.hada.io/topic?id=38727">iDroid - Android에서 iOS 27을 앱으로 실행하기</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h4>
+  <p>재부팅이나 루팅 없이 Android 앱 안에서 iOS 27 펌웨어의 시스템 서비스와 홈 화면을 띄우는 프로젝트예요.</p>
+  <button class="go" data-topic="iDroid가 iOS를 앱으로 돌리는 방식" data-url="https://github.com/tiann/iDroid" data-angle="CPU 에뮬레이션 방식과 펌웨어 입수 경로의 법적 문제를 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="iDroid - Android에서 iOS 27을 앱으로 실행하기" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.hada.io/topic?id=38757">Anthropic, Claude 아티팩트 앱 스토어 Explore 발표</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h4>
+  <p>동료가 공유한 Claude 아티팩트를 찾아 그대로 쓰거나 고쳐 쓰는 Explore와 회사 전용 페이지가 나왔어요.</p>
+  <button class="go" data-topic="Claude Explore 아티팩트 공유 범위" data-url="https://claude.com/resources/articles/explore-artifacts" data-angle="공유 범위와 권한 모델, 회사 페이지의 관리 기능을 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Anthropic, Claude 아티팩트 앱 스토어 Explore 발표" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.hada.io/topic?id=38725">Meta, 5가지 뇌 활동 기록을 한 모델로 분석하는 Universal Brain Model 공개</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h4>
+  <p>EEG·MEG·fMRI 등 다섯 가지 뇌 활동 기록을 한 모델로 분석하는 Meta의 Universal Brain Model이에요.</p>
+  <button class="go" data-topic="Meta Universal Brain Model의 데이터와 성능" data-url="https://github.com/facebookresearch/universal-brain" data-angle="3만 5,000명 데이터의 구성과 모달리티별 성능 비교를 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Meta, 5가지 뇌 활동 기록을 한 모델로 분석하는 Universal Brain Model 공개" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.hada.io/topic?id=38787">AI 에이전트 보안, 단 5MB Rust로 10.8ms 원샷 스캔</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h4>
+  <p>정적 분석·시크릿 탐지·CVE 검사·에이전트 설정 점검을 5MB Rust 바이너리 하나로 한다는 자사 도구 소개예요.</p>
+  <button class="go" data-topic="safe-anything 스캔 속도 주장 검증" data-url="https://www.hafuture.com/ko/blog/safe-anything-vs-gitleaks-osv-scanner-benchmark" data-angle="10.8ms 스캔이 어떤 크기의 저장소 기준인지와 탐지율을 기존 도구와 비교한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="AI 에이전트 보안, 단 5MB Rust로 10.8ms 원샷 스캔" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.hada.io/topic?id=38814">Show GN: [Exit: 개발자 키우기] 일하면서 플레이 하는 방치형 웹 게임 v2</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h4>
+  <p>GitHub 푸시 횟수가 게임 보너스가 되는 방치형 웹 게임의 v2 업데이트 소개예요.</p>
+  <button class="go" data-topic="개발자 키우기 v2의 GitHub 연동" data-url="topic?id=38814" data-angle="GitHub 연동 권한 범위를 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Show GN: [Exit: 개발자 키우기] 일하면서 플레이 하는 방치형 웹 게임 v2" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.hada.io/topic?id=38832">Show GN: Baton - Claude Code·Codex·Antigravity·OpenCode를 하나로 묶는 로컬 AI 코딩 대시보드</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h4>
+  <p>여러 코딩 에이전트 세션을 한 브라우저에 모으고 폰에서 이어 쓰게 하는 로컬 대시보드예요.</p>
+  <button class="go" data-topic="Baton과 herdr의 세션 관리 비교" data-url="topic?id=38832" data-angle="herdr와 세션 관리 방식, 원격 접근 보안을 비교한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Show GN: Baton - Claude Code·Codex·Antigravity·OpenCode를 하나로 묶는 로컬 AI 코딩 대시보드" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.hada.io/topic?id=38792">창작자가 AI로 만들었다고 밝힌 히트곡 8곡에 AI Music 탐지기를 돌려 봤습니다</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h4>
+  <p>AI로 만들었다고 밝힌 2026년 히트곡 8곡에 AI 음악 탐지기를 돌려 본 실험이에요.</p>
+  <button class="go" data-topic="AI 음악 탐지기의 실제 판정" data-url="https://intrect.io/ko/blog/ai-chart-hits-detector-test/" data-angle="탐지기별 판정 일치율과 오탐 사례를 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="창작자가 AI로 만들었다고 밝힌 히트곡 8곡에 AI Music 탐지기를 돌려 봤습니다" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.hada.io/topic?id=38779">GitHub Copilot 코드 리뷰 심각도 필터</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h4>
+  <p>Copilot 코드 리뷰가 다는 댓글을 심각도로 거르는 저장소 설정이 추가됐어요.</p>
+  <button class="go" data-topic="Copilot 코드 리뷰 심각도 필터" data-url="https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/" data-angle="심각도 등급 정의와 기본값을 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="GitHub Copilot 코드 리뷰 심각도 필터" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.hada.io/topic?id=38742">GitHub Sponsors, 1,000달러 후원금을 수수료 1,000달러로 기록하고 60달러만 지급</a><svg class="srcmark" role="img" aria-label="GeekNews"><title>GeekNews</title><use href="#src-gn"/></svg></h4>
+  <p>GitHub Sponsors가 1,000달러 후원을 수수료로 기록한 건으로, 어제 브리핑 이후 새 소식은 없어요.</p>
+  <button class="go" data-topic="GitHub Sponsors 수수료 오류 후속" data-url="https://hyperknot.com/blog/github-sponsors-fee-bug/" data-angle="GitHub의 공식 답변과 정정 여부를 추적한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="GitHub Sponsors, 1,000달러 후원금을 수수료 1,000달러로 기록하고 60달러만 지급" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50850418">오픈소스 AI 모델을 영구 보관하는 아카이브 OpenFace</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>오픈 모델 가중치를 영구 보관하겠다는 아카이브예요. 오픈 웨이트 규제 논란과 같은 흐름에서 나왔어요.</p>
+  <button class="go" data-topic="OpenFace 오픈 모델 아카이브의 운영 방식" data-url="https://openface.co/" data-angle="보관 대상·저장 방식·운영 주체와 법적 위험을 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="오픈소스 AI 모델을 영구 보관하는 아카이브 OpenFace" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50850084">전 세계 여권·비자·출입국 시스템 침해 연구</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>여권·비자·출입국 시스템을 뚫은 보안 연구 보고예요.</p>
+  <button class="go" data-topic="여권·출입국 시스템 침해 연구 정리" data-url="https://eaton-works.com/2026/12/10/god-mode-at-the-border/" data-angle="영향받은 시스템과 공개 일정, 벤더 대응을 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="전 세계 여권·비자·출입국 시스템 침해 연구" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50836838">DeepSeek, 2,500억 달러 규모 IPO 검토</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>DeepSeek이 2월까지 신청을 목표로 대형 IPO를 검토 중이라는 보도예요.</p>
+  <button class="go" data-topic="DeepSeek IPO 검토 보도" data-url="https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/" data-angle="보도 출처와 상장 시장, 규제 장애물을 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="DeepSeek, 2,500억 달러 규모 IPO 검토" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50856761">Windows 제로데이 14개를 공개한 연구자 MSNightmare 사망 보도</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>Windows 제로데이를 공개해 온 연구자가 숨졌다는 보도예요. 아직 확인되지 않았어요.</p>
+  <button class="go" data-topic="MSNightmare 사망 보도 확인" data-url="https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/" data-angle="보도의 출처와 확인 여부만 추적한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Windows 제로데이 14개를 공개한 연구자 MSNightmare 사망 보도" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50852427">암호학 연구자들의 공동 성명</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>AI 암호 해독 발표를 두고 암호학자들이 낸 성명이에요.</p>
+  <button class="go" data-topic="암호학자 성명의 요구 사항" data-url="https://cryptography-letter.ai" data-angle="서명자와 요구 사항을 NSA 권고·랩 공동 성명과 대조한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="암호학 연구자들의 공동 성명" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50855390">내가 산 Kindle 책의 DRM 제거를 의심해 작업을 멈춘 Claude</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>Claude가 DRM 제거를 의심해 작업을 거부했다는 트윗 한 건이에요.</p>
+  <button class="go" data-topic="Claude의 DRM 관련 거부 사례" data-url="https://twitter.com/jcenters/status/2131159012800626885" data-angle="재현 가능성과 사용 정책 조항을 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="내가 산 Kindle 책의 DRM 제거를 의심해 작업을 멈춘 Claude" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50858627">IBM, HashiCorp 사고 관련 사내 소통 금지</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>IBM이 HashiCorp 사고에 대한 사내 소통을 막았다는 트윗이에요.</p>
+  <button class="go" data-topic="HashiCorp 사고와 IBM 대응" data-url="https://twitter.com/GergelyOrosz/status/2131474363119800642" data-angle="사고의 실체와 공식 발표 여부를 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="IBM, HashiCorp 사고 관련 사내 소통 금지" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50857365">Jank, ClojureNative로 이름 변경</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>네이티브 Clojure 구현 Jank가 ClojureNative로 이름을 바꿔요.</p>
+  <button class="go" data-topic="Jank의 ClojureNative 개명 배경" data-url="https://jank-lang.org/blog/2026-12-11-clojurenative/" data-angle="개명 이유와 Clojure 코어 팀과의 관계를 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Jank, ClojureNative로 이름 변경" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50853931">Earendil의 제품 Radius</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>Earendil이 낸 제품 페이지로, 제목만으로는 무엇인지 알 수 없어요.</p>
+  <button class="go" data-topic="Earendil Radius는 무엇인가" data-url="https://earendil.com/posts/radius/" data-angle="제품의 정체와 대상 사용자를 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Earendil의 제품 Radius" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50855968">대규모 진화 전략으로 하는 LLM 파인튜닝: 강화학습 너머</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>강화학습 대신 진화 전략으로 LLM을 파인튜닝하는 논문이에요.</p>
+  <button class="go" data-topic="진화 전략 기반 LLM 파인튜닝" data-url="https://arxiv.org/abs/2509.24372" data-angle="RL 대비 비용·안정성 비교 결과를 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="대규모 진화 전략으로 하는 LLM 파인튜닝: 강화학습 너머" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50856699">터미널 코딩 에이전트 Crush v1.0</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>charmbracelet의 터미널 코딩 에이전트 Crush가 1.0이 됐어요.</p>
+  <button class="go" data-topic="Crush v1.0과 다른 터미널 에이전트 비교" data-url="https://github.com/charmbracelet/crush/releases/tag/v1.0.0" data-angle="1.0에서 바뀐 점과 Claude Code·Codex 대비 기능을 비교한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="터미널 코딩 에이전트 Crush v1.0" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50856392">Lean도 좋지만 Dafny는 들어 봤나</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>검증 언어 Dafny를 Lean과 견줘 소개하는 글이에요.</p>
+  <button class="go" data-topic="Dafny와 Lean의 쓰임 차이" data-url="https://gavinray97.github.io/blog/lean-is-cool-but-have-you-heard-of-dafny" data-angle="프로그램 검증과 정리 증명이라는 쓰임의 차이를 정리한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Lean도 좋지만 Dafny는 들어 봤나" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50859326">GPT-6.3 Astra, 작업당 약 4배 싼 비용으로 Claude Fable 5.2에 1점 차</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>Artificial Analysis 집계로 본 GPT-6.3 Astra의 점수와 비용이에요.</p>
+  <button class="go" data-topic="Artificial Analysis의 작업당 비용 산정" data-url="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" data-angle="작업당 비용 산정 방식을 원표로 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="GPT-6.3 Astra, 작업당 약 4배 싼 비용으로 Claude Fable 5.2에 1점 차" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50859578">PDF 대안을 표방한 Portable Markdown</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>Markdown을 PDF처럼 주고받는 형식으로 쓰자는 제안이에요.</p>
+  <button class="go" data-topic="Portable Markdown 형식 검토" data-url="https://portablemarkdown.com" data-angle="레이아웃 고정 방식과 기존 형식 대비 장단을 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="PDF 대안을 표방한 Portable Markdown" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50854365">전선에 내려앉아 자기장으로 충전하는 드론</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>송전선 위에 착지해 유도 충전하는 드론 소식이에요.</p>
+  <button class="go" data-topic="송전선 충전 드론의 원리" data-url="https://blog.adafruit.com/2026/11/18/drones-that-land-on-live-power-lines-and-recharge-from-the-magnetic-field/" data-angle="충전 효율과 안전 규제를 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="전선에 내려앉아 자기장으로 충전하는 드론" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50854831">Ask HN: AI를 배우기 위한 기술서 추천</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>수학적 세부까지 다루는 AI 책을 추천해 달라는 스레드예요.</p>
+  <button class="go" data-topic="HN이 추천한 AI 기술서 목록" data-url="https://news.ycombinator.com/item?id=50854831" data-angle="자주 언급된 책을 수준별로 묶는다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Ask HN: AI를 배우기 위한 기술서 추천" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50852616">260만 년 전 인류 조상이 코끼리를 해체한 가장 이른 증거</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>코끼리 도축 흔적이 담긴 가장 오래된 유적 소식이에요.</p>
+  <button class="go" data-topic="260만 년 전 코끼리 도축 증거" data-url="https://www.smithsonianmag.com/smart-news/researchers-in-ethiopia-unearthed-the-earliest-evidence-of-human-ancestors-butchering-an-elephant-2-millions-years-ago-180990020/" data-angle="연대 측정 방법과 이전 기록을 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="260만 년 전 인류 조상이 코끼리를 해체한 가장 이른 증거" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50856949">RISC-V ISA 매뉴얼, ISO/IEC 26791 국제 표준으로 승인</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>RISC-V 명령어 집합 매뉴얼이 ISO/IEC 표준이 됐어요.</p>
+  <button class="go" data-topic="RISC-V ISO 표준의 범위" data-url="https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard/" data-angle="표준에 포함된 확장 범위를 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="RISC-V ISA 매뉴얼, ISO/IEC 26791 국제 표준으로 승인" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50856305">물리 법칙은 왜 이차 형식으로 가득한가</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>물리에서 제곱 꼴 식이 반복해 나오는 이유를 다룬 교양 글이에요.</p>
+  <button class="go" data-topic="물리 법칙과 이차 형식" data-url="https://galileo-unbound.blog/2026/12/02/secret-squares-why-do-quadratic-forms-rule-physics/" data-angle="글이 드는 예시와 수학적 근거를 정리한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="물리 법칙은 왜 이차 형식으로 가득한가" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50823760">진자 운동은 생각보다 헷갈린다</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>단순해 보이는 진자 운동의 직관을 뒤집는 물리 교양 글이에요.</p>
+  <button class="go" data-topic="진자 운동의 직관이 틀리는 지점" data-url="https://chillphysicsenjoyer.substack.com/p/the-oscillating-pendulum-is-bamboozling" data-angle="소각 근사가 깨지는 조건을 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="진자 운동은 생각보다 헷갈린다" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50788801">도둑맞은 자전거를 직접 추적해 되찾은 이야기</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>잃어버린 자전거를 찾아낸 개인 일화예요.</p>
+  <button class="go" data-topic="도난 자전거 추적 방법" data-url="https://duggan.ie/posts/my-bike-was-stolen-i-tracked-it-down-and-got-it-back" data-angle="쓴 추적 수단을 정리한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="도둑맞은 자전거를 직접 추적해 되찾은 이야기" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50839235">Show HN: 브라우저에서 계산하는 덴마크 대중교통 등시선 지도</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>하루치 시간표를 브라우저에 실어 대중교통 도달 범위를 그리는 지도예요.</p>
+  <button class="go" data-topic="브라우저 내 대중교통 라우팅 구조" data-url="https://www.isochrone.dk/" data-angle="시간표 압축 방식과 라우팅 라이브러리를 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Show HN: 브라우저에서 계산하는 덴마크 대중교통 등시선 지도" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50858350">장애에 강한 산업용 네트워크 설계: 겪어서 배운 교훈</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>산업 현장 네트워크를 이중화하며 얻은 교훈을 모은 글이에요.</p>
+  <button class="go" data-topic="산업용 네트워크 설계 교훈" data-url="https://iiotjob.com/blog/designing-fault-tolerant-industrial-networks-lessons-only-senior-engineers-learn" data-angle="교훈별로 일반 IT 네트워크와 다른 점을 정리한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="장애에 강한 산업용 네트워크 설계: 겪어서 배운 교훈" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50859459">더 많은 사람이 했으면 하는 친절 하나</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>일상의 작은 친절을 권하는 짧은 에세이예요.</p>
+  <button class="go" data-topic="더 많은 사람이 했으면 하는 친절" data-url="https://unturnedhovel.bearblog.dev/a-really-kind-thing-more-people-should-do/" data-angle="글이 권하는 행동을 한 줄로 정리한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="더 많은 사람이 했으면 하는 친절 하나" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50838363">Show HN: 아이들을 위해 만든 레트로 게임 콘솔</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>NFC 토큰으로 로그인해 게임을 고르는 아이용 콘솔 제작기예요.</p>
+  <button class="go" data-topic="NFC 토큰 레트로 콘솔 제작" data-url="https://simedw.com/2026/12/10/skiva-retro-console/" data-angle="하드웨어 구성과 NFC 로그인 구현을 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Show HN: 아이들을 위해 만든 레트로 게임 콘솔" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50859662">과학 논문에서 밝히지 않은 난수 생성 탐지하기</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>논문 데이터에서 숨은 난수 생성 흔적을 찾는 방법을 다뤄요.</p>
+  <button class="go" data-topic="논문 속 숨은 난수 탐지" data-url="https://moreisdifferent.blog/p/detecting-random-number-generator" data-angle="탐지 기법과 실제로 걸린 사례를 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="과학 논문에서 밝히지 않은 난수 생성 탐지하기" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50860362">PostHog가 공격당했고, 이렇게 대응하고 있다</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>PostHog의 침해 사후 보고로, 아직 정보가 적어요.</p>
+  <button class="go" data-topic="PostHog 침해 사후 보고 정리" data-url="https://posthog.com/blog/posthog-attack-dec-2026" data-angle="침해 경로와 고객 데이터 영향 범위를 추적한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="PostHog가 공격당했고, 이렇게 대응하고 있다" href="#">이건 왜 뺐나</a></p>
+</article>
+
+<article>
+  <h4><a href="https://news.ycombinator.com/item?id=50860580">Cosmopolitan v5.0.0 릴리스</a><svg class="srcmark" role="img" aria-label="Hacker News"><title>Hacker News</title><use href="#src-hn"/></svg></h4>
+  <p>Cosmopolitan libc의 5.0 릴리스 태그예요.</p>
+  <button class="go" data-topic="Cosmopolitan v5.0.0 변경점" data-url="https://github.com/jart/cosmopolitan/releases/tag/5.0.0" data-angle="릴리스 노트가 나오면 바뀐 점을 확인한다.">TIL 만들기</button>
+  <div class="steer">
+    <textarea placeholder="방향 지시 (비워 두면 TIL봇이 알아서)"></textarea>
+  </div>
+  <p class="fb"><a class="feedback" data-verdict="실었어야 한다" data-item="Cosmopolitan v5.0.0 릴리스" href="#">이건 왜 뺐나</a></p>
+</article>
+
+  </div>
+</section>
+
+<!-- DAYNAV:START -->
+<nav class="daynav" aria-label="회차 이동">
+  <a class="prv" href="../2026-12-11/">← 12-11</a>
+  <span class="cur">2026-12-12 (토)</span>
+  <span class="nxt off">다음 회차 없음</span>
+</nav>
+<!-- DAYNAV:END -->
+
+<footer>
+  <p>수집 GeekNews · Hacker News · 정리 Claude Opus 5 · 선별 기준과 관심사 프로필은 <a href="../../../p/liv-briefing/">브리핑 소개</a> 에 있습니다.</p>
+  <p><a href="../../../p/briefing/archive/">지난 브리핑</a> · <a href="../../../">← today i learned</a></p>
+</footer>
+</main>
+
+<script>
+// 접수는 관리자 제출 페이지(p/submit-…/)와 같은 배관이다. 그 페이지가 브라우저
+// localStorage 에 넣어 둔 til-inbox PAT 를 같은 오리진에서 그대로 읽어 GitHub API 로
+// 직접 이슈를 만든다. 페이지에는 토큰이 없고, 누르면 그 자리에서 접수가 끝난다.
+// 토큰이 없는 브라우저에서는 이슈 작성 화면을 미리 채워 여는 방식으로 폴백한다.
+var INBOX = 'https://github.com/kil9/til-inbox/issues/new';
+var INBOX_API = 'https://api.github.com/repos/kil9/til-inbox/issues';
+var INBOX_KEY = 'til-inbox-pat';
+var SUBMIT_PAGE = '../../../p/submit-96a2d1c7e19e8a09/';
+
+// 접수 시도 → Promise<{ok, number?, reason?}>. 토큰이 없으면 곧바로 no-token.
+function inboxCreate(title, body, label) {
+  var pat = null;
+  try { pat = localStorage.getItem(INBOX_KEY); } catch (e) { /* 저장소 접근 차단 */ }
+  if (!pat) return Promise.resolve({ ok: false, reason: 'no-token' });
+  return fetch(INBOX_API, {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer ' + pat,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ title: title, body: body, labels: [label] })
+  }).then(function (res) {
+    if (res.status === 201) return res.json().then(function (d) { return { ok: true, number: d.number }; });
+    return { ok: false, reason: res.status === 401 || res.status === 403 ? 'bad-token' : 'http-' + res.status };
+  }).catch(function () { return { ok: false, reason: 'network' }; });
+}
+
+function prefillUrl(title, body, label) {
+  return INBOX + '?labels=' + label
+    + '&title=' + encodeURIComponent(title)
+    + '&body=' + encodeURIComponent(body);
+}
+document.querySelectorAll('button.go').forEach(function (b) {
+  var steer = b.parentElement.querySelector('.steer');
+  b.addEventListener('click', function () {
+    if (!steer.classList.contains('on')) {
+      steer.classList.add('on');
+      steer.querySelector('textarea').focus();
+      b.classList.add('armed');
+      b.textContent = '이대로 TIL봇에게 맡기기';
+      return;
+    }
+    var note = steer.querySelector('textarea').value.trim();
+    // KIND 를 비워 두면 워처의 기본 경로(submit)로 간다 — 원문을 읽고 til 페이지까지 만든다.
+    var body = 'SOURCE: briefing (2026-12-12)\nREQUEST:\n'
+      + b.dataset.topic + ' — ' + b.dataset.url + '\n'
+      + '원문을 직접 읽고 til 페이지로 만들어 주세요.\n조사 방향: ' + b.dataset.angle
+      + (note ? '\n관리자 지시: ' + note : '');
+    var title = '[submit] ' + b.dataset.topic;
+    steer.classList.remove('on');
+    b.disabled = true;
+    b.classList.remove('armed');
+    b.textContent = '접수하는 중';
+    var s = document.createElement('p');
+    s.className = 'sent';
+    s.textContent = 'TIL봇에게 넘기는 중이에요…';
+    b.after(s);
+    inboxCreate(title, body, 'pending').then(function (r) {
+      if (r.ok) {
+        b.textContent = 'TIL봇이 작업 중';
+        s.textContent = '접수했습니다 (#' + r.number + '). 완성되면 til 에 올리고 Slack 으로 알려 드리겠습니다.';
+        return;
+      }
+      // 토큰이 없거나 거부당한 브라우저 — 이슈 작성 화면을 미리 채워 여는 쪽으로 넘긴다.
+      if (navigator.clipboard) navigator.clipboard.writeText(body);
+      window.open(prefillUrl(title, body, 'pending'), '_blank', 'noopener');
+      b.textContent = '접수 화면을 열었습니다';
+      s.innerHTML = r.reason === 'no-token'
+        ? '이 브라우저에는 접수함 토큰이 없어 작성 화면을 열었습니다. <a href="' + SUBMIT_PAGE
+          + '">토큰을 한 번 등록</a> 해 두시면 다음부터는 누르는 즉시 접수됩니다.'
+        : '바로 접수하지 못해(' + r.reason + ') 작성 화면을 열었습니다. 거기서 등록하시면 됩니다.';
+    });
+  });
+});
+
+// 선별 피드백 — 접수와 같은 배관이되 feedback 라벨이라 워처가 집지 않는다.
+// 브리핑 잡이 다음 회차 선별 직전에 수거해 규칙으로 줄여 프롬프트에 넣는다(task-90).
+document.querySelectorAll('a.feedback').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    var note = prompt('이 건에 대한 판단을 한 줄로 (예: 이런 소개 글은 앞으로 빼 주세요)');
+    if (note === null) return;                       // 취소하면 아무것도 하지 않는다
+    var title = '[feedback] ' + a.dataset.item.slice(0, 50);
+    var body = 'SOURCE: briefing (2026-12-12)\nKIND: feedback\nITEM: ' + a.dataset.item + '\n'
+      + 'VERDICT: ' + a.dataset.verdict + (note.trim() ? '\n의견: ' + note.trim() : '');
+    a.textContent = '보내는 중…';
+    inboxCreate(title, body, 'feedback').then(function (r) {
+      if (r.ok) {
+        a.textContent = '피드백 고맙습니다 (#' + r.number + ')';
+        return;
+      }
+      window.open(prefillUrl(title, body, 'feedback'), '_blank', 'noopener');
+      a.textContent = '피드백 화면을 열었습니다';
+    });
+  });
+});
+
+// 읽음 기록 (task-93). 근거와 한계는 backlog/assets/briefing/README.md 참조.
+try {
+  var RK = 'liv-briefing-read';
+  var read = JSON.parse(localStorage.getItem(RK) || '[]');
+  if (read.indexOf('2026-12-12') < 0) {
+    read.push('2026-12-12');
+    localStorage.setItem(RK, JSON.stringify(read));
+  }
+} catch (e) { /* 저장소가 막힌 브라우저면 그냥 기록하지 않는다 */ }
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "56f2ecb667db487b82dc24020c16d8a2"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
