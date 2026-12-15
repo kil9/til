@@ -337,7 +337,8 @@
     fillLine('received-title', title);
     fillLine('received-text', text);
     fillLine('received-url', url ? displayUrl(url) : '');
-    receivedText.classList.remove('expanded');
+    // 앞 세 줄만 보이면 링크로 받은 긴 본문 뒤에 숨긴 지시를 못 보고 접수할 수 있다 — 길면 펼쳐 둔다
+    receivedText.classList.toggle('expanded', (text || '').length > 200 || (text || '').split('\n').length > 3);
     show(received);
     hide(sourceEl);
   }
