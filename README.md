@@ -53,6 +53,7 @@ GitHub Pages 는 `main` 브랜치 루트를 그대로 서빙한다(별도 빌드
 
 | 날짜 | 페이지 | 경로 |
 | --- | --- | --- |
+| 2026-12-15 | 계좌를 방치형 RPG 파티로 그려 보기: 파티는 알아서 행군하고, 시장은 컨디션과 버프만 정한다 | [/2026/idle-rpg-portfolio-march/](https://til.kil9.dev/2026/idle-rpg-portfolio-march/) |
 | 2026-12-03 | TIL봇 | [/p/tilbot/](https://til.kil9.dev/p/tilbot/) |
 | 2026-12-03 | TRMNL Frame: 대시보드 회사가 31.5인치 컬러 전자종이 액자를 냈다 | [/2026/trmnl-frame/](https://til.kil9.dev/2026/trmnl-frame/) |
 | 2026-11-30 | RSA 가 깨진다는 것: 공개키에서 비밀키를 계산해 내는 기계까지의 거리. 필요 큐비트 추정은 2천만에서 2만 개 수준으로, 실증된 논리 큐비트는 70개, 전환 마감은 2029-2035 | [/2026/rsa-quantum-break/](https://til.kil9.dev/2026/rsa-quantum-break/) |
