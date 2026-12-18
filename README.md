@@ -53,6 +53,7 @@ GitHub Pages 는 `main` 브랜치 루트를 그대로 서빙한다(별도 빌드
 
 | 날짜 | 페이지 | 경로 |
 | --- | --- | --- |
+| 2026-12-19 | 샤워가 끝나도 환풍기는 더 돌아야 한다. SONOFF Zigbee 기기 6종 활용법 | [/2026/sonoff-zigbee-sensors/](https://til.kil9.dev/2026/sonoff-zigbee-sensors/) |
 | 2026-12-16 | SmartThings 가 유료가 됐다: LocalThings 로 갈아탈 수 있나 따져 보니 우리 집 43대 중 0대 | [/2026/smartthings-localthings-check/](https://til.kil9.dev/2026/smartthings-localthings-check/) |
 | 2026-12-15 | 계좌를 방치형 RPG 파티로 그려 보기: 파티는 알아서 행군하고, 시장은 컨디션과 버프만 정한다 | [/2026/idle-rpg-portfolio-march/](https://til.kil9.dev/2026/idle-rpg-portfolio-march/) |
 | 2026-12-03 | TIL봇 | [/p/tilbot/](https://til.kil9.dev/p/tilbot/) |
