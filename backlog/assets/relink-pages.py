@@ -22,7 +22,7 @@ og:image 파일 자체는 backlog/assets/archive-thumbs.py 가 굽는다. 그래
 archive-thumbs.py 를 먼저 돌리고 이 스크립트를 나중에 돌린다 — 순서가 뒤집히면
 새 글이 공통 폴백 이미지를 가리킨 채로 남는다.
 
-- og:image 는 카드가 있는 페이지 전부에, 이전/다음 내비는 날짜 아티클에만 붙인다.
+- og:image 는 홈과 카드가 있는 페이지 전부에, 이전/다음 내비는 날짜 아티클에만 붙인다.
   p/ 지원 페이지는 발행 흐름 밖이라 순서에 낄 자리가 없고, 카드가 없는 페이지
   (갤러리 미링크)는 아예 대상이 아니다.
 - 이전/다음은 발행순(data-date)이다. 이전 = 더 예전 글, 다음 = 더 최근 글.
@@ -35,6 +35,7 @@ archive-thumbs.py 를 먼저 돌리고 이 스크립트를 나중에 돌린다 �
 사용법: repo 루트에서  python3 backlog/assets/relink-pages.py
 """
 
+import hashlib
 import html
 import posixpath
 import re
@@ -291,20 +292,18 @@ def nav_html(card, prev_card, next_card):
     return '<nav class="pagenav" aria-label="글 이동">\n' + "\n".join(rows) + "\n</nav>"
 
 
-def head_meta_html(card):
+def head_meta_html(page_url, image_url, alt):
     """크롤러가 보는 절대 URL 메타. canonical 과 og:image 둘 다 상대 경로도 data: URI 도
     못 쓴다. 대표 이미지가 없으면 사이트 공통 폴백을 쓴다.
 
     canonical 은 구 평면 URL(`/til/<slug>/`)·쿼리 붙은 딥링크(`?topic=…`)가 같은 글의
     다른 주소로 색인되는 것을 막는다(TASK-109). 진실원본은 루트 카드의 href 다."""
-    name = card.slug if (OG_DIR / f"{card.slug}.{OG_EXT}").exists() else OG_FALLBACK
-    url = f"{SITE}/og/{name}.{OG_EXT}"
     return "\n".join([
-        f'<link rel="canonical" href="{card.url}">',
-        f'<meta property="og:image" content="{url}">',
+        f'<link rel="canonical" href="{page_url}">',
+        f'<meta property="og:image" content="{image_url}">',
         f'<meta property="og:image:width" content="{OG_W}">',
         f'<meta property="og:image:height" content="{OG_H}">',
-        f'<meta property="og:image:alt" content="{xml_escape(card.title)}">',
+        f'<meta property="og:image:alt" content="{xml_escape(alt)}">',
     ])
 
 
@@ -429,6 +428,18 @@ def warn_oversize():
 
 
 def main():
+    fallback = OG_DIR / f"{OG_FALLBACK}.{OG_EXT}"
+    version = hashlib.sha256(fallback.read_bytes()).hexdigest()[:12]
+    fallback_url = f"{SITE}/og/{fallback.name}?v={version}"
+    fallback_alt = "TIL봇 마크와 today i learned, til.kil9.dev"
+
+    home = ROOT / "index.html"
+    before = home.read_text(encoding="utf-8")
+    meta = head_meta_html(f"{SITE}/", fallback_url, fallback_alt)
+    after = upgrade_twitter_card(splice(before, OG_MARK, meta, r'<meta name="twitter:card"'))
+    if after != before:
+        home.write_text(after, encoding="utf-8")
+
     cards = by_date(gallery_cards())
     articles = [c for c in cards if c.is_article]
     order = {c.slug: i for i, c in enumerate(articles)}
@@ -440,10 +451,13 @@ def main():
         before = page.read_text(encoding="utf-8")
 
         # canonical·OG 는 카드가 있는 페이지 전부(아티클 + p/ 지원 페이지)에 붙인다.
-        after = splice(before, OG_MARK, head_meta_html(card), r"</head>")
-        after = upgrade_twitter_card(after)
-        if not (OG_DIR / f"{card.slug}.{OG_EXT}").exists():
+        image = OG_DIR / f"{card.slug}.{OG_EXT}"
+        if image.exists():
+            meta = head_meta_html(card.url, f"{SITE}/og/{image.name}", card.title)
+        else:
+            meta = head_meta_html(card.url, fallback_url, fallback_alt)
             fallback_og.append(card.slug)
+        after = upgrade_twitter_card(splice(before, OG_MARK, meta, r"</head>"))
 
         # 이전/다음은 발행 흐름 안에 있는 날짜 아티클만. by_date 가 최신순이라
         # i-1 이 더 최근(다음), i+1 이 더 예전(이전)이다.

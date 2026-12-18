@@ -124,18 +124,15 @@ def make_og(raw):
 
 
 def make_og_fallback():
-    """대표 이미지가 없는 글이 공유하는 사이트 공통 1장. 리브 아바타 + 사이트 이름.
-    글마다 만들지 않는다. 입력이 고정이라 재실행해도 같은 바이트가 나온다."""
-    canvas = Image.new("RGB", (OG_W, OG_H), "#FFFFFF")
-    liv = Image.open(backlog_asset("liv/liv-final-chibi.webp")).convert("RGB")
-    height = 520
-    liv = liv.resize((round(liv.width * height / liv.height), height), Image.LANCZOS)
-    canvas.paste(liv, (130, (OG_H - height) // 2))
+    """홈과 대표 이미지가 없는 글에 홈 화면 아이콘과 같은 TIL봇 마크를 쓴다."""
+    with Image.open(ROOT / "icon-512.png") as icon:
+        mark = icon.convert("RGB")
+    canvas = Image.new("RGB", (OG_W, OG_H), mark.getpixel((0, 0)))
+    canvas.paste(mark, (40, (OG_H - mark.height) // 2))
 
     draw = ImageDraw.Draw(canvas)
-    x = 130 + liv.width + 90
-    draw.text((x, 268), "today i learned", font=_font(76), fill="#1B2027")
-    draw.text((x, 366), "til.kil9.dev", font=_font(38), fill="#6E7A86")
+    draw.text((504, 224), "today i learned", font=_font(72), fill="#1B2027")
+    draw.text((507, 334), "til.kil9.dev", font=_font(38), fill="#4E5A66")
     return canvas
 
 
@@ -150,10 +147,6 @@ def _font(size):
         except OSError:
             continue
     return ImageFont.load_default()
-
-
-def backlog_asset(rel):
-    return ROOT / "backlog" / "assets" / rel
 
 
 def main():
