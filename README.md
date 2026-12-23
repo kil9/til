@@ -53,6 +53,7 @@ GitHub Pages 는 `main` 브랜치 루트를 그대로 서빙한다(별도 빌드
 
 | 날짜 | 페이지 | 경로 |
 | --- | --- | --- |
+| 2026-12-23 | 8초 질주가 45분 조깅보다 세포를 더 청소한다는 트윗, 근거를 찾지 못했다 | [/2026/autophagy-sprint-vs-zone2/](https://til.kil9.dev/2026/autophagy-sprint-vs-zone2/) |
 | 2026-12-22 | AI 선발국은 핵보유국을 닮아 가나: NPT의 1968년보다 맥마흔법의 1946년에 가깝다 | [/2026/ai-nonproliferation/](https://til.kil9.dev/2026/ai-nonproliferation/) |
 | 2026-12-19 | 샤워가 끝나도 환풍기는 더 돌아야 한다. SONOFF Zigbee 기기 6종 활용법 | [/2026/sonoff-zigbee-sensors/](https://til.kil9.dev/2026/sonoff-zigbee-sensors/) |
 | 2026-12-15 | 계좌를 방치형 RPG 파티로 그려 보기: 파티는 알아서 행군하고, 시장은 컨디션과 버프만 정한다 | [/2026/idle-rpg-portfolio-march/](https://til.kil9.dev/2026/idle-rpg-portfolio-march/) |

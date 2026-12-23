@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8초 질주가 45분 조깅보다 세포를 더 청소한다는 트윗, 근거를 찾지 못했다</title>
+<meta name="description" content="자가포식이 무엇이고 왜 필요한지 기초부터 설명하고, 스프린트가 유산소보다 자가포식을 더 일으킨다는 트윗의 수치를 사람 근육 실험과 하나씩 맞춰 봤다.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<meta property="og:type" content="article">
+<meta property="og:title" content="8초 질주가 45분 조깅보다 세포를 더 청소한다는 트윗, 근거를 찾지 못했다">
+<meta property="og:description" content="자가포식이 무엇이고 왜 필요한지 기초부터 설명하고, 스프린트가 유산소보다 자가포식을 더 일으킨다는 트윗의 수치를 사람 근육 실험과 하나씩 맞춰 봤다.">
+<meta property="og:url" content="https://til.kil9.dev/2026/autophagy-sprint-vs-zone2/">
+<meta property="og:site_name" content="today i learned">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --text: #1B2027;
+    --text-muted: #4E5A66;
+    --text-faint: #6E7A86;
+    --rule: #E3E7EB;
+    --box: #F4F6F8;
+    --accent: #1A5FC8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171B;
+      --text: #E7EAEE;
+      --text-muted: #A9B3BD;
+      --text-faint: #7E8994;
+      --rule: #2A3037;
+      --box: #1C2127;
+      --accent: #82B1F0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; }
+  h2 { margin: 40px 0 12px; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.005em; }
+  p { margin: 0 0 12px; }
+  ol.steps, ul.plain { margin: 0 0 12px; padding-left: 1.4em; }
+  ol.steps li, ul.plain li { margin-bottom: 6px; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  sup { font-size: 0.75em; line-height: 0; }
+  sup a { text-decoration: none; }
+  .byline { margin: 0 0 32px; color: var(--text-faint); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+  .lede { font-size: 1.0625rem; }
+  .tbl-scroll { overflow-x: auto; margin: 20px 0; }
+  table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.875rem; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  th { color: var(--text-muted); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+  td.v { white-space: nowrap; font-weight: 600; }
+  figure { margin: 24px 0; }
+  figure.illust img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  figcaption { margin-top: 8px; color: var(--text-faint); font-size: 0.8125rem; }
+  figure.chart > svg { display: block; width: 100%; height: 392px; overflow: visible; }
+  figure.chart text { font-size: 12px; fill: var(--text-muted); font-family: inherit; }
+  figure.chart .name { font-size: 13px; fill: var(--text); }
+  figure.chart .band { fill: var(--rule); opacity: 0.6; }
+  figure.chart .line { stroke: var(--rule); stroke-width: 1; }
+  figure.chart .on { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+  figure.chart .off { fill: var(--bg); stroke: var(--text-faint); stroke-width: 2; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 12px; color: var(--text-muted); font-size: 0.8125rem; }
+  .legend svg { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; }
+  .legend .on { fill: var(--accent); }
+  .legend .off { fill: var(--bg); stroke: var(--text-faint); stroke-width: 2; }
+  .tilbot {
+    display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start;
+    margin: 24px 0; padding: 14px 16px; border-radius: 8px;
+    background: var(--box); font-size: 0.9375rem;
+  }
+  .tilbot .tilbot-mark { grid-column: 1; grid-row: 1; width: 28px; height: 28px; margin-top: 2px; color: #1C1D1F; }
+  .tilbot p { grid-column: 2; margin: 0; }
+  @media (prefers-color-scheme: dark) {
+    .tilbot .tilbot-mark { color: #F2F2F0; }
+    figure.illust img { filter: brightness(0.9); }
+  }
+  ol.refs { margin: 0 0 20px; padding-left: 1.8em; color: var(--text-muted); font-size: 0.875rem; }
+  ol.refs li { margin-bottom: 6px; }
+  footer {
+    margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule);
+    font-size: 0.8125rem; color: var(--text-faint);
+  }
+</style>
+<!-- PAGEOG:START -->
+<link rel="canonical" href="https://til.kil9.dev/2026/autophagy-sprint-vs-zone2/">
+<meta property="og:image" content="https://til.kil9.dev/og/autophagy-sprint-vs-zone2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="8초 질주가 45분 조깅보다 세포를 더 청소한다는 트윗, 근거를 찾지 못했다">
+<!-- PAGEOG:END -->
+<!-- PAGENAV-CSS:START -->
+<style>
+  /* 하단 글 이동(TASK-98). backlog/assets/relink-pages.py 가 생성한다 — 손으로 고치지 말 것. */
+  .pagenav {
+    --pn-rule: var(--rule, #E3E7EB); --pn-faint: var(--text-faint, #6E7A86);
+    --pn-accent: var(--accent, #1A5FC8); --pn-text: var(--text, #1B2027);
+    margin: 56px 0 0; padding-top: 20px; border-top: 1px solid var(--pn-rule);
+    display: grid; gap: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .pagenav {
+      --pn-rule: var(--rule, #2A3037); --pn-faint: var(--text-faint, #7E8994);
+      --pn-accent: var(--accent, #82B1F0); --pn-text: var(--text, #E7EAEE);
+    }
+  }
+  .pagenav a { color: var(--pn-text); text-decoration: none; font-size: 0.9375rem; }
+  .pagenav a:hover, .pagenav a:focus-visible {
+    color: var(--pn-accent); text-decoration: underline; text-underline-offset: 3px;
+  }
+  .pagenav .pn-label {
+    display: inline-block; min-width: 3em; margin-right: 6px;
+    color: var(--pn-faint); font-size: 0.75rem; letter-spacing: 0.06em;
+  }
+  .pagenav .pn-topic { margin: 6px 0 0; font-size: 0.8125rem; }
+  .pagenav .pn-topic a { color: var(--pn-faint); font-size: inherit; }
+  /* 좁은 화면 가로 넘침 방지(TASK-153). 가운뎃점으로만 이은 나열·긴 경로·긴 식별자 code 는
+     끊을 곳이 없어 390px 에서 페이지를 가로로 밀어냈다. anywhere 는 grid·flex 항목의
+     최소 폭까지 줄여 주지만 표 칸에 주면 열이 글자 단위로 쪼그라드니, 표 안은 break-word 로
+     두고 표 자체의 넘침은 .table-wrap 같은 스크롤 상자에 맡긴다. */
+  main { overflow-wrap: anywhere; }
+  main table { overflow-wrap: break-word; }
+  .tbl-scroll { overflow-x: auto; }
+</style>
+<!-- PAGENAV-CSS:END -->
+<!-- PAGEVT:START -->
+<style>
+  /* 페이지 전환(TASK-152). backlog/assets/relink-pages.py 가 생성한다 — 손으로 고치지 말 것. */
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  ::view-transition-group(*) {
+    animation-duration: 280ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+</style>
+<script>
+  (function () {
+    function isHome(u) {
+      try { var p = new URL(u, location.href).pathname; return p === "/" || p === "/index.html"; }
+      catch (e) { return false; }
+    }
+    addEventListener("pagereveal", function (e) {
+      var h1 = document.querySelector("h1");
+      if (h1) h1.style.viewTransitionName = "";
+      var from = window.navigation && navigation.activation && navigation.activation.from;
+      if (!e.viewTransition || !h1 || !from || !isHome(from.url)) return;
+      h1.style.viewTransitionName = "page-title";
+      e.viewTransition.finished.finally(function () { h1.style.viewTransitionName = ""; });
+    });
+    addEventListener("pageswap", function (e) {
+      var h1 = document.querySelector("h1");
+      if (!e.viewTransition || !h1 || !e.activation || !e.activation.entry) return;
+      if (!isHome(e.activation.entry.url)) return;
+      var r = h1.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) h1.style.viewTransitionName = "page-title";
+    });
+  })();
+</script>
+<!-- PAGEVT:END -->
+<!-- PAGETOC-CSS:START -->
+<style>
+  /* 절 앵커·목차(TASK-108). backlog/assets/relink-pages.py 가 생성한다 — 손으로 고치지 말 것. */
+  h2 { text-wrap: balance; }
+  h2[id] { scroll-margin-block-start: 1rem; }
+  .h-anchor {
+    margin-left: 0.35em; font-weight: 400; text-decoration: none;
+    color: var(--text-faint, #6E7A86); opacity: 0; transition: opacity 0.12s;
+  }
+  h2:hover > .h-anchor, .h-anchor:focus-visible { opacity: 1; }
+  /* 터치 기기는 hover 가 없어 영영 안 보인다 — 옅게라도 늘 띄운다. */
+  @media (hover: none) { .h-anchor { opacity: 0.4; } }
+  .pagetoc {
+    --tc-rule: var(--rule, #E3E7EB); --tc-faint: var(--text-faint, #6E7A86);
+    --tc-accent: var(--accent, #1A5FC8); --tc-text: var(--text, #1B2027);
+    --tc-muted: var(--text-muted, #4E5A66);
+    margin: 28px 0 36px; padding: 14px 0; border-top: 1px solid var(--tc-rule);
+    border-bottom: 1px solid var(--tc-rule);
+  }
+  @media (prefers-color-scheme: dark) {
+    .pagetoc {
+      --tc-rule: var(--rule, #2A3037); --tc-faint: var(--text-faint, #7E8994);
+      --tc-accent: var(--accent, #82B1F0); --tc-text: var(--text, #E7EAEE);
+      --tc-muted: var(--text-muted, #A9B3BD);
+    }
+  }
+  .pagetoc-label {
+    margin: 0 0 8px; color: var(--tc-faint);
+    font-size: 0.75rem; letter-spacing: 0.06em;
+  }
+  .pagetoc ol {
+    margin: 0; padding: 0; list-style: none;
+    display: grid; gap: 4px;
+  }
+  .pagetoc a { color: var(--tc-text); text-decoration: none; font-size: 0.875rem; }
+  .pagetoc a:hover, .pagetoc a:focus-visible {
+    color: var(--tc-accent); text-decoration: underline; text-underline-offset: 3px;
+  }
+  /* 넓은 화면에서는 목차를 본문 왼쪽 여백에 sticky 레일로 띄운다(TASK-115). 그 아래
+     폭에서는 위의 인라인 블록 그대로라 목차가 사라지는 구간이 없다.
+     1200px 근거: 본문 720px 양옆에 240px 씩 남는 지점이고, 레일 192 + 간격 32 = 224 가
+     거기 들어간다. 더 낮추면 레일이 본문에 닿고, 더 올리면 흔한 노트북 폭에서 안 보인다.
+     `main >` 로 한정하는 이유는 <main> 이 없는 자체 스타일 페이지 때문이다 — 그런 곳에서
+     absolute 를 걸면 기준이 body 로 올라가 레일이 엉뚱한 자리에 뜬다. */
+  @media (min-width: 1200px) {
+    main { position: relative; }
+    main > .pagetoc {
+      position: absolute; top: 0; bottom: 0; right: 100%;
+      width: 192px; margin: 0 32px 0 0; padding: 0;
+      border-top: 0; border-bottom: 0;
+    }
+    /* absolute 박스를 main 높이만큼 늘려 두고 그 안을 sticky 로 붙인다. position: fixed 로
+       하면 본문이 끝난 뒤 footer·하단 내비 구간까지 레일이 따라온다. */
+    main > .pagetoc .pagetoc-inner { position: sticky; top: 48px; }
+    main > .pagetoc .pagetoc-label { display: none; }
+    main > .pagetoc ol { gap: 7px; }
+    main > .pagetoc a {
+      /* faint 는 13px 에서 라이트 대비가 4.38:1 로 AA(4.5:1)에 못 미친다. 조용한 톤은
+         유지하되 한 단계 진한 muted(7.05:1)를 쓴다. */
+      display: block; color: var(--tc-muted);
+      font-size: 0.8125rem; line-height: 1.45;
+    }
+    main > .pagetoc a.current { color: var(--tc-accent); }
+    main > .pagetoc a:hover, main > .pagetoc a:focus-visible {
+      color: var(--tc-accent); text-decoration: none;
+    }
+  }
+</style>
+<!-- PAGETOC-CSS:END -->
+</head>
+<body>
+<main>
+  <p class="home-top" style="margin:0 0 28px;font-size:0.8125rem"><a href="../../">← today i learned</a></p>
+
+  <h1>8초 질주가 45분 조깅보다 세포를 더 청소한다는 트윗, 근거를 찾지 못했다</h1>
+  <p class="byline">2026-12-23</p>
+
+  <p class="lede">결론부터. 운동 강도가 세포의 청소 신호에 영향을 준다는 말은 맞다. 그러나 8초 전력 질주가 45분 조깅보다 자가포식을 더 일으킨다는 사람 실험은 찾지 못했다. 스프린트와 지속 운동을 직접 비교한 실험에서는 청소 지표가 비슷하거나, 지속 운동 쪽에서만 달라졌다.</p>
+
+  <p>검증한 글은 2026년 12월 22일 X에 올라온 <a href="https://x.com/1Immortals1/status/2135364734753108201">The Biohacking Immortal의 게시물</a>이다. 수치가 열 개 넘게 나오지만 글 안에 논문 이름이나 링크는 없다. 자가포식이 무엇인지부터 차례로 설명하고, 그다음에 수치를 하나씩 논문과 맞춰 본다.</p>
+
+  <!-- PAGETOC:START -->
+<nav class="pagetoc" aria-label="목차">
+  <div class="pagetoc-inner">
+  <p class="pagetoc-label">목차</p>
+  <ol>
+    <li><a href="#자가포식은-세포-안의-재활용이다">자가포식은 세포 안의 재활용이다</a></li>
+    <li><a href="#왜-필요한가">왜 필요한가</a></li>
+    <li><a href="#무엇이-청소를-늘리나">무엇이 청소를 늘리나</a></li>
+    <li><a href="#청소량은-재기-어렵다">청소량은 재기 어렵다</a></li>
+    <li><a href="#직접-비교한-실험은-트윗과-다르다">직접 비교한 실험은 트윗과 다르다</a></li>
+    <li><a href="#문턱은-85-90가-아니다">문턱은 85-90%가 아니다</a></li>
+    <li><a href="#나머지-수치도-맞춰-봤다">나머지 수치도 맞춰 봤다</a></li>
+    <li><a href="#트윗에서-맞는-부분">트윗에서 맞는 부분</a></li>
+    <li><a href="#그래서-운동은-어떻게-하나">그래서 운동은 어떻게 하나</a></li>
+    <li><a href="#출처">출처</a></li>
+  </ol>
+  </div>
+</nav>
+<script>
+(function () {
+  function init() {
+    var toc = document.querySelector('main > .pagetoc');
+    if (!toc || !window.IntersectionObserver) return;
+    var links = toc.querySelectorAll('a[href^="#"]');
+    var pairs = [], i, h;
+    for (i = 0; i < links.length; i++) {
+      h = document.getElementById(decodeURIComponent(links[i].getAttribute('href').slice(1)));
+      if (h) pairs.push([h, links[i]]);
+    }
+    if (!pairs.length) return;
+    var cur = null;
+    function update() {
+      var best = pairs[0][1];
+      for (var j = 0; j < pairs.length; j++) {
+        if (pairs[j][0].getBoundingClientRect().top <= 80) best = pairs[j][1];
+        else break;
+      }
+      if (best === cur) return;
+      if (cur) cur.classList.remove('current');
+      cur = best;
+      cur.classList.add('current');
+    }
+    var io = new IntersectionObserver(update);
+    for (i = 0; i < pairs.length; i++) io.observe(pairs[i][0]);
+    update();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<!-- PAGETOC:END -->
+  <h2 id="자가포식은-세포-안의-재활용이다" data-anchor="auto">자가포식은 세포 안의 재활용이다<a class="h-anchor" href="#자가포식은-세포-안의-재활용이다" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+
+  <p>자가포식(autophagy)은 그리스어로 스스로(auto)를 먹는다(phagein)는 뜻이다. 자기포식, 오토파지라고도 한다. 이름과 달리 세포가 죽는 과정은 아니다. 세포가 자기 안의 낡고 고장 난 부품을 분해해 새 부품의 재료로 다시 쓰는 일이다. 오스미 요시노리가 이 과정에 필요한 유전자를 효모에서 찾아내 2016년 노벨 생리의학상을 받았다.<sup><a href="#ref-1" aria-label="출처 1">1</a></sup></p>
+
+  <figure class="illust">
+    <img src="data:image/webp;base64,UklGRsp+AABXRUJQVlA4IL5+AADQfgOdASqgBcADPpFIoEslpKMipVJJALASCWNu+++afOqc3CAi7c1YJ3ht+HX2U+MSrXxL+tf43+R/ebx4va+k/w/+Z/6n+Q8jbTR4f+8f5b/bf3j5x/7PkJ8J5hnnv8R/6v8z+YHzA/5Pqb/U37IfAH/G/7D+zH+v9r/9u/eP+8nqL/sf+2/cT3rP9/+3fvP/zv/E/a3/mfIF/cv+t6+nqkfu5///cL/nn+c/+XtH/+z95v/Z8vH9o/6X7uf//31v/17AH//9urpL+2PpK+Ofz/n7+Ldgxg7+U/9/Nv+afx7Oh2M/NzQT3IXhvMI9/s+/C3++9QP/M+nHhD/e+iD/9/A9/9PpgDNkJhAO9H9w7M+khZGIFc8I/uHZ6Nm8KMHWIFc8I/uV6TCAd6P7h2Z9DCAd6P7iF6XZuej+4hel2btS6dXoYQDwglfNLvR/cOz8aSySA/eKv4z6GEA70f4F/uWOgHej+5BVK0kmcqlVmfQwhSBAO9dKScw1xyHTuQ2goI+dIVOt/4//Mvq+Sxisp1si6GmoeOfkhoDoGgizRsXrSkw6M9bxZj6R8I9yKtoBeej+4dmfQ27CL6CWM+hhAY/wd6P8C/4vW8aRDpDBHTScGlQX2al6+lJSk++KJi1AiPU0ef3SJlo3EBoCyNCvk1E+JFAu+4V/LN46J9/CXRIR8SYB3o/uHZn0MMWYQDvSNkucUOEHej+4dmfP9taLnRDLy9VPCPBAoT1fCDjZL5FQjOb8u64zYFVKqoONWRQ6VJf2dIdgZnH7lcN7F10jGpWSgv2LPOOJhhoLnSCCdjFvAxD3pdVI45cN20IYs69s2fBVB3Y2YQZHRed9jgiVL4YGxVQqZl/5gHej+4hel2bno/uHZn0MIB3o/uGw5T3L9iD/7QUf6gMmEnF4hKvqV3l1J+fIIJMoP4xCLm1Wer8kic/wL9Hxnm4wCCJmtNS5hs5BEqkybu3S9nLH3lGppv7fAVBicnz89mzOrI3v44HvV0b76vMldVXj/+JxNgk8q9HYDd6P7h/+fCpz0f3Dsz6GEA70f2/zIf/k/X95m/5iv9sbPxI2GybXbWZ353OwAZSzzuH+5APdRkfVC+DvR/cQx9oZ+cQxQ/NT8IrILA0AKX56d5rXm5fONB7FZSb6Nau/tdBtQvVSHrm9qDXxn0MIB4AvPSAZj+4dmfQwe4wIuX6yB/9490CEv32Jzz5/nd/2R9Elf9I7fxsDu/uHZn0MIB3o/uHZn0MIB4QGBVjtZrFoS/7OkFeNVj0qdp7kbzlP4ufGH2mvUYSGvry+JH9w7NEsejZuej+4dmfPzVOInb2CIe8zMM/eWqcdF21F8X//wYf9xXV2bno/uHZn0MIB3o/uHZn0MIJ52TgMHMJloAdjMQ59jiuJ+Q/87m3+Q1BIM8Bzc9H9yCqVXFISP7iGPdcy/+FKOW5j8G92bVwzKfwHu+//Ycn6hlg01oYQDvR/cOzPoYQDvR/cOzPoYQDuqvX7N9CqKUI9ot1lch+p4HlQP+/q38MUID5qVWeps3LGfQwe48rPAiBWzfNYhk1wRTfABPzD9LhlBTho9DR6GEA70f3Dsz6Gj0MIB3o/uHZn/jH6dBZDbqCgvoDZpWPF3rp0QU0+O340LMIB3pGzBeej/AfPEnP2ucsVtbF2tVbxnpffak0hSAnlsQq/DhB3o/uHZzKzP7SCsE4QGP8HemZ4z6GBXr9lna7RPmXyoGewSJXM2VuUhY2jPoYQDvR/cOusREOuFhAIok/txe1vf/WdZfhIpVZs4zDFmEA8AXtE3PR/cOzPoYQDvR/cOzPoYb//1HLySobp43auqtdDsgQmsJVf2fFZ3C9Ls3PVOej9OGwwzO3KfoXajooi9dIsc7dmtoYRswtzAO9H9yCqVWZ9DCAd7Yqsz6GEA70f3DrKQLffUgoEvwjKbU/4X4SfNf5i0F6qzPoYQo9CN8riZStcWEtF1KkmJ8Sm0O4cTp+/AFqGECtLcwBrcwDvR/cN0nPLmAd6P7h2Z9DAn8Y4Q5MlYZSmdHgqRSluWnFqOYDvyluYB3o/IsSy2uzuFW9dO/KJLtktaD0pzM1a0ElOZtKm4gQBsvuej+4AYYoYPCwRbmAd6P7hunR9ZDvfuXoNDLX3FBfXUmchp8EH2XmiFWAeALzkN0viDBiQrNzWhM0ijJjPlhAas1f4AAXf/ekc+umNWvDhAtC6x4bpl3gfeZ2io0luKZ6VMvYoetP8QwhSBBAZEMIB3pCwN0gGY/uHZn0MIB3o/PToJZ6iYV82YWQgSiByOQd3RHBZn0NFpBoF8FrFvwMhggbBcn1QFyh1jLN7vtjcYwHdxBhZMWwoUOzeggXtTW9DYY2VfHkTqcvLLHvVbofvb8Hej+4dmfQwgIbzCAfRNz0f3Dsz6FqZADhq53atuGSN7GEogZA5fI+DbqtTaXsMoRvAf+HKKbegSNWjxVzoIlx4my5mxCG1/9RYpu0Fj7XHEB4xq7oQJMWhHa/Q2kLRsF9JkaEHnjROFuYB3o/OS/kn+xBuyIAch6QQ234F/uHZnxcu3yGCEV3z5eOw6bPNn/1wuZ3DXneGIB3o3FG44PfMIdL4yQggPe5Wvhn2dkP/wRIhBuVJ4QW8RFESIL2njE/7Sl0rSqhFTZFKrmbG3ZCY0a5DkLWtZ2tCRUka2RynxH7Q+/+HqnlLnPyK7BNwp9g1eR3Q42KED3mjPoWomtehhAO9H9w7vbhwBdIVDx1mAYTi+WOoy2DwIuLApfJ0bWRVdKt0+Djtqa4aBzPOLNf1qR1hofMaZrz9tpRUmY3XepAgHesBj/h3q9xHQU9LC9zuZ6g6i8OSTxhqkVtgaDJSS6gxA7T8PiSSg3qIM04TY8EW6QwSSNaGEA70f4vWfKILSceokLEh3AwJCHS8WARGqCQt+FBa3GotqtiefAN246Urbgz8Priyz+bWE2IzjNzCO+nt2I6GEAcnqcrrJxrQhmD5QirUpnIGLX0STnUuT/yHus8U1Et5X5oBROlh7GivAs7nVOZzRSR1zUsoGtDvSmuLs3PR/cOy8GHLSxVdWRBPxLxaBTneY0Ai3a9VdXG7u/c2vK+axVRCzygdWxk89bYzGN4d22DZ5+0ch2bo5M+hhAbVd7OV9h4iBQOLUULeld7p8WK8NJPeDIeudAR1ffFZdOc3iehOF5fQ+Mf3Eix/gX+4dmfQwgH44Sana6DYuVUHeaoFVPtf6/5YmGZM63xkxI+Mws0GVwQ068uo/fHBsgfcEzb802Y0Sxn0MIB3QV+YVxq4/p8T4Mem/O6MTGNSRXtFVDsz6GEBrjkhi4l1rCFBxemHYMqLs3PbFVmfQwgHej+4dzWMoNzE1vbfIlLH43meMa5EiQkEEwK4esDhzKgfmZwJI4cNvX08myfVu+1u0y+cJJdROoqZIlNjNm+bm56P7ht+hNZ7kKkVM7aZRs3hdKXzcepug91Zmw8GHnSZLS/zQpwhEt3o/ugq1Ls3PR/cOzP2eGT01ChUotKSoy/Ni121neKr+n643EcEO746iOOWrWl115thL01yuVXK79o35DBq+Qvbjj84eWzL5IQg6KVSqtouK9N2o69O8H+ZdW2uWhH5PoQPPvCs9f2P7h2Z9HhFvvwvCjahyn3+7BEf3EACVYItzAO9H9xBYWtAOBJeKHcJfK3izoD6nhJufpkpqc+hv0gmM4STe5eMrURUB9ydjOE3R7LrrmTZNXYWfmdFgpgQDhEsjSjf2a6RLU7gWF1a1vp6oBaayegN6eZwXoD2EBj/B3o3D6pbw6z9WKGWwgLNeLNEuQ8PR/cOzPoYQxqBjzJMzF1VOBCPEZzLrjRufpetKsD/uJL8NZjG0vsyEvS8Os1LzdO7fjwQa2OdpdQ0UEUJ96jEawIvIkbJPNgTnkLgAbDvAX2YKPO1JAY/VkWtJ/MpduqFcnzMnP+moz0PHVx0CfLllZ3uw2zOzPoYQDvT01f19EE5tZA7x/uHZepJzAO9H9w7NXb9sfvTrNlGvl44tGB7C9e9Y+6TGbP/jhc6OT9/Oz49aHE/oedpXTq/oqdRbQS1WpN2i6pqMGU93P09YpZGmETe+AxrJoXLu4/4oxK4oHh4RTPkISqPGbgw9iFoluRkIIBhDed1YItzAO5a4UESzZGGktUMlToPdWagMx/cOzPoYPdiBWr41DGZMHYQQ6ZDe/WdmUPdiXLOZJ6qx26KRxvB8dnBfpyLUb5N/oodyoYHxcxfg2AntKopYzQK9uAMAum8vyhuUgbwflDQAPlfl4Xkni5glioxDfgVPrcYXhp7m4mRUSDRiu3ubUNHIWMNDJih3cfm56P7h2dpkvqL+8O5ZJYkW9ehaiJ6ri7Nz0f3ITnb07VdNN6UzQUfv6Qu0L35s4UcfcOUxPlBTovSbzT7DPhzuMCjhb2gaIngum+wBq2QOjqCZRoOwzKLPBhpdr1Ghqtm+KjJb1aFzBpGPKBCPj+Sx9cuN7cCgWqgTBCX9FkyyHmA0ydUy1Q6vz+hjB6lVmfQwxZZDtT+JDwtSF2btE3UKXJM1d4ekA37Y1HwQX/mZeiC6Dw+U/2XBrpZTZ1+50UZjf4j1cCZe1yNMSSGXY9xKtAFChEtaDfloW0YPFlwcphKCoFMfGRvibpKCfZjgwb6wrMjdXhNI30XyDN9eNxfyIwpMDKKWTLF+AIdeZdseB7h/DrDPyVutg2fkC//9JlzzpJy9AsNyyMNldzuG6X1MMuCyz5x7KKdNrkC5NX7/gtsD0Lt3322hVb7qqKHSlSrLtcXZuedAS//qUqVE5Gkyo9IHEIWHjOj8/RDq5/NjyS4oO4/JWyRlcWP1iRsNrZPGUeMJYPri8vFOae0BVxP7YJSYQ7tDeFcCnlDVuRcAjGt/Gbo6BSWaW8M1GwTwR3HbChDhyW+jriNY9cX31K06RHyfnHKDy+gwtk/seI7uixyDgw2bvb7oMR6BatW8Ef+izP3TWWqRjTjUNsHnhRKvwd6R0TmBO72LF2pkLFwkt1TvqtSe7UOint/iA1a/tx2tBgOruxe6azS1eOflEY1qTfDvVDikf7baFbiN9udraCXknNKuipmiryNtsK6y9s5nNKZX2KUTVkYucbs3EHknXJ+pxc61P/76a78sim8yyrSlP7Pzipp8jMIB3tjId4Xa5RXrxH+N/3OFSeYYUvJf3a3MQCV6l20Qy4RnxHX8RugyzaDau+m/tsbSverouzLi7DOPVKtNRjr2Ef6sFoUrNdh3hMNkfrrYEPN/MuGruuuMZA3klack5IEsnGxC407Eewi/cufYkVzwCgrVzxLNYYVJHdlsQcGR68CkC4wVpOm7i4AsGo97zIgDLpuZrnBPuej+4dmmaL/1dKF88EaCIZ4NKPx/mU4Krd4rd3DrwNG5gAyJYdoIGVYz31GGiqn3fxXFvuab2ZZ4ujO4V/TsaaxQMiXOt98o1H2KoNrMWJNC7oUStlqyBIZEBnqPVmS8eHJ2ucTLQ0izqF8LDfCsPpIEa0zu0x8juQ1F6ymPLF6tuKVwjWQ3JuRAl4nmEYyYr6s0DU5t3VtIuOs5bgQABvf3v/96CljIsD2V6rouNIKGCLcogApS6NzdJGuEbGQQqNKWgf8EutDB8scpAq69k3eL9f+l1SCk208Q0S76s3eBPcRNuMnGPj5Q35bS8iklU8/B9pt5XTP8UE4TQGY2+1XtuZ+dMdzIal7V1TJCaFl5DcakOQdB4A6zpJY3P8jd5s9sffG3AtyAHbqxWGhvgK6K1Pbc9Zu16mVWAI7O6w3cZze3lWydZ3Y2yyrFbuvuRtlerd45HhmRskfqrOR/cjsQwY0suMRJvtb/gziUUl1SR5n6IZA+3MWYQGP8Ia9dUxXq0aejuzEIvz9CKcn+dEMF0azsh47ymn+7Uu3LbfOV+n7RZTvKvf+1p9308xnbcWBJTbuhOENKw3gfN/+WVEsz2P5g6a7aZLsHsqUVp88AJ8I2TA2QjUDzcd3QWu0nU30QBdBokaDWwg9QGkA1Estryo9fCq5qCUwH0/oBezYwxGaYLEuscuR1YDwRXHdMhFnpQRQ7Oahwg703N2hLUbO/vT+2nxktDl6dXQRvTu1Tl8JfR4v4ThNBWqQGJ1g5Q05xe/S7VXduOfIpnooVdNFFchgy1WL0S1lYGLKxtTsF23s/Kkq/FmD/aTnfRUPKM8b7GXf4WrhBvRjbV81g7tYyLyokV0LcLpzVxGW1r9Z0i2VY5OMImf9zvlZ+maDaXIWCbzaQod8eme1mtl3Xch19FNNf/sJK9S4c70yO9C1AF303lsoPDNL46okzgl6Xi8aBXZXfiDN+Ui0mrmaBbMGoc3OIOcL0PJh+PlVMuJOgENvRzIS72W83W1qFNQphM1D2zsZ7Z5qAXxaTYv1n0Hgb0bMu+MrOl9bMvsS0mIwUzFtrWd9gU70uT5K9k51dDzcrKNKtqI/wN8VM0TUB9vI2kVd1C7IgAiiHTo9DCAx/tDIFZnm86s58AcwE3c4C4mcEwPSbWn3FvKWG/BjBsfY09XWjlIKnJk49NWeTbYc1Ypo3U8tl6K7ywLdLSbpWkRwv1VE+DqBBwrFawHltGkDqEDNPao4GKrFwSFMxkmBfYsUi5Fv2HN7psRiNn7nHON1HAQ/Jw4lODavoS1FBvCmyz5b+sY8HE76sabDe7Gd7DWFOi2HpuvotiYvXF0o4ej+5BSMujLpqFIG204gRtF+/MBWLnahRWEVB6M+/0xmL8LkLyX/iP2lQKQTQLYuW1pKBff7mrbdv9TW4btyBA9tk8Xqbt4wb2wtfaFblGGNEDQyWlzm8FWVF0nJkCU4l0zCXLXpQuARhxKqQ5NQfEDMBTGdE1wx2IEJa6UowQqDoxatfJ4CYOeDEmKuEjzURVgRdvIcbKHATxuF8Og8XTzb1EUHBis107mWLMj+5Xx+qB07TWVj0+asgUTnXqnZSYWXFJ8TJAJSQxYSI1tHKB3qtS7N0IDdigQMhUEwpSfq6oKwTI8bsjelbT2eiAs9XoTcaPPxNSU+MgSd77iPeRYEZ2R8gCa3/064cUADb7uld+oBU99ZnyHo/z4P+TfIwiYnuyVdz/jYXgON3gAZOcL3cWFWqe1Ay8H0EE2mBzF+0fpN7b1NfyFcg/Mz/YPfQMeUq1mRoudPoGfWxcy4x1Mntv/45LfhjCZzi5/F9LcGHb+O7S2pT4IsP2tSnOAdMce3keoe0Y89GPo2mHQRWk2gldwkuNtOjv5kbM3Dn7DtUa02pdJ9Mt99gEg1FqPzimYnatS7Nw4Fu0u9nRpjuiMD/P6jEBo/5jb+CnzoY9kPU1Y6Z4obewIT0qsHGotYoHxRBVFKfXiN5WXubadKRCtpCMlnGEVdq79Qc7lscgjzbTBUPJIC5SJdRGawSadJEbzbDntROYGsqXMIAjnObI2y+M2PqIXH0HSNA1wvmBLYcSnmZNzl9hj7EZ6HFE2rWHDvunI7o9uOwttRAzq/VQ4kdy4BB4sVFRql2+jd37cY+rXWaEV7eB5LJK+18JawYvGU4DjkZBI0vHEoibf+eIeuUw39sy2aYNRuBnVV/3FnTbehsFQboTxTWJvJqOirxqHR+mW10QHzOekD+uFZWOXojAiTq33kW4ZWG6HptFsuzcA+jPlVioPcgB1pWBshCWXBs1lvSp1K11qa0FeLxseJ3ZY5TIoSFKPBnUqIUMUYE+wFGeq//wFi6MLcG89DdMj/bzP8+3b9EuZRKi3wqdUoUHU6+Ev+AoxG7hyCptV4zknOmQXv+Z+oBAoiJML0f3K9JjiJGXhAO9JZqOB6NCw8isoykF6+AGTovIvBFuXocC2CJbGy/nzCRf3Ihv6dZGPn2TZ7Y+DX5ls2p8StpTv2Z+YZESG95HaLTrHQEx85UEssVeFsG00WNJo4TM0FR7nu9jHUsRj6tYItzAPK7+4dmfQwgIBxU6AfusXLwSzGEECbuTdukEuJtJSVu9Cyz81oYQo7sj2KJeIsc38XEjLnfo7kxRJr8IB0uH1Nh0GGVQv0IZ9DCAd6P7h2Z9DCAd6P7h5miYYgb6wLIgUpdG6Bq4aO177CsJ7Xf5XqrM+khRlvZeGDFljFok+j5YLYMZIxw9FaNb/B3o/uHZoG1h/uHZn0MIB3o/uHZn0MIB3o/uHZn5pc1fFgex2V5RxAdQ0I3jNsc7lObVqXZuhBHDkaX96N4CTvMa8wEqnx7M6axWrq7Nz0giM1al2bno/uHZn0MIB3o/uHZnMSLHyVSst2bVwzpcjhI4HSCoiRVw7AKwNYItzAO9MncWf0bCzRwAJLSmCgwSeHVWoIA2gAXno/sc5M+hhAO9H9w7M+hhAO9H9w7M+kf2c03IWAjl62Wt5V4BtU/L3WHUJy5T7IDuCLcwDvR/csdqLGDwjtVsmg0zn5ijd0gdBColhC0dhiAKthGqtUj/n9DCAd6P7h2Z9DCAd6P7h2cyu6uYjBf/BoXvmpc6yUagN5kItBaxWa3R/B3o/uHZn1HVMev+nLR2tOwOHTkr33RUIkNDTJ8Rmcq9PvIeirB6XZuej+4dmfQwgHekucWkHekAw9Y/T5BTf0T6YPgXvgG138NEe+s66UpvllvHT0f4vWhhAO9H9w2NeB5NutmgyGdoUrUlWHsroTBz91ns5AyiNaPrhUCgUV0ATBIlMA70f3DwemExKrNC5mqtVv7VtgJHzPEFAjm1p83+Rvu/NGbZajJ3Fbf/70dcGo3Mz2EA70gQZgQEN5hAO9HLyhW2sm5fWjQ8lDJRKt91DQqhEKUiUbsnSEAfknP6aOB2mLuxZF2l9QrjNVmfQwgHejoZisz6JPZRBBgT2PqyDeSZRrpD+pjTN39vYUt/gsaSlTaBq7qXTdev/kGafrj7xT6tS7Nz0lmM+mosz6G3YQVDnlOoh0G8CgchgintD/cm3f9cvQZZZh4k+Jxp3DPMfpit8fmEfn+Yna4m7CcojXRoXdvSqqD70hHDdPR/cOzOjQvkzuhiQmaoMn6mui1S7gc2jXhyBp5zjz3Ks6zzdBdZ5d/0288noMyTCFPyxTuu0q29Wa8SZg/hLV+O/QW5gHej+4dmfQwgHivCAd65xHuNIW5C7jDCKrmbDui4Dke5r7zdxHF/ZEQRykb7jZtouY3Hl5rUDkZb2WxeBUeQsW2zR2hE6LYb9mFUt0puccaenqDkQMcHPGrlWKqWgwi/PkRuAUUCUJERxAIHzcLJnVGXgQhHdoinoQa1lj+4dmfQwgHej+4dmfQxQwRbmAd6P7iGKfbmNNHUpaeRpHLpogfAFmoYGCoCkHI/S+VAXvuQfCHQGMjkqLdhZaN470nubnkt9qB4c4AYrfD75Cn32pYEKQIB3o/uHZn0MIB3tiqzPoYQGQNZhC74jDYj6Z5hMQJrpMAc8/v53Je02hddWgi0fTw0/s9l+j7uWwfUpb1ME3HJQOKvTGSe9T2LZrm4vDfSTBAXVWG3bMsz6GGLMIB3o/uHZnMRyMtD52bnpLb6bTU7ZrQwgQNRGqJmjvME+NuZwx6YDvR/cOzPvXV2uLs3QBeej+3sAA/v3tyNynqggV7On46hfCFyTz56iF4HyTzik8Unik8UrS3s1VE+vxGeKTxSeKT2+pPWteAAFTiphVmWzjMbTznVbEgjkXPeL+YBqtLk2AAm+Ia390AAACeWAA2GZW9CmKsJuAXXtKUAIXpBNPJTYvOGXlM85nbU7BzWcQV8i4B83RR3jrgu81C30JsltgtxKPtfxJRUjxo7uoDn3eij2GRAhYF8SX2hl68oWKPsuKJJZPDHRUWxNZ7AuuT6LsOzGuvLeBd3rCLgWYBS5LJvI2MaVfRL7QgMC5YykG84zZB9FkOcPU+P/WTdv3MMouUywO8mw5ExD+GrNZbe2aGwe3pItUs4EI5Qp28Lo80c2InskzJHdoLzuoyAR2jCiGQzB6MH0TUcjzvEG8WiAGkzAdT7EQoJIlE2Z2QKpdFWyV7S/QJdLdzybZVJ8CNyfuE4aWQHHMQU9GN7HGG+sSzEL1npONkIiBEx4YtE28zshU+GJxfkfao2RZmzhEewsLIIh8Wwl+7wrmcaIj6/pPsAAAiPsAeTD8DrwZFh4CE59gHQAVZNVamn5c8BxPARwFkZfbnH2TyPx4nl33udiBd18XRnNdpYN5G+3iOHCAIxO/+nIaOvB1Jm/5hj316PX2TXWJnFJZI86Vt/4r73D+5uSaRbMk+YEJ//UXEyXIcXUebuslqlkgnOjkdtXjvfSBWOmpmz/c3JH7h0BLEISqoohWpSandbey0jPQLzKn2pW6pilyqsBzU/DuQJ5BgcNdNqxFx/KHAdCCSZVe1PC9RFZXqPwrjVTYtoaYrKDoKxOS32IISpVPGu1z7g5xlL/l6B3jUpVuek/yzXYyeswl+2XUqNMev5wXvUO3Jz8CsToqtUXwdfnacd824VfaX+cO52k45uA9u0BCWdT1B+5lAZMPMwqaTQuSQjyo4FK9/z108cCAHq14A5BffJ4AEReWGzXuaAkHCSnAawTkvw6wqHK5IcOKtYxrxeHC3YXFbmkYW5mp2OYSdtguymXGVZ5CsfIJ20d6RDiVGZpECGSfidbN3ijamdNFcrz1NJtLQlzcRDsj9FKa/OwkCd6DtQc6ENscYsTqD3wzgS3qxx1zxwBS36k9AEppahyrcF1WKT82wUNCVO47rGyKBSMzQYCXZ1pvrqNbPYKmIyg+S/Ip6NAUq4aqMqrxc/+Kem3B4OeZBetEZqDyE6qQVuCUbBnnGlH+8MElUplawMoTPRDwYnGY3J+SW355IKRMB4EBuDJAK8k2WqinzwRsRcgqtk8xlcWHrZPCIOvTSn/nIM3x1PA0TNpGfybC2Ob6VuxE1mfDInevnf0SIyCUSTPyglQ9mtflURPNGuEZlyyfDN1TGbyGbD1GKo1T9Any9Sr3lRs37lDfVdDJxXkmlgjZVrdwpKtI6oE69hSCymSwD5uz4Qv9kMUGPRV/jmy7/M+ocnRzVlWfhS6IXO+gB6yvaoK6fmpsEoZx0c1zhwCJRveg2fWd2IoC0bcDbjpEZphPCe+iRsN6mZTnsNOaodIVJLNCTG/EbxP+pVxKPyrxThx0ppYkrpT4jS4YDPbOaaA5x/Ypx+u9c1V6dVrNANbQF+c9IcHSETXF9KdZ4iwstIMDsVFgAAr2tas7eXTLMmNPucfYN5wNTJ62Ts3NSbJ+LGWvNguYywdx3NXyGuadSjg22Zgj2XK8brIMZTL/OlJaDaZ0Wd+DshIbwuFqYdj12wvy1iKjr3rF5g7/bCcwLMiIQOgf7vK65NfbpBURyaMMiZ22ptL2OyM+mtYL26fjEeIvuEN1bUm6ZHCnYLHHRLmIlmA5SCUSqyzI/DNWnfOTfYAonOSdFnyse0rlkmJMHZHsmVy9DdzWnDj9zA1j47/6BUz7ibWPARwW3WvqL6r9ee09SsNjQoBukKO7Tn/c6QZ1aoRFpYPrfOWt7y4AAAAABlpyRLw9E1tkOvTsf4mxIeJoz7MHTrOKJ4PvyJrT7BIrhQaykLHepsDkQYlhHxFhHL+D5fsXnfFLAQind+5195Yn+xpkxqT+uOcLf1mgskWRTjUL/NW0Cf/JOpTIXfvZwVX9SVLgkIZpEemHccFqbDjywxeHrwBH249m+l6inLQ7F7nJpyQUbCkHh1x0MBlK6JFdDxN959CQA9cGxuT9dvmSGVrL7r5xjt0ujoeJWlDqBVMYUb15ubFg2n5/bvPkFBxVc51c+vAcFvJwfl9wEGy79D/NIAxvTbMLA0sBPMS8lMN97RfE1lCOPnc7Hm7NugnWPKnNjtQzlP4vb5iNzHXrD3Gb8544UZbUbXvyE8dRWZH4au085arSpxDGpAS0+Mf95ST09nqTJwbLBaq8phL9+vnZyNbn6Qi3YLJeE2dKx1NZRmU1e9q5iv53q6awJEivdiAsssl6QGpDpXk5xzFAlF+AllqHVXBucEOtHdE9dDUO0De3eLVsvT3HfHVl8dqR361WMT25Gg+H5l/v9JGVWsQGeod4KCR0cInBt4AAC34AB2N7+lwPkWbqW9ZT753jAo0yWa/NetDmE5VATDztS4Ea30hbZNd42ZJ8VLFigUZz9vu8Ct9N2moe7wRFM7RCPKzr+iH8TcYVQqWWVxsudqYt6qaVQSrG2lbOOW814t3Z9qHOUP70qRDlsS7zXq9n6JPEnfPjR/ADq8qgyLCdhemaYBN2vU8E9JbMmfuzoSyFwAQc18K98SLAKjW8xGaHQEc33/vQZLvx4UW7wl95DSL3Dc53ghqgUJaZf8EW9MjHWTRUXdqNjpD80espcbRzG0+Xmhp53AEW73prlYh3Kj1Bnl9YfKUPywD8vWGB5pnjlPeBsFgY3wsMg5KtwKWbiaJj2mAKDWDP9Crknto5Q3697roOpV7GpSUTIrBJT2B/geIZJ9xa1Cs3Jxq8qwPo0Jt8tA2jjELx3Hj2Ev1CUwAAAAAU5beuOaFCzHjMbskEbs6qanq5Nbt2OG7HcriXPq2HYCDPKcfBzFumJ/Mm1PGOFNApv8casXPifDE1E1IHu/lSQ+t/c2Ygq1/m+YiEno9osQlCOhG/Y1jgnc1m3XK6k5u/qCcI1x1FTxzSUi0jfIS47fy3mO0WP2q10AASzubPIAlprgtoBoJov5xiDqA4KwjLnZaaD+vcdKpmdLcAACBd13K52FbgWqBCQm6EbK7Pupz4abqTpNbOSpY4CDQPGI2xF45Fl/LvEpJsNYvWHJtcIULYTVIADECWY8UPIvSTLPgSveb7KcHTdmvwh+bELQfg8zdP4ulCL197OnYsB3xdZLLxfK5BX9n1Ee6TDkQKjGog6sAAAAAABdc7bMP46qUv5fFds3sEldOzYG/5Q/w1fXvoYZvbIH6iRNSgeEuQnhxWp2UadjbYrzZ+WE1EnJdXAsGtm9Nu8JK+9QN1E8ZE9EmFGSgU27D9IvNqVVAMdivUgNXZhXrd7qQTSnOPnlg8Pu2BpizWcWiTSXMYmbavX4Hsop9IELKwAA63G7GnZ3tM8W6LMLu+aONaMMEOC5tSyO0+d+ANHA46x84xfGOpFHy241EebS0QdCpVpbYdEkL6HqGz6X7ldNwrc/dTGwGTUn+a6FRrlaY+iWivgCAwKj2x6CrO2bnuWo20jmE5XE/mJE7p60wda84xqTN1d74BhPUgAAAAAAVxNVMe2tOodnycAV5Dgq5WqMGfs76Off+hUFPPyQVJUXlB1/lX3bQkepqgE/xyuw01CK6D7nnIg7DoR3QIsVFu1BgQVVDO5+Q8u8aYjUiHHncXowymksLQT61wZVqeB63AVMZxc0OR0x+d0gbBRSqjX8ncpHX5iZHBpVTJsSt45ItmtNUPGRTi/5ZOUO47TN3Asg8oeAQHEHrJyWbrllNsfMHecQAg0txg4wSArsxs0jR3LuOOCutc9T94zXmSrsdvXWuRolnSCxfh5m5+3JUdc+IA0qmLFd4YSrTTO2d0kNvIOVulSwHMIGN4ACTZkAWpzQ7Ie1q7QOUl/0zwD0l5s5DzxwIfrQSnoDpVww3Et59yubcplraHv3obP53miNNQjTUpiavxIl+GVKJCwbSjQUciJQKHKd8EU3Turzsz2DwE+Qjj5Qmwd4h+EMnSgp1mExIew36x+vy4tVfPSOsU92BaxYDs6C0Hp6BxK4m93w+90QFYHmiN1oyJ4B06MkpiCiG6yAO84lziWhZyU9y9TB+bJRnF3oyhaIurbm57E8dxoGK1EKSSumJnNX/3XizbKWbfOQDH5em+g+tekzFez+GEKTKuAAAMZAMkPdsOpAAO+Qp2FZwIOqqqCGEDxS7BkZHa8av/ECqvnIonzSmZRdTSTs1A/6jy01QHbg8nU5iUyBaltRFb6LZUExOKlQW/FOBPN65OVNW5EPt4+pwyIZlArl5HQG6AdVgeGpycA2iIzkWsU2sDEbSgx6Q8y4dLQp4AoAXmE22VvyfCP05hng1Pax1KzZsurpYj+aTB2J3oVsBGgzHmstWO/Z4ppK8Hms4wKgmqxSRzEFrcOwilwAgjyiT5A+Q/kR1heNSbqfXNbJXQdIYRvvqcliJrB6nGiHOAS+dBvAAA2PCo0Ma58HSoTI++R1U9VVSJaZIpxcdBXZ1OyYA4IdNsFrs811NtroN+kJO2SbJFB/Sb4BfvQ4iZiT2qV3p2S47kHRBOlyWaixyQH5UB5DmkuhrgyWNVjZc/dSwryP+/CnZJ+6mSs+q+6qD4jgSqOCobK/K9Laemwp+vzZlLHjPiGQVZiYEA9hFAiG0JF5VnULwvcYb18VO7ZHjcA4JyH6/gaMzezqHK4EmKSmiJVlMl95m9ka4sdAAEG8AAAAAAIHP7tm9TS43kxrXxAtn00bu3C/34KkoNCPQC+RdnooKS7u6lRgRre5bQX8VyX2gf+np6wBWKnHwlVkObK0e0kkeEEJgJEtS1/MUQacoaVkMhYn2L869OmtWnRV1tptKKx74OEV/Xzb7AubepDPEvR3vu8EYr3qZUqR87HVEeyUZPQE6AdvwssGLi0yYS2T/s3K/2+oMJBjLdmDwC80AAAACuXT0DebAwrVNzH9+XEDElp4+XkLuOImRh9+x/JK0KzYu1M+HBaektPQbmp6nZYXiaT6gPiiFhNQYa/zWKiwwCQx4/jsffgJh8FzxMUS8EldYCDDnAWkh3wOUnwSOYZvZoxCDsn1U8oKKHeYwO2jWBSLmUfbJEho7WbXUokwWlufI+gx7nPk2AcIADO+lgAAAAAOrGdOUb6O9QkbLIEaBuh5fBPcVroTNXdGbJXav1VeRPtxQWrzGd+TKVdjesqYWAymV1iWW5a9bBHFcauwlGANRZaM1RVOYji3KNLPxlFzKIFcdhFiijurm/UOxXbRuUf9irKVBOTKeL0ELs3mdByUWR71/Lg75tVWyIGLNN7FL6iqAZVWJ00pYloodcr0QI/qB4wGmbeVXkld2KaBfn8/GOygqR8EG36XYHjqHq7sOTKvd5bm/4YE5wq7S14ppgmWRe9hIZha5C+FAo7LwEgE14kxmfgoU81hYU1uzdcnw57nQBZ/Byc5sf4GtmkGChh/uUPy2GsW0y3DCVgX4M73bROcHd4IT0Zya5He/DbSTsU2YAcg71RPzYkGeZrg1zdhL0bLwrcdU0Xcu9qktwQuY5fUyTv/XTAS/gwCGlx+YWYNyvuvIgpCJcZ0ds8hUXMmmgnEckgVu+mCHpkprozO40qyn64+1PwQCvO6H/fViznEnj8THEenHViEn1HpKSMqnCydWFTMWWDwmpgvaOYSa+0+AACW62sXZXOz2mJQzkJxSIFxeTVO+jw+6yPVoUMy9sfXZNE29lw3bQJVq9c1b6hqznsejkZsB+w+DUnATZJx8RqPxofLjpQm1I3XyrsVYZ+LNag5ynVQIQjNCY1sd3o4NRtJgNTrvRdasyCQyJBWX21JTUxKm5KThv2p+B0JCouMAMXxawyaP52XuhZvRn+W2DApzzbOm63OcuLnW280Y4TWDEtHh1e234rPjTpKW5VAqprketxaTStVrgCZOCMQ5ojQuSD+Z3g3FfE53Rh5VfoKZ9MtNSVm1us/8z597T4XnLrKb+f9LBISMK6ikpbZOTs7cMJqBZP77vZJXpt2UDUpGwtF/lCUIHBI2IjeCTUf1/L6THXe39wU0yyavY2YUlOKAbJzh06oxH3GF6OIQ24b49iwMRTSYYmna7+16/lyytKv6Lpbi0PR4X+szcAqoVi3YcN+ZRXm63lucKFstwtxFkVLcWAyiaSG3G7PqG2fmZ5s69WHooh25k+nudZ5XFtwptoIq9w8QLCxRgB5QAAABOTZivapmQVbdHr1s7VzOEaU/yZIkgIdZoYvRgM3luNcjfEdotT4DAlqmofanpBS/qlpDwSCBdLvFI0ZLF+6oFaFRH0SPIVdg4WSElS1B/y+jLlFc/a48LJxlfYpQb1H3S/sSOTNLkwN61umpY4vnKFjv2/Q8Jv6HtFJOifrBH9+PW8sw6kpMWmXwGneQr0svWaAYxZ8GE5b+5MFnC7PlEfWaFcwPrEoMVVmkGvqBEZjrbAbDcoPBigFmlDf18vRpwm4bhYFjKAUAIDJwUrU1q8htENGOxLjYHtU9hCpm9eMGBgb2m0o6fuoun4Bl9LbVndja9Da/rqrJGKErP6HoJhvfqtDrlODT5UVGl9YAAEpiYH4tpjXDbeSke1uS42jQMb7nEAKnfSjGrXe9OwIYmNImbtTkWCS/ND160c/ag4InlYjrmjvMfyPcJJM4T6OiwX7XqwxXtdQup3yuaeK9WIIUKtrhHe7VbChgLABBAn5hJHoKEf0E3Mev/lZR4oBogx8ihPWqb20fAl82AAAAA8EOZ/yIvcV1CGgZ3zkf5zsP2zB2WWkEYk3oLwn/6nLGXEupAERyqfA/zmWtQO3uV5bCxHlZeDievY1DDDDwqDWmFQwDE1jJvu1Xyb9kcK8W7SJwH3IcQ8rQCrlCbrwl2WTkddAzddusonh02Dp9di+zvuyILSyUVX2eo44eax4zAkN7Of7aDTf8qlUzj6hjlFEkXvRw48boEDoBNqEG6d9UhsoVuwNOt4pdauDrv/XHu1dM/ANB1RyqErIL4bz6BW6xZa+KmF3voZfDxR/roWWJYVQKkuPXKj/KNwoEMEKhD404D9DfpJhaLJC3LxCvO/6fV8ki1X+clAAoeCt1bkOD3EGYx+tdBx9xzTd8YJoW7EPdAVfQciGmUPsckdSJW2CYMQsEGBjzGoQcTndDc/SmxRP+639Oe62uwYNFrxbqlQJBQYqfVxhejrywzXO4doe7oNfwV+nEeeb1k6udt1Z00qZq5sC2+6Nnvdag9JGsJY6CDCzMPgIWO0SpLdn+Jm2HJaCZ2FyCcxAh3LtifcKk04E6RAKz7761QU+1WwcFIU1TiFrno3QoailnvhTovNDCuQovqQhm2CTINXfal/im9srkAAAAAbeUItt/2KYXh/pNS0PwjKsi/bYcndImaBAaHqYBrtP97nybekrcjjNoz941UQs7Bqqm7bl94ndHsyFgjt11mj5d5p2AfQ+YCeWLGrMEe8rUFrzzdk9SsnG6ZuCBchGlPj3uz918cE8JeBxFhjCjQ/bdL/XFXv3RdcNvkcvFAnAsj90DYeokU1lyW0w0cIBs/UQL+GR16whIhOUGPz3uS05XwM6RVDuDjVvPqdaG6ldM35JpjVX/zlxDtBWjGEvrUEctiv1gokXDd6qhmGE3D2lejP3q7hfEeXOrOE52SRUypGLsTc7mVuJ7F18bFu1TCrKTzDLObZHavZLLtd2RJ/P1yRe2IsQzBCY9cfQQBEAvYJ9J2GZUZTWM+VJlVc5int57iigBaT6uIKS1Mr+imZf9PVS0s30O1o7WzaNbhYO3oluMu1/vnTss+vLKWHge//RBkLXqlr7oF9j3LjAWGS7g1wY81fP/GeOpYcqSJtDboYCMTmfv6ay3DMztSgTIR41stupfEwydg7VTk+11AO6MJfykVXYPCNcCakCp/7VF6D/os+dZz+Kbaez3XG6GiwvJZByI57uiPgokAXFO8MufbE9bDU7ceHdgirE6vtgAAAEuRW/3EcGIUPiys3smsPuRpwSsWABzO2MsiQGXSpPNIJkqJQPIjz2HHlJsLP0A7vMBbPygoFLK6cqbpOUtQyPFtRnQt8fs5CwZEQJYubUgHY1HierimRTwogNoYMG5RH37QJYU8evuBnYAilW9Z5VhRHv9F0PSFvz2WxuhyYvSwxiB1G402rGOTh/fRwtk23MWsL9C1cXNmATu1+1lRsV3NX4FLr2UTetcUGTKAW3NNaKuyDbNay3UO/73zFKwFWahAI4nVXkm7+UWLk98DU1w8PlkALOKd6KA+8QY2h0+iQdq/yuAEQNHFwnlOsLpZWj0p/9O1oz+xSetoeXo6tE5+WbiYUKUCi8e4tjwDfCpmqk5u60ypWvo19LIW3hXT11g+8nPckHNXNuf5QWC+ECBaRkSFo3E2KQH1ik8yqB9HpqabF0u3rbSvtMRVHpTzdmkRrZW0GKULeIoP2/4TnDaRkwcDSvqddn/sGUv5fDqPF2QyJdl5Joif9mV4dsPnVXhET94rV5PmObMycUE06XkO0MK/XiICqWLfkl9qlESXFep81YcknSQWBWYiYUcuUCh99MDUo+l763/pa8USX61F/BWm+vCbArH3pQnGduapbJbLdomr9sTbJsbqD+f25v2AsGjCB1L+AWrJrRite9Fd9EpAcnH7fxX/eFnkuLQnwcsggAADqCMNTxAvgW1JjAHMF4MvJJ2Y9hXG/EivCw6M21N6rFVfgNsDBK1K5kUpdweCkvDRZUtwr+4XYgchgrfbl/vhVdKaaYr2oRGWLjG60zPaC+JTeLukGrKVGqnX3rKrA/AwgMypA208tUmNqq9mtIwvciRg+ZcaZU+T8QvW7NEPUGG0LpczyCf2cbLK4pmM+9/5Js1OgwXjLqW/V8Ml3zkREJsFQGa7jOSSSdLPP0e94sgL8GgxggTA5ZAlU8WoJ4HUwgWMtBhib7di5mHpayRBRi+avpdekwFp5OCleq8NXHVKZwb5S741P2mvGHunvc+CgQIWr6Nkvq6WM9mXEknEBHwAx2hkHWblvYuDZ5IX5ECK8fcrYPRiqW85MNrIphQsc/b8yPdwd9rfCPITcUqXTs6bd2CYMpBzM3Q5frWmHtCWRU/mBFbgAlvKSja11oarD5wIAEHjKLAFRFxt8Rd1WYv2VhviNYoQW8EgMZvu7Umy58dc0D0tP1iIlJi39qcuyM7WIjhVfTdg0AAAAuouWaAjLhyjmAnAD3Zk39/N7hrhfcxMaP2ESMj80GGVQI/bl+za4nemELlW6RFQn8lvS4JdHL86djndKOeI/Z1k/k8ImdkqPc2s6ebsZHFE7SkY8mioH8R6cn+LB+ycTPPkvtwimBKE7Hx1yYxr1ieR5TPS8UTjCTvwgiL6go51zmYQ2vx38x48TqL42HE1pZ2W9bVa6ACTmzzlXbZ2GXCwvRNZ4Oz7EDt5C8fkEJ9Vus+NPB/7F9MDTNcAEeHK+aP4ie9IlGsUAOdc1EH7KslLXQyavEhsBUK3DBjrB058SUDhMav3Fr3tJTLYqGAlxCa47wF7l5MoCMTlO+YnTYL4gtdZXJ/+ZUVB3r4YdunCo4JRg42eqsLvfDdWnSOR3pJc00prLRhl2MRXk5bDiEwBI/x5oRHWs0jt0+d5ekCz8z2/VelO0Q1WSf4NCDQyPTX26ylHJV/P7uq+RO64F6vcLBMrIuQ/1KySP1phpCsSEJhw0bc8AASgox8+3n4lyKrJ6v+27ZCMpNqLeHQZM599QwfiAIuzg+GsjdKzJ9PJ718c8LmyTpoLCakik+zIklMtC6xjXEhdie/dKpB6LBDdlx6RGwCQGoHUUwgP/fHXj20DMEcUsPRQP/Edc2e9inDqx57c1ZIP7QObPge6ROBVqnpHC6cVrDaZ7DwPPol4isGGfdbW9VHJej6KJ6v5FW1GLwAMxobbW71AHobqnvhqtiU/BTH28v5yPtGHyzInRM9ZHBkfzKAA56bx8Y2wvMQXN9wE/u/GAYd+yfnxX2/Cqf3dcfdcrayvJw3BUsNiWJcwtOlOFB2MSwdDUFPMnTkCIP1DVYMwbBDaUYGAZAJKYqZ+/QQDsG1zK6kRjmqe5EnhCdUqi+yLXhfo9pJxIiKWxV4QBL+0AhPrsichJjAqK+hqP/IkzPz7j+p6HEje2HSNkWG/yttvdONdZccR4PK5PJBeEaYfcf3tIVo+RzCyw3up79QaNkvcbJphY9Ey6puseAInvxIGp/m0jUVlJ4vzUbMKDlpRNrA6tcfNVYD6GhzzmoXZGp+5Ubmzzam4Mbk2rVsPKCH+fnCvfqBk31h8LcgAfS9ec3ZylgMNrKQctU9zN7Me0DZsOsNKXgZtcRmnjeCugQRXRjLekzyk5W120E84hPH9LpNWY6T/j50WXNsVTgeO4H9OoV4voM9jGBF4KTax59oiuFELnicxn9ApQIPdd9Dq8gyJz/Pqw8M8Lk3TLSBmPPakY0tLYR7mTvAA/yNxShFDyeNpUQkkP1lqLRcYoqHrUK1vY/jJdHM5ocHbBLE3N8AKFmDk8LqP3eSdC3c9MMWwpM+w6rIenyU2vyleZAziywdLbyM8FExcPsBIjYbkRGh6z6ALU1hdYWxcfRs7UhAp7c8Q4+S43xatSa1oSuitAoPUXqffY6HAV9CmwseH6aFkPGevfMjDGgjKPwFF8NmSS/rFr8ZVdDbKnQNP9TaEocaPG3gWscZAbl1pPrpEZu8m1Yn1zwzaLAf46V9w+O7L5edopkZBP2RXCDm6ll1QRNTF2USy6onZOoWHziJpZoRQb5KFLEIi3haY0uWjZYwPyGbOic7XqzugZ4yUUeiVTqzLJolsoeEdnSPdpv8bMF0cro4Svv5E25RkDPDo5fW31FmhJPYOAAAAcJsPMdO6ILgr9g4iOar3uL9nCOcvfw4q9KmWxJ05v2CQ8wxDvJVGkcf9OQ8AADPtKpuPhYq8Rtjq2Wax2cI9qBMXbiKX9aH+49Lm8s2CHtFnmfichOueG6PWz8AAixDnpv4OiP5cmLpukffzKm9eGr0niyw5HUUxgEShBcpIBrgETFCdWMgukWt/S0mWw9o2sqpA3q+ThN845rlO36ZkRqx+AIaS7mjciu8e1/WAUC8eZWTIt52oFgfGQX2QY+parYGXJVqcZLWKqZZk+p7+QQ1Bh3kgQ/7Mt/zWf+ikLrzaauusGizP6/vpFa+YQfuaOPOxIqMVZwzBDacxb/QPgbtxjJ3UcT50UW0evfNmfIiPbr295UF8++wkOLVouZDFHbZJMJBE/zKqAKk3gddd7ux1llwieYnj+nKgzT7jSvgHZZSvybGrhmuqrrs+K61y8bgKwqegByjoEBb0ZnpCxUuBUNQunGxcBDTb2miL8wmk8s0OmeKc9g/WjD5sIl9VMhqGZMX+LasC4onQFGWHkdDaTu3IAKIt2GPp0SrfPsitwH5oPjQJBPYK6MwK88pdMhafDrsVTCsW/yLGdsPbrd1ffFXnC+AMvQPuQ8PnpsvEP94wnTgV7Y9ghs25xEeixz8lxbng32xQTebBusFJA5YeFMSy11JiDZRIFJ6IF4GOH7h4fYxB22BPGvItOa4Op5QNlg+sdgdrIvaZ0imYbQBEQeQ9EdAAABIozQzD6nRnXKBuSFHrQ4r9G21GvqGhd6DjN4u1IJB/k2ZhqR09TJLn/+TOj2K3r3UZ4YuQgkmQPsDBIP6wn8fdvygZsovq+Py6ZN0VKoGc3nbAK23dRod0wC5SFrfsDanEcKEc+57pX/UZgPcFNDOL4XU5Y4+Pl1ATUEouYZ9su3MD+mWhcJue9PaK4Jmr93bWDQc5TWxbujghnYmgOhjIW5OQxb7M2dLt8uibXosphKixh7u8h/CT3ONpk8BCqWNhyiWL3wzgVZ37zubESkRN+4lC8Yjnhmf9b9Shd/gWy6VMAcX7kV4uLvF0AwfxTFk6GpouagbbqNERLrF0Qyh5NRHt9g590f+0Rx2yaMFbA1RfV/RaHBVZ0EDKsD1AZwwL3XTmQg6W4EY9KNSEMtIn78Y5auekM/RSDeGtcdKC/YbDkPYrmM3FBqQVM978OexJ2qRm0zFfWIMgSwPlbprxSYlKP6kIri+58XmJ3ouv+Sk7N1//b359LfMlHvTqOQtt7Eq9WKK3zdHMOwHsLB1Mn5dSSUwNRRyF1TGLJjsgRz0GRu5lqzAsKMDQBsij/rwEIci0Qt6D3Jm7UhOZYqKoEIddhwQQBVVM64to4DCuC7oPR9qydDetv6N11CaUMIExoaMIrEQmWyBAH8O89IhJ8ZiWbBJ71OkSiXAVQkoj1nwRFRW73rZ8R1WwFg+bNuYby02gb/FChnSd6SNvjckkR40U2TkPpDd9WQ7gSFBDdfBg5qJLDV/I4RJ93gZ3Yjw2z0GD+eyYddco19wlteOxajKg20eP0cBAAAKEohX5hZxJFveaB0p+hgXMVbd45wq+CFrfvZR3ZZmwqCikU9X72pgx+CRwdVOOGd6BmnMMr06vyENoZqOuixSuPQPBRghv8DnPePOiXMGgR/o/+Sw8kVrgjsZOmtwJ0TpVslO4cosln3VytsKTiO8bL5yEgSC4lLM5wPawWiktBhZqk5zOhAAWCEglw5LGw80CHeAHEnvQML7+rBylXoaggoFzEaBAYwsPIOlwQerYqiQk50ZIbHnnwnDjCtHEia6alIkKQ9JYhlGynwNtS32LhKhxKKTp3KWomN2aBYrGCN95Rto5wBl7+p6mNYiqmwIXjNfolNEUIs/POEMlqtb/dFxhJC1/iYrBNOw26EVvKS+4GVrmjd5rQAAARJ+KdGJEnCSMWCqfW/QSYbq0xuOo3ImTmeimwW6i06Y/Hcv8YjPTFQ6PVLJ5zlhx4Mxm+v8w2cSRS7QC92mEzlemHsLd2I2GDIwUaC5T8XbIOaa8v0PMxgqEeLPmv0aLorF+oRvWrHFA3FJ5vLLechO27Hjhc70wuEwJFim34i+u77MXQugldzRAjzcm4EE3u27ao6AdcYrafQmXnCwOhVlUBT5iYW6Noh6vtxRiC+VDfzUEUUtDgRsaiASKku4bX7cf0h04iKGdqMkvsRt9RREt0Fp38PMalRNqektl7Y7gMg5Wda5GZkzmJy1v/i/8M1B68Q17k5efMOZfgAAAI1CbIcShdeRt8BYbstmi4SPGCLXuTQmgkvO9DEQ9QS5tkuiVhsmPtcK3LO9qw+0hJet5ZuCPl3bhxtjt/P72J7WCd79uWz3/xcsx3Qetwjpmf/36vs4b1vIV8o2QGh03lqAzzUljeQ21uR7vnue3qYRsf7buE2teLXoyQebv6Ea4TP4WErlAU5g/SShXFAnQh6whB3xC4WiYIACiXWF9ujELQpLwinB9SyIW0N6f7iH/IVeVD1FcyCIjVWIecuCPoJYA+qCPoTTg+6iqNVOfM2sxhAiLREbD2axiFkKmy2F/PnDmTCrhD8On/Rkdx5DwQffbM6lieOs0EATnZhH60JH7lA20ZQJ5oP7GxvRVkPSMnRyVE/N++iuh8deXrY62zTsU5h2WhFTEJztA6CSWpdPcrRQJTNKnDPY/bHA7N6aMglOhyU7v8Ibreh2/KCXkav8dMhbx0sgQMRFC6wXTo43oqAz4jI5hI6nHNtq7gIa/+mo4V4Pt75yHQuF18Lr+LTl2vqBCqUybJdfdq9UXx5liUo6djavvdpgPDsjryZknq5ONRACxJtKkDYJCNWIHuDYsDBrL4BGFwqt2+xpzLZm3GlyZGwQKzTKcNdNIcjS5GPW82CITt/5PCFH4L7VxDyh18Le7oGlK1rJHkkkQHt/GgfohCqL2XfMpI9tLv04coWdD1rfxi2kDbxhaM46qv8XyHZb1XdOnO+5FDEEvf3vL3R5L0nP4ZVIogCyFGjCMWgPxRSNqjB4EDTntOnli6TZDkTMS7WTCjfGBED+as8YBiYbemjbFi3vX5KplYAaCDRQZOOMLBmcXNK8AYx7fPNn83mlIvOeOrhQXY9bg4J7SXBYYXgFKa6amnREeQWQu06RrulnbEMOa2eJT/Zhp1ZTTi+/0Yswhhda88MiWEpWRIb0toy5VNjT6if7oR42l7fospc5oj52M4DKfrqcQlIMh6Qm7d2lYbtHMKpSjSpuQu0HgQHwufexPV+r6goctHbV3nWWMN+o6+x/0tB32rcgfbbunrozWv+1yB8W98i29AdY1ZuPGWpcGBm+0nB6V/XAmDzZUxSMXJb1+7R4CtO9ohs3HTJrp5KPioMMeF35ACCH2TOKH8ORtPXpYzGGLQM50jpXqPbR04dKG/q75GtuVhzLjIl3PY4i/Vs0iY8d58qSvf7Y9irlYZK+ioWKltISgB4yIMKPUmbE/KkKFZOne5o0XH08g35ppX3UoobqVf9ipwjwcd+sW12v7yv51kJTT6TBp2Mwc2CKt7qXi8ehH9C4jlZbyheGHDzRctVfXkHhzSsy2qYl6sR39dWPzvoFdDg3IRJUzJ1y++uW4UjFDfqc9gMQb0Z6g4Jgsht+2JbSQJL0DKkc5SKHx6/5DrR3XKwuae9ICp1x8XJHAGAr9s0Ti0WZ3TqBMgZYLwKfsvpwU0+Y/j/9SWLhJkuhM9Ms+EJ/gBNwSBW3rmiITvKLLDD4XZYJe6rCvcx+cMfhxGlvU/Ac0OQE+Wrh9X80pRi13Uuv0EiGW9cqORpOVrzVbvggQyl09K2debCe60sAbBt68QSSL9XpCM2pDDO2ayCeVcuH+OBV0I4GXoqMdg3GzNlSuSZmxWI2jt5O4njQv1eACrHSWdem1cZk2NgXUN3s587I1D8Tdt4l5lH8irhEUGxmfNXwaMtn+R1RArEUyD0E+VQFGd2Iyxo7Cgy0DxFd9wZEq+/CQvOTpYf9CEKcapj5grEq+kZmpf6POPuTTLMTA7zZ7Js/nTUCl461gSPSivGEKCwcHycbs1F1kK5f0silR++4GGk7E/3kC/7ySLmirQNjqotWKfGCMo482YF3chCYtLkVeeyRnfqkKHjYttFvmhZKqrGaHcu1juTU/yGt9Xz7PPy2uCh8W7wBK5XsRNn45EJ83n4Up5Z+xpz16g+aW4gKdx2/MQOrEMdpGaa4WGOecY3w3w9yVhDgoyUSqh0Wi3UQxHqhOJtdMPTi1Fg0zScUcwiHI/SEWy4iA2UON7Ck5A/1qO7vAOaS8DESfCmPZq7NEN+W36a+/d96z+XBJLlDKzHmNj2ESaNFt6L056Q5YE4h9DX+r4R8v/ym0cFbD7uTQeRxZ5MNYNSOlNwL3+qNaxH0U0ITAnK85gFH524ZwhtRR7LsXKRBrHNwYDsLecEigrHbf0iDfejft+CqhWI+dBm5p3lIHvKIIs3CNVjEECheaRNpcMAE2TaVvYaTwulq5nbN0x8W4mwcmWkzOg6AV/UH5uoSeyCEG4EfzwfpLfrdpFedJ+oIy7ALXX7Q3uNMH6kIN3dGgHSOIsz12W36iLi6JZxfzaIqP1wKPbGWCskQLd74P03aHMc3sZgjUgITXEkZbBqCNMFdQSmn9KSg6FoJKnsjrBzjs0S4mCT/6dPrXacxZrr/CTvvWCm+ANlQm80XXISnl3MLVpdVuz3158l8FNsiqTu4CKmH2SBIVlD5+zBjX/yreWBFSo9fDDSC000KG/gNo2pVw3J94vYdCM21Y+9SBqlLnjU18QyK46iD+CVkoH45Vzg3aDzWtwk0Tyh49STJv+elY0fLqYj69i7cRnqSnILiBN0Qmd/i5IHHMFqLFDAVAwAYJO/FHx100hDD1RCw3WREn17X8bJdOu+ciO0LDF5Tleg6zGUNHb862VoCxfk5MkBYHY4gUvoGKSeq4yx0jEFtyDP0iA4HbKHaLOKNLFL2deK3+7VIbAcuuulh79eGG3JB3v8CPXPZx2EUcEBVlL/AWX8VNzvYTh5bncECnR58YTP8vFxAxWgPbrJDs/xTo8BKpTaGlG9Gusne8KZY7UCmY2/ubT3dStIKKLwwC9C8fhMdZGfGIi5kyOqxTP5eaEETsPqwuiywrTeJBjBBTDc2OxJFRRr9d3siDJTenUKKgkRVfuSMktVShyIQifWv7FczjXICEOy1n/F/kMzsUKgxR8rvHDFdePvNmPXTW5Y7Jn0pOsZ0k+D5GfLT7dsTUDveFoML1/9rSpZRl5zZPfrcaBUiDcPbtvi05/0rgWsU/KLuJY005CNH2aGDui0rRst/IiYmmwlyISGBVJP2JexjlTFKn5qppWrg6NiAwcNEuU0Yp38osTj8pRACiufAk4Mul3dTga7VkFk2RMY6tgHEx3SzKzgIWWhvUjwszjxzPfLajKjGMhQMPc8T1eDZcSDvQDTFcxqFyDveqIww29RpbSsqZ1HKqWPewbiYEtWi6m21DFMmefFCuT4aHsmXfWmABW0EyWhv2+iwCMOmpObD00xdE1PFCZgqtdf9CP2gNMlwCcWsP4YoXlDaxAvBYmTrpHvmvYHZCfT71a/u4p6UKSeeub+7OLMDkyPt63vsthEWwDgsyQXQKMPAi2E7YH5tBMHrmvWj/u89IVk4jdsyz4gYfySG3TW+t2mFAl6IJvODrso2ZXGXAGO5xHUnRnJcyTKhHuJwA9MuYPknb36PJ6yC0AHubC3qXRsj5A0k4qEmqX4CgwZNx6Km8PT1+uu6WUnwuKd0+FrZuj0n17St9Y5+6mtJP4unh09HrfnSHhiELnSZxtx8oFJ2AROEWcJWtkXsdiwaC/QqYa8noMalJS3OtHTqHUIdPHcwO/3GCYldYXFw0OjfwQPCN6XINQb/kPtWHK8G1FiH7EwoIGhR05b4YLakWdhaswWqPzvO2CtChP0Laceg1pOESM/gKLeQzwaXXOaUEWSghzina7rGrbliew7QgnE8i1TfyMEjkBM9e3ukbqIE+tqeIpSYBP+4CCZcQRuLpBGEJxhLA/VdDYiZvu9xWV/5wL6lgyhYeVWk3b3/LqT2SMOVGbBGKU+ADrFFW751gHEE5HlQ+PLc+gsg4gnOfvINFzEqApoWyStW7TaXUWTke26gjSf3oY0srypRLBPDdi5GtbWGwME0jZlF9JewMEYa0/1+QfSdxZ6Yo7I2QwZE1rkEu8oDlvHKayXtyg+tkgE49GWjLcASmuKeTJm70aykj3q9Ie668Yv+6qNqgdZrMcFXwcvwAhyBCxIRWVHaPLcTb/NMTtCPukUI8AIV498k/uCJuMONt4L9MQOCuZRrTDyF64Bi3nytcEHcfI4aJW2NzedFL8DMCqGgOVJsJMzuL99USdatQz2MPVdr3nQqqtfrwBWEBiQvP9U2V0AEcS1uy8ycGeUrFWvTIfhuJyUkknEceMkSJACRhhJKEcEInE/h7SX27xHacDGtH0DEP1J32J9V9ZNKYuGk2dPRt39SQNJpsuHN66dWTal+lS5ebeHIbeWmFP3lqEAG4iZg1tMuT0bNr10ZeStnlWFCJ/6Nl9s1s6iIFxfnZNOcOzXWPY97a3ob+FebECZqczi4w/sQ7pF170oY/hoIQMxkDYyXo9RsBsoJWOeb99h5CUrS70BkurfS6HhmWi+JQNeuYWnWuM9RSfxUaZn6o18a2K4XuxwpF/bllOK+ymOcxBJuypnd7qf/1UiCTYNMlkwvHH6OPi/f7JJ8PpZI6GbQFFW96Boe1zFhHeVEXPv6csdDczVpbsEPmIjQscggq/Ib7Ry5YmKSIPLnlhhTUZWpboEO674QRDzD7S0ohto/r4rOIwLUJMeW3OHa3YPdDZBMj1oOQDrG04TPSOr3DWtLRQFaclRfOuJhT8TJbY0dbUcQPLJXaFjTXKqrOvWIwRYBUlSikDHMULWRznj91gn7xQiPLSpSj+LVP+KenOo9VMUjgGsxPHjBBvjGswTfy0JetWeG1ip1ZeK7rImUemGlH5OYvVl7d69KC42TIUcawhDxnXs8COWhCXBXl/QjlpyqfNUvnsvI10HSqwzzlahIgZnB3r8QbNaPnVSkkGe8a2YscwA2qdfF214vCKCb/5qSw1JSF1vPQWSkdXsl0zr+MVTYNlH2qs0t/lzDfogmqhwKSHF5wgi1Fj3vW8GQ1VYBAAPDh1sTUFcI1NP8as8kvsHrGdp2i+w0sFQEcEZdg2UHWWYWEvjBaOGdzQfrlZ1cKFRVCs2Jjyi9vhAuMq3zn2XXY1lBpiNG+gy/sdkq37kjsStxhlOIndPhsrxmFdyAPNfeuQ1KbpW1LDzcuwldujfYmo+VVMuFFDVAc5abU4nxF9Z6kkUtnQQ1HclGll9AE+63P3Mj6/7OkWExFNDB54aD6tzGn9/F6auB8Btf/AaHyYiLjGpsa5zeS7W5xepMGGi688TlDvSz0khwUMhOIif4VtNfNIQDhjmZU9j7zB+WF4l6wXRUv7cygGkzufw6pcWHGXaeURTo/khCdiZzke3OtFB8A9tAGdnV7/qBQShLlwYelPDxtKEBT3UCQ9njZTDVR0CpQq1zfFeRnvsYaEO2wLOOwu6coZmwHL07yCHWwN9pe9+egf38GVdB0Z46yGIFy3TZO7Nlsp5uP7Om2BikhBRtlrRtcFTVEMNci7E6Fatr1A3KVPkbXfRV4udEeDXw/OTt/VgjbWYnUxaDyxC0e9vfNKuhMFFJg77ushZEw7LyRJu0A8bbcsSxDtHaVZQ9ZySDT4mlf2MK+pkh+HUYc8EB1pXn0jPqJd7lX/pCQbpnfNs6oSL821zWHvRWPS/DcTP0GY4e0F85eh4UREI6APSy2ydSUibG2Ctj4K2Y/0vpa5urx2Cim3jkrY1hZVQOY5jvju+xusI5UHeHqoVCxxiGhLk9BiO4SYh2cY5qxa7f0oH2gShXP50LNkOhIG2DuxqWhYejZu/pq3pGkU8FGDYybNBrMKhlXN+MIMsA/IK5sOLGWaoi/ynkXIxTZVa6Sc/61gSmrC8SSpuAyPIyVVYPUXCg9KdkaygxwU8ZFCIrduPKBF/UV8zTWHpyuD48xk1/7/a0jdwIXRgJnvYG5Vi4rP3jhiwND9e6ExoSE3YnmZgACLjIDSmp7ceG2AZqs/AF93S+XJ27kMVNnU7leR+DldOGu2veyuZCrgSFpwWYFXiQUDLyS9p8i05oO0qKvsjkNz9qBikqjlSspiqhVTRDYLBIuk1ngeZ8DqMW24vYaPj+2aa10oe+TofN9b6zqkzxE5ih2GpHpI9YjyYoOvZ9h5bsOa8NhfTEza0WghAeHxh6O9lBdg9BxDXxkA4QVXXYMz4rl38odxgMmRVfIYtk3gwy883x8cKXrIc9/eD8HWSgaefqmqUxAHZ7pEErO1rAeB/7i6zWJ+I+TXv08adUDLg0E7LWO+XCgjPbLl9V7kRWZ4p/d551qgBvjQtn5oHR8w7Nl+mLgdc0yZn1phZWpamXaM6+/HoZ7OABXo0fFlL9w0Iofd4FWnD+iqy6w0evNEMH+YhNscHLMALJpgjnNBzjcTHmHku4TVqe/tEnhGldFN06eORlq3Jc8f/zkJK8X2pOi2skzooWM+sbowRqYYMU31XG9UJH51Wc8CxPDR+E73ILO6jpH2JK++aUododTRDmqmkNO5Y8i7JEWaWeI1RNd6z3VbgLmr6uPxMF6DdIkDgQJry9kROvcKIzkzGZRVbBIqDVGFIjJMxUTxIfdGL62QvyJgygqgv0TNi47LPS0uC4VzrG8e04BeSVsE+05AshvFKRCeqJIydIKOm253p56gcZLHiYQnA2yHN3EcAzr1i3wo0BwttWOTBkEYBzuSDhYTTTtcoo3zy7lka1jcCViMgDAlooB+hkaSDGHxiyN2wfOuZ4lUIdp1INOJWv0Bx2/4TOUw89FcFhsSkxxwMa7dAqKz47u1ir6rUcPIHp/KUpGRCSMpLVlkBNixdAoZwz8QasOhynJ9ZAAfe9xE02A9Tb5KD7fzMhqdpFctCx1CfgKaDngAkkZHjuYV0A5fH0ytl3KcR92e7sDp7WoaJtjEaFe2heJjOCDMAM1CtlMb+KDvjbRZsn4HZW60M4h2m6cpwADaRi2qbs7R5JgRWisT2LsSyP7tkIWeF3pHMhSHGIIbMO24c+bLIJBTc5Cw1HCxoK4znioiY8juFnx4o+ItAxx6EDKhqY1ZnWpU1h4pT639GJVSCrIOOcWXNGEOas/mtoGWiWcdTcIm52ew6O2Snhh3AbuzwsVGR165ZoxreHAgx2IDw7N8PP6WFGT0dCqHKf2XlmIwIsjPeMyCWRzKQUF/RlpJZQHJBkt5XFZYyxi/5LKJEk/8ZCcBDvodrtplU3gwpVKVnvh4JbyzsuGFaTJJBduPfvlSCRYuk+LXGpOA4wdKfF9vGZ9xfihqB0ADSSYdP9hUGsCiJGdQQNZggMofltwVbHAjF1QRluRDe1N4tPzKQpQosbDwg1ncpw4ZZPICZZaFlUhFbIlZoLYhgiCHXN4yY+o4+Br42Jf7zA1EwmbQ1hnRMQBH+wTGerPwx+okWa45cnos8q+E9upb1BFqWZtguKqrmelsmRrTSivjcPIZ6BWdWsZXspk/iQKLmssqDKDqelBUFAGNtTg0GeXHa6ubuSw1LHmoL4d9B4+3FF+2byipobpvNLmZl2+Tvl5QcuzMMDe3mwrp/6R2cahrTl2+V494LGHM8q5t9kXz6cRF3e4sQafHfNBmxEAXEFbZo7tf7GYZs+QkxRUSXI80Ph13XPg/g8XfeSzz5OOciubcn4A530pqEYeaPSF1pm6bAqscfTjB33/rUOL01KjJ4oBfjfGxOJeLtSkUvMWyDDz3iu/HfY4WGsYpWfQbHAnfVJlALHM8XneBYoTAiGNG3GmKyrSn9whA6YPNJIP5OcwadtqMzeuQWbtENN6gy07NBFwHyZNZfBp+LdfV4O5SrtHawTnuwaUnyp1t3BOzglY5+3pmoEY1BTVgojOjg9gQ/dkcjc0xjUGT8ZzFHAEJNmJJ3bZ0IyMAyhhPqNy/IToqE72+GzA0cHR05V+LfLljvYySLcMA8UvqxwPrNzg5AQWTIm9rWazUfZhwuh0F+JmmyHmDspquJlYBW26iXqZ7DwiCXpi/0FaXog2xYVQo65eIWr8AIavoSl3KzyOXUaRADuRHEeSdzIVVgUXfdcapC5g2gKmZnEHGuIkeSJ35CmAjcCsyqo2g9TvZj/77EB2iouYglOEk5ivUtW8bgces4MplYo3NEXKMlb/8TuKuMKYvE7YtsNCWaKF1x8nRPOFCWbzKtAZRUYMbP9sjsnBVE61FAXA1WH4NU4vknD4tCyqs+hYtkaGqPBxsm18Jm0+WmrwQAn4iaNyyh6imQN9vtaweb7l/c1UI9OazcHjPXent7Z4kZ3hsCB++O++TmdOWyaCaNRZoK0qnnAsy7fAHFg5qDp4nt0+SaTdulQcRH2he/r/sGL8pqD43AfVogWt4n8HwP5ohJc1zhQJR4tKe1VjNHikhCUi6AAbCOebmUyW5aDCOK1Wl/GN7tEPJPDI6IIgFZBVj+B//lxhihpPu3QJr9z6utYG8o/mIAh3axHEgdIV8lM9TENGUxR0hece7GwYAhlOEsYEXKVtanBq4EDPs4cjgWSjEqkY3MdvqFXWUTteDvuW/2VIppdNURk763hYX0/zj1bZY1c4nS6/QJ6DsvKyUi0wgTIXkUIOguwbSvmzhpY1UtJFHPLnk3T9Uf9UoaeaTD2LR4fmNipzu1khtMYF9JqnERGnfFIvQMsB5NhmoUgAXfLYlA+JXEmkrAg/emTpWDN85BLl081wThvDWr7tt4oSwn5NIobqtdhmHN5i2v1Te3sBTj+/T7O0tk2EskCKEvz3/9fmQR2pwliC8QNfdERQLK6M1PXiLS7Lp/wh/2X0D3CO/+g4WwZX2gA1SG9x2UkevgA5oybN93kNM+FL7xhr4R3R4QP0UeeyCLbNgAwEKSxbuBqAHBwce6KnjF9RIBxOsgnvroFu660WGGlPETVUvfs1mu+wQH6/lNkQHo0BXJciXFEgCqBOXfRRDh7Cp+Lr5Sj9vqJvJg1wCHwhgSiilZ5L6Z55oZwwUKfxYYoRhwBFiuGGVTKiOD+KgJy24oibmLfHsk7pFQuCX9dNOtV7hUNljXb/WEwz7KDvxcWoGWCVuD+S2ghOGCxz1xaxOILdjqxc7nS2M9K2sSvkl8mbCSZ7bdoXpcd8pg7sjRiMPAkNUnzclc1doiqoclC58W/AJ6GT/ZtS336/IgGXHpXkSx6ULhy3lKG7HWMNdpgxUIqFGyiZ4ghLqusKozoza5zCwbzTmKqNr5Hd7JoJSeqR7XtQrBp2HgbgOfuvjr/U0//E9B45zdnR0JlZPfUgL10/TZyA8ApgH7/SAJpeh7aFE/N634+f4IiL7fvMpAutzEG9sEoYdWKUwKCOiLP3EhDFgCC+N7DWzKSYBTo/RGopMQPkV1dIBabs5+6MO4Wwhov+q5xxHLiqSXuss3eO4rhGXcQ0r5TigqiUjHF3zMOb+jbmhL1He4tBjHWmaj3acNf+KUeXzKya1fSjx8QiR0NuOswQXZImeX/Xlf0yunBerTHV80n4PqNLqvNtBDcsqyx51tngeKEHSnrDL+EqUc6rIQvSoZxmOJer3RWWDWRb1Dgj+NViIHVkGxK54XHJ52jcp3D8CT/odCnGn7tTMjbhLaLt5K7bpVWOYuUeM4mi16srvKVzhpeqC2R4Jt9J+FawXHg8vjo04oXAURaZtfpwjMv75HQDJejPZABTWvVXqTMuRUnvDzZbEaeOpYVChSd4oXHjBSgXLGILPUq7z5J/5MVU3aUaOFWKnlrGuZr9rMlDxs+tDJn0MzOQmL87NOrHGqHkyooIkf3rvXG0ewyzW28JESzFQLWwUvDEVQRws7r3K4Sg9r8oysqm7ho1aa1sPWpFX6UVpBMBIG+BhA7W7qJLIXz5tvQ45lHLUWw1EbmU8Y7pNTZW7dfhoZc7F3WMBVsTR2d94qd/mFjzB48wgXNlRr48L7Sn0pVLEK3RezntCLbW7ByjwBPztgtynM1rKmy30+gqh5cptO1Xlgtq2ghiR3IL8Lyy1CZgakrRkFIwvEE3P9kB7gF1F85WmIYGP+l+2Z6l78e8I1ljg70gmtfFnVk2NANZHtHiOzop8Zns9rY1G/fH3Tslje0WYnK4tE9RO4B9C/3nu9EujdK2fDq/OAPaTikQTubgN96tm/mdayWueHYElooi1J4azoq/ZWK0pJ5IovFWtluUCmObEbByG3RDwOGT94QpLWlkt/+N3eP0gGyf8BjU7Uiukt9DYb+VMEfumdTJEDzy7pKcmKcLbxefWyaS5IWB59VBp6oqdLSI2TqF3qGDo9z7voT60pJY/2B3Ss7j8I/In3SXh/2s9n/ioDjrbv3YWkvSNYEzOiZQRofcL4soGxMpDEtLt3/TNw7ZVrIVw0jyBW7NZWqP/D6avKKjjOa3sNQmol86aenuxoTEN+FaeYEpHbqlCfyPJu4+6wGX07T7uw3SExatWEGciJ7r5vPq7IaILuz0E4j1x2DqKg9j9j8u8VzTKvl+hsfnTGU90jqb9AlMLPZ9c3OqpyGxgC5u8atavw0FyvlTgV4wjWjdOtTu0zDVmgK+FNvIqK+Fsr88FVd85EH4Ql7FwS4oQYlWHd4mt5oHIybt/xQ6v8VSR8W+oC7gqJUnvUia45tdtmbRjAFEx9oNadYWVzzEHpWqJFNNoRl36wRp7NZQN2SNKNUYIXSVM5HnLlPyfIMYQxadwK3FfOZtNA/hMclvUSH68ywpu3GrNtQdYwy6/KRH2E1ir86Hj4OSewV36I/2iw5rftk80J4CC/L7QuRPbAwEXYpQFjeEOd2bK/NZQba2uqDZTUEPsMOU/LsjP6Kx7SE4W1d+hVY2Fg8lhYgIAEGyNGWRpxtR0/4TCpPSJYWUDZSncI/i9I40JC3lH6ev69NN6QZoRoW+M+xVDr/2ld5r2STaHR8riGPmJ3yNgRmHaS55bfbNcXmy5f75MXAqwG05iP+TEgZ5GyBg2BAqNvInSJptRkGGv/D3sqc7cmjbXrnDauuzcYbgy3OWnMOp1Hq4WT3kLRN8kQHZGAwp9G+pab6D4yoC+AefsDxpLM3XGQ3u8VXzEtKLa/xwcg9TaqVzt62ZiUin3OwBhDVF4Y6NAo3vmZzV1jAFC7pkxIV+MOrpdaY13Xex7TRNTXWfe8MWJgCkIHM5U2QNfU8/U+vkgW8ACeQCZ8zv81kd9oYdkz+8+eQhP56jFkFBI9EdpAycktnfJBDZl8/aeSUDRDIVJ2A2gYVHxK+uWP2yu2Rq00pVit2NTN8gfbEsXZW8QlbpRwdbN4GEOHEldBwBKMoZRHLeqwly8onzJgZli2jZklGidIyQbXrYKeyoWAEIsQqgf3QRSIRwscdqlrrQ80ekF38qLNuux5aX+hBPYksRdDG+pScESZJrr0KOJk5+Y1p7yXw2nUwmebBkCP7YvdHPEKIYcqU7LW3tZ08IQkoqmET7nmUBQoDiWcq4ZxcLitPjr4p29kpC4KHD6kxvU2PCfLxt3hsKO8lHv5o68Ktnz84m0uQBjT2+fN8tVnRYQuMXJ3tVVis0L/qcQ9cDThHuIHSkUCljkT6FoxCBh4nzreI2bbwha8j3NnG3bjADNY0fF/hpFhni+E7belDOnuMUnpJCTJrZMshOpQC/F71FAGXpKl4zmllgs0KgumG576gNM2pN8pBys5mI6m23GsL5oW5QE0lmLRfC8BnqzgNGDqnX1CEnWf71dHZgHG2hz2xlik5EKL/x+/BI8NyCxJ8hWxohG2EDXseIwiHs83dXJSjq+ZD1PZhcDSrpowr+7aFDAUZGMJz5M/10w0bNsRwMEer3iAPm1EYk6X9UJ/5x47E8nbfDKccIRI6HhMpEkvG1DUNnzb+NGHVN6OPwN/hP/5WtZ6FsWAqxtv8FWZ64Le0vj26vi24KZiul4agOSaaNYL9ql7ZwEE0vh/gaVYVQDdulCcm3E8xMCdMH9TgqttVsIyImo29ALQy2IJESIKJG/P5bi6Tv2ApD0HWkbxuAcWH5kvqAMhb9IqjUEKYrs6d4wcYcrzAxk6jotCxi0RoN1e+dVh9hAbCpw4gXELUFvjj3Jy2ZWywuQ6S/8v3hX9/nSltJxaICfUPzhpW4y8bOpi6VVJ8NKxW+LiNrmCHNBQl5BMnCMoMqpuS0BIqt0WDq8hUCW8ghUjPpHHwy/YpddTWMF6wLX1LvaK+pRQhGlDoVchSG5m90hPfpwxnBgp714qfOjZcIFRMErYo/WL4yDsUdN5LeQ7riUHDCR+aTPh36eJjfqII/SeCqf25IojV/tWZjpgjI3XgCh3H1zz6yP62ztWd1WrqFm8EGWtReclGc4200kihQdySIeDPTBWalY3QQZfkUlnc6v/c9i+Sc527PSMQz4Kch2k7QwGUxM8Onp/B1a4N+C+AfzfdCXuzSIzx5wBx965f086aeYWfCMnMWE+FRVmLfTZGZz+fVgK154jH/2zlLLlEtn1JXDs9IitQIwKm7v79u2ch2i17Enab5wtG+FpsoXMsZGNIj2NDetAXpCcVouQ3K2eJVqs/QyU/SjBjcZzeOcpStK7Xzl6pvlSco9MuSiOBbGMVIeqyTVaFg2tSmlUwoCEiHSyqCBPF3huzTwJLUutiL+GWvkwrhI+9HDNTjhG2W4kKLLUUDmu4m5SoGwq6bZJhWZW4C1PHQjvBAGrgGwFtXFocYTzqOx3S5UeO7IGMPKjiNc+B5ML5BnYZn+b3cbPEoVNj7VHhbMpvPV6WIkf2+0Quk4QK8Er8p8gOb5JoZRFI5qmeHrs2Fdpt3L/YI+W1gQ++Bmi2vYN1f4ONMnBbkHr3224m7Xm+hk6o/bUO3xZwTy1tfVH2T9aIsAnyX/B7dMLcjlYgjRO7vQEdG3qvK3ZAD2xHPphfy9+YHesStnTmi8XB8uc+uZmNNg8dXN13dhrnkvTcnk+z5m5Na9hCit6Vq85z9ov81R1LIGZmsaxHCGLcjT/kR9J73lkVeE1mQ41e25eKgY4ygT9BjYNTY2LqvYJA1xx8pQ4i27JM6h1PEkC9ipsZPeOE9L7WHdd9AvXRsr8564ASXA81bgvLgyBgim5RsErJNtBJ+Yp7vCllw+wsOE/eLa9mepi4QjTgUKXuJEc5ga8J9tHre99tMdbKsz4J4fuq2l637RbstQNH2ZmTDQvC/ojXH1XKmmZfVU8FG9vyLSaMafrazlt4jNoeFMWIVc6Ye2x0UKL48R3TugWONv6eNAlXb/6MeQdMAPX4fiQEPDkmMbY8HVn5lsXhkTOvsY87XHPqY9fTHM8HJ44Fch8xCHOsOf+pIvHZH1DVZ7wHcJHRgrPOPMPvc3gMxYFfqfGxbIscwAkWXxqMT9G8rWikwsK8g7K+vaakR3czx2SKEpmdUVQhh9pDf1GgHJ48YNBs8Mz+vPm978EOpzmHo+32HkpVYTzi8UWFgAdqGyJE5XPaFoSNB1AM20KHmBtW3eh9r3wCXsjA6kxaj7Wkh2HrImigcqp0H9/zhe+p88eZSs2HFkESV/wfxPxJdJVhdDIwnT0Gh4jnsOlRNbOHZqHbbol6FgQiL03KbL+2W7qirf09mSOLpt3IuYFfTeivnrmZiwHqXYaJr85deSSBtteKBuZrFlJgk3xZUytNyMNoL77E3ToiS1bbEvX3/5QLMDSP3I73ZDDjvgdMxCfkQ3tKk41YoXug2/UWtwrPF2R07DIZ5V9PZBcQYUbrR1dQ6WflouVhv/+q2FFjX8TwAkfWR58EDnNpWSjWQze3oOtpgkupw/L8SSb0tHbLZksok1/n6lhM3MOExiH6o1WqeP3tg8AiFo5HpxvOON0W3FFhOpiERDiIG3Z1jHBZsYRWmdwZPXD+/M8tOTDoiZNGER8hS5BtCHa1G8Gfz6iy3VdVSrJbFHLb0/DL4P7BIUPYnTbh5XncIharOPP9g1PDnjwi708BcLXkzpcD0eVOF57l9/PtwUbpvLJJ6jyMj3NTnaBVagQzWCLcIeh9mKot1XprBbsZ4AX1egCvuyFkrrijo4SVwrokeKPGlqw/mpRpEjZrbx2RQwujCIfdxa/mlk2JOAq1oKCbmPOTjlWOWVBKPayYUK0tTo/LQSm6KIHufiJpwMkBTKoNLpWStDx2cf3HFbVdMdC//AGxWoHHEjyLNM6DcCQCLcrmvM+awIDVl2DidSiVzpNnrEWj5l21PLgqCJWa/MQ0yF9aM7OszZ+zxNB/naan67khEOXTJHOGM1H22fLBIG1nZPEBn586Ql2FWJG7pf7TOajYU53yrv84pvGI2dISKuGGIiNsm9WDMiuq/fsG1T9qHKZgEtuj6h9Ayq3UeHUQmZG+uSjALJEkbNEvavDA1aABgDGOoPy+pTcqbw4ZJAwrywdmCmcgcAhoTY9DFGE9xe2nnNhtHBZwmNbJKc6K30jPL14rwIV2v0GH3a4neDUMNf+I9bQrlYa69iAN5sFsGAAap3oTk90CIAiBABOW5i1d2/DoGdGlP2C7b7EzjcMoj/XzRpBSrF2dTSCHjN9x5Afr0KkAqXzKGnMCZH000R5OxaMO6qFDFUE80C9/bsxGZwGZKsUj99+aFRs+6wu7Y45fT/mAgaXScJOAIwR6cqhkbC+8luMxpxKn9d07Yg0FVUjbuimEY84JjGrGNbX+IwgRNmKnXxnG9B6g4WJ4YfhwzQP0QvbPhimetfuqGbopD0j1esV6T9TaITiz7YVXKjKDMSY5/42t6zTVlFJvpNJoS4dkZh+OwlAk1Jzp8Gnn/folIgDCLFiWFbwLz/P2NOf/DibH+E6itcKpMCnlWk2nawl6oj5zD27cYDSBuUhOMAcPRZHKKKSOnRXzw3Fdb3VU4nriv/LMXP7N62ER6trkEQmHTCqKV04HzP3/PTm7vFBP3FlDnxmiIoDyU63t1GWLmTJua/7lL6N3nC/qTxOffYUO2oldVp+kpP2Iqvl1I4/lYObSb4AAAo0tuUevUdyWr87mRDmY0S+/BcRu3R6tsz7qg6VI2ULDQriGhfJVo6a5l9uJ1V6JyjzHZ4d82qPf97IJAJxVWMGfEC8E71dL4gVZ83ognw++CP5v0cmFEsL8yUsPk1jE2vFlgnavSXA6d8neczLNW5V+Dj73LEhlVEaNqs3gvhg7Qm+eVoGNd5+CDStGXRbivgiivxlDjHObP6419RGJgLKrRAG2oGtg1tHI30VRvw8enx3r9JpBdNjE031zXh93gYwXFZBi/dYTO9moAAnWSkk01IJC1EUYa6wZglUvRZqwzolGztNaTpzKV2NfcI38bfnneEUNxKNpuCOD0Xrw4Ac3VKyc1t93HzQiOFqOHUZNOq2WQUcYcZmPVwBdBM/z/49ptXoz+PbV8szDEZ6VYMkmU74uLpzwESMbZvioy7ciTMLvA7eEJaC1UgwZVb/KXmmL1LEeAAy1aaQj+fPflO04zjwK9AalZ3lpIobRti5/U4csam1/5qMvg81ukuCBlseDDIONDL3/cD5fgGNxXMOC42tmv/OvKW1UcAo6FbO/FELEB9+lIxiw/bs+nAsTTfiNVDogvoZwyEvwMAN11F9q9yZdUMPWjCa2dtevck9Czt9Sl/03U9s8KeU5UU34ZGeSkZ/T/GYBezyG9BetFAopDjM8OmOOnKq2+Do92dqzYVQjC3qs6Qc7BA7cjuMcwkA8wWjZbAUGm3JONomkXHaYTiAAAAAAIlGcz5FWAP7u/X60c71Zib6uFPefaUPd6vVFY5vrKTgMNDXknywghRy/y0X0hp/R8rEuKwYdjPpSJyMJ11SflDOSwSlnCq9+CZbOenRbCcJjQxMpBM/3OqX1sz0aaPXGfQr+TfB9j1xvNTqvvm0iEA0wpzPIXUpsreQZ5rXNHlpecUGBJ9VjqA0ujtaL/YANPoeKAAAAAAAMEelwQ3G6uA4o8w1LTVvAqt2RAzRyQ6HfDqPB6SMMKrOpJZY6ZDA1ZFYwkMtuSMwt7uFunVbtyqDqTLJkohYv7uLJD3eBMCGvQ97irGWqVXAur6VNeJizVRn5tiAAA1hk/MDjQ1MJj3JOgXvbfM0N1PnOdlMS4CXqYKQZrdnvvSg2EjtmI2im+Z5ONL6nRRlj3Dp34j/awPRXgvdrZ05NCkpgSrTwAAAAABJmYABTRq/mZW+MleF3kW0QtUwvx2n6eQIFfHiV3NfwaW1hfeHz2qSsvxudUUeaSRC/U9Kh+0bCqlK14JlTjuzWAOJ2AeN5yaDEWvpTPG6uEqhcm1DijkuQIBME9L27APNYQDP4KpEowACG7UR/MZRZ/XN8u5zK303A3UlN5sYp1nuV5ogHTeRfcfsuyujFqeBF++w1+YMltnB4Q4UYdHo/6Tz46MU1wGOSnc70lyUh/U1LhJDLngAAAAAAAAfKkBYbEfCldUoNJ7sjAwWUAeGJduA1MRnuoOvojy7ocacPFz1FbEep/ZIo2ukizi2j0SccmRcJCv8nu3RD7LMz0G5vf4J4FTwE8BOaJT8IOr0ryIQDhlCxFWN3+2bpw6mteo94uQRfCyzr0jXybFTjTLHVWCPORXOxAAAaKP2lmsxaiI3wuJRiz7G5K39aW84xsFXQvqRn7ubL2BRksW/yU9mLHYwZEppWw30rGn3kTRcBpn8OonXbv09l5Ei4ORvLzHoWFPkAAAAAADl5IRtFYVVRywJwVfUqVunkeKie0fSZKgjcar5/MzriTjJDQzcrbLw+tmUvuwNnlHyRR7pRDiymr+qB/S4HcRPBQG5ahKJuf/1e7+qMGbO3a1iuEQDtycsXXxOXntEhp5V5C6PyrTyiyhGaKaJB68yb8t8+AIDFhBbUoSungHJXOqusK6kQAN2UuHxwYhHZJxJh9DJReOEVwNPrzVW8d89FzsPFhKcAvZ1ZwL68JB4wHcf+mbjBjlWFFpcS+keTtV3+pnXZSHMD6qYMx3ZKA/PzCsPb0L6Rq832x8hfFIxdXuCSgWAAAAEmzR7aMllKX68sX2cQGcxFabKlW2RI0IfMa45dIemN+hqRR3pqG3P1a0CAW9hsFrE8QOa2gui90FYuOJ5m2hRPHWr1TeGNLsdoRKh5s732OqxlYDvRfRDEllA/4OO3XyCwrRWj2IaHLCRItvTbdGzbn03TLJ7v9NGatAxj3pIRcbOxa3uKIZEE9LSgAAABw2dtURDlxp7deogvAjMTuQi/FLQvIDpmbroQqspSpVY4BtKveumSVCjLfrV1YAu/l7AWCt2EHfLztCcWqhEVdXgjM/Yf/mp3io/H4TIP8VS3Z2fJI/b31pdz4HKS2/wiUuluOIxG33v3TSXKQ/gAALJRpv4C7IVJfYysFiu7cHcP0X8yMdmNO76hJr+R4otMUZA7OpePYT0mPvTLQruh+cOGn4SytE/4vO5lvXKJfrZ4Z+okbL//WldqjIfYvlxoskLmKcT/l80zCl/PWEeHAJlvcfHoC4z2k9r6SbWGwMcvP99/0NlybrMBoiMsLUqyVmV7WQcxb02EU0gf63HfY5oG95ps37gZwO5MDtvWnN/hbfhkWRLEAAAAGyVHzgq0BYdrGiSh4bnDwnYbQJ/dwNH76sYt8lWjhYGNhfgfWjqkNQcol7o2o5dnhE3lrs29fiBOkBtUDiqmhJMxVSlnDrZXJXB8HJYwnG/HHaXL5t7P/D5IMAKX3Ln96sEbFMU4EEadXu1y7GpaWXSMU7rX/cDpOOVR4PMgBIwmzI+h1koGYmrUNmdoYacewknzEbqZh/SZujKtfnUDl823Gcz6dAHSbLyphe3XwxExx/GuOuJSN0g/YETrh/uPF+wNOHH5BJ0RJjUXWMuzzuLuIGYY+FqZ0YYvN18SfO+hIb43lGXfZqEqXMtWvGdsQu4y17wdwb/99mmj8WIbxEARX2mz6z4Fo3mm2IPT/u00Th19c9qC6qr2x9EuAYhy5pmBQDr0LdSt7YDFqqrCeF2EmfdKlWjN9FstwxXWgAJFgE1lkFRnbuM0dpMynPxA0JBAKUYdQgYpEYWTjSJLtlA6ePVMx5yYYs2+adG6LD9TDM9Xm7Za+3RbFlGeMKGuZUjiCQp1En+1DCIgEpd43P5jk72jzdDJiG3ZIZ2kYV+Nk9ahBhZ2dnGnqhDg936OSkGGYKQjRMsFfuvaUfWGObV7jPnMpdEoQL55yfqGNoJlIc27OMG9gJpS0OBPuw7q1mXOk8AP3eEAQDlr6oUVQN9ymcoQ5pVoFU7OArstyihIegMROJN8vHkaYgMQ22DDEz9vM9Yij2NZBp315Gu9Pb3udhfYMVoyzxRj2r0vMGEghmqRcK4VU6aocEvdz6iJE34KmoWucYzdAkz3N9+dqBt72cGub+HHlUZV1RzsHfXgmOceFC8vJBZj1HsPJd8ysXOegYQy+gw0FCzWLb5PmU2qesOZ0Arn3XQJgwZyos0tb/YFM3eYdLbpR5TVsi4inTUX7Km/JZ/khgS9b1Gwoow1ibpVZ0vz21et0CVZ6g145K3PIAPjQAAAAA8Wy7Ze4IvW7woLT/zTjh6fCfVu5B9MuYCQbtDZVFHuD++UVbu8mWVbKtN8IypFBq79mHwoLAVI/4+BAIITob1+8D+2o0G33Vf0czO6J6czvS1V4InH7vFIbvdfvZxaYz2DoPiN7tgVc5lyxPnfVzQWJt9wCHjFX+G5q9mxFd+AQzbHGzLpbVP779oAOaCIbW7uW924u9GDWzuJCZfkrleMspLowvuz3gfDT8+COEdkHK5/Uw8WUZIfFA8chylwHcFVR2fGKhMJSsJj/R76FfMXVjmh6cq2hcSm/qZIaL5s7GHE6OX6nQHVKiW/FSmkx+K6smfIn5PBu9phYCCM20/ftYRJtsFLHQE0UMcv+5fGrU4rLr9sQgN5LzmaHXhSXJwKHEwyj2tytTa0z4qoFtRHTjD0FJ7xAicnPU+daD7Dka3OBgywx/ESIZ3rc/1tV7fnWE7Ibk92kEnkvSkFy4FKB2Ig3LFKFypoS85BYXLlJogS+z4zsD+zjL5aF+y54Qic4xt7cQx008WiFw9h/mzTpYrePPHwbyeMZrcbQ/kkIz6CNonW2Ij3z5i8U4CZJ1b1Lu3+ldmEzhkJCkNBSkzFwXz6RxaxHc5tHE36TiROXN5uDxgiA8hy5US/QjE3VxKymOQpUIDB78xh/D56YMJEaYAgt08sE9x8GK9LvDhHdeO42I586mTpbhmZqoEWIzKqOawm8qld76gId0qID1ocswLyvi2IAAAAAAAP5I769D7q4X5KJ1IrS5Zq5CWZKrIKbeLlYDQUKqeBSFDa5ai5ATmCTs20GbvUR08aun/YftLDs6MevZr5f+EbmQs0mx7UHobNoUd7QmMp+5K120nYqcB9QitAsEFYhpTa2tmgfmOoLZ12s7EvXzpeSBrwmrlb8rtngbCCyLs+KoCdWyg15Uud7V0MBXMp4Ra1Iyep0jiB3kVGZRGJBgFDkyIX0RW+aGBJgG+grFVK8uLGHrhcF1BvoufLU7hlu8j0iLrw41fpbPf31jhog/+xUA7K89t3X7v7yEyjXvjmkDOHTfsXiD78qegPMESDjsT3RlKk3wue4ETuAqLNwAFZxm4gKMyUrdSHu3TqwUD2+lj9qdlXfmcv8elD6Hlvz/3GdTQdVZD7MfHdbggQxAItASlta1BF8zejKBow/7550q3eL/R/ZHYV5SorSwSn3o7pc2G0lt3rtKltINviNe62eDC7kl8treu/KoQsAP+1JbaOJV6OD6LFNQjWmUH9qBq/qfKlCydSPV3ZsDZ5F2UPct8nR7GUk5oHEcvzp0hSifpGl+c6mGsAnJFooNvqCGpJ8OX5aifuAp5Ub3v+h+zm+DXw/dsBdxDHSrPuNL+2D8rQkbcF1wAAAAABW+cTXU9LroZ8XsYlM73AdnUO4i2G6yTAzv/Jz04r9NLaMp/l054BghrWWa9HQtYtTcOeiNPaUvsYnTWzUBevmthyG6xnuMatb1DtXH3Js/s3LwpHiPu81kgtFi5H5gEBqVXTbnGd6ixjvmk4Xe4dHsWuRC8Mr51PeJvnAL7AnIKjDH69EvgrtLvWgUO0JLtoLsk5uEvHwofDftN7N8FchFdImZe7cWfgbO1hNIZziMunl1gYRS6YsLteYaPDvoBflAjeQBVo1eNPB1yYbdeAJjUp37TQcYmiP97ZTmR2elMvcVMw7K018SQpYleMAX1Mfb7cnDobZKUVzAIPK8MULuibZXxUW/DBah3ypyvAdfohDgETQsB8kx24q1rZAjbWpvuj508gvcTx9MkTJ/4osOKrfnmdKHi4t9TTGq5r4QLADK8AAAAAmwP9iVwAABx5aRVPfsH3hN2gX1clQAggbqTs9mbvKC1Uwhz+cDHcbGpXNfULIbB27Olw1loGxnghuY8o17UYFMsKOVqL+XcG7/zzVmG0/jKNAzTIiVrz74RyB0OUFgaktEoGeZOJl6+JovxFHuESEJBnXEmnGp2mmpzvRcQE59T/Qv1otxywgFEgx7NhqUNgPAl/AYfcCLQnbU3hCIUEmLmSXkBq49w1ObKi4OskEVkDdXcQrN4bxMhfp675hF1AL8VyGo4q5KeASLlH6vvRlCluXhkmM7K6L+rZSGMZW7NXYZLj+HulhnIW0a864ZqviAAABuHma8EvJCAAAAAAAAAE4sAHkXYWwEAih9h1jWr9AAAAA" width="1440" height="960" alt="세포 단면 그림. 왼쪽 주머니에 망가진 미토콘드리아와 엉킨 단백질이 담겨 있고, 주머니가 가운데의 분해 공간과 맞닿아 있으며, 분해 공간에서 나온 작은 블록이 오른쪽에 새로 쌓여 있다">
+    <figcaption>왼쪽부터 봉투에 담긴 고장 난 부품, 소화 효소가 든 분해 공간, 거기서 나온 재료. 삽화: Codex 이미지 생성</figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li>고른다. 엉킨 단백질이나 고장 난 미토콘드리아(세포의 발전기)에 버릴 것이라는 표시가 붙는다.</li>
+    <li>싼다. 얇은 막이 자라나 그것을 둘러싼다. 이 봉투를 오토파고솜이라고 부른다.</li>
+    <li>분해한다. 봉투가 소화 효소가 든 리소좀과 합쳐지고 내용물이 잘게 부서진다.</li>
+    <li>다시 쓴다. 나온 아미노산 등을 새 단백질이나 에너지를 만드는 데 쓴다.</li>
+  </ol>
+
+  <h2 id="왜-필요한가" data-anchor="auto">왜 필요한가<a class="h-anchor" href="#왜-필요한가" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+
+  <p>첫째, 고장 난 부품이 쌓이는 것을 막는다. 신경세포에서만 자가포식을 못 하게 만든 쥐는 세포 안에 단백질 덩어리가 쌓이고 운동 기능이 점점 나빠졌다.<sup><a href="#ref-2" aria-label="출처 2">2</a></sup> 근육에서만 못 하게 만든 쥐는 비정상 미토콘드리아가 쌓이고 근육이 심하게 위축됐다.<sup><a href="#ref-3" aria-label="출처 3">3</a></sup></p>
+
+  <p>둘째, 굶을 때 재료를 댄다. 갓 태어난 쥐는 탯줄로 오던 영양이 끊기는 순간 자가포식을 크게 늘려 젖을 먹을 때까지 버틴다. 자가포식을 못 하는 새끼는 하루 안에 죽었다.<sup><a href="#ref-4" aria-label="출처 4">4</a></sup></p>
+
+  <p>셋째, 노화와 관련이 있다. 자가포식이 늘도록 유전자를 바꾼 쥐는 더 오래 살았고, 그중 한 실험에서는 수명 중앙값이 17.2% 늘었다.<sup><a href="#ref-5" aria-label="출처 5">5</a>, <a href="#ref-6" aria-label="출처 6">6</a></sup> 다만 이것은 평생 유전자가 바뀐 쥐의 이야기다. 사람이 운동으로 건강해지는 것이 자가포식 덕분인지는 아직 입증되지 않았다.<sup><a href="#ref-7" aria-label="출처 7">7</a></sup></p>
+
+  <p>많을수록 좋은 것도 아니다. 자가포식이 지나치게 활성화되면 오히려 근육이 심하게 줄어든다.<sup><a href="#ref-3" aria-label="출처 3">3</a></sup> 그리고 자가포식은 평소에도 낮은 수준으로 계속 돌아간다. 꺼져 있다가 전력 질주를 해야 켜지는 기능이 아니라, 상황에 따라 세기가 달라지는 기능이다.</p>
+
+  <h2 id="무엇이-청소를-늘리나" data-anchor="auto">무엇이 청소를 늘리나<a class="h-anchor" href="#무엇이-청소를-늘리나" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+
+  <p>세포에는 에너지가 부족해지면 반응하는 AMPK라는 효소와, 영양이 넉넉할 때 성장을 지시하는 mTOR라는 효소가 있다. AMPK는 자가포식을 시작하는 단백질 ULK1을 켜고, mTOR는 ULK1을 억제한다.<sup><a href="#ref-8" aria-label="출처 8">8</a></sup> 굶거나 운동해서 에너지를 많이 쓰면 AMPK의 작용이 커진다.</p>
+
+  <p>강하게 운동할수록 에너지가 빨리 줄고 AMPK도 더 활성화된다. 여기까지는 트윗의 설명이 맞다. 그러나 그다음에 나오는 수치와 단정은 대부분 근거를 찾기 어려웠다.</p>
+
+  <h2 id="청소량은-재기-어렵다" data-anchor="auto">청소량은 재기 어렵다<a class="h-anchor" href="#청소량은-재기-어렵다" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+
+  <p>트윗이 근거로 든 LC3-II는 봉투에 붙는 단백질이다. 양을 재면 봉투가 몇 개 있는지 짐작할 수 있다. 하지만 봉투가 많다는 것은 청소를 많이 한다는 뜻일 수도, 수거가 밀렸다는 뜻일 수도 있다. 실제로 치운 양을 알려면 봉투가 만들어져 분해되기까지의 흐름(flux)을 재야 한다.</p>
+
+  <p>사람 근육에서는 이 차이가 크다. 운동 직후 LC3-II가 약 50% 줄었다는 실험도 있고<sup><a href="#ref-9" aria-label="출처 9">9</a></sup>, 24% 줄었다는 실험도 있다. 24% 줄었다고 한 연구진이 사람 근육 조각에서 흐름까지 재 보니 청소가 줄었다는 증거는 없었고 오히려 늘어나는 경향이었다. 참가자가 5명뿐이라 통계적으로 유의하지는 않았다. 우연이 아니라고 말하기에는 부족하다는 뜻이다.<sup><a href="#ref-10" aria-label="출처 10">10</a></sup> 사람 연구 26편의 결과를 합쳐 분석한 2023년 논문에서는 중강도든 고강도든 지구력 운동을 한 번 한 뒤 LC3-II에 유의한 변화가 없었다.<sup><a href="#ref-11" aria-label="출처 11">11</a></sup></p>
+
+  <div class="tilbot"><svg class="tilbot-mark" viewBox="0 0 100 100" role="img" aria-label="TIL봇"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg><p>쓰레기봉투가 줄었다고 청소를 안 한 것은 아니다. 수거차가 빨랐을 수도 있다.</p></div>
+
+  <h2 id="직접-비교한-실험은-트윗과-다르다" data-anchor="auto">직접 비교한 실험은 트윗과 다르다<a class="h-anchor" href="#직접-비교한-실험은-트윗과-다르다" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+
+  <p>트윗은 두 운동을 직접 비교한 연구가 있다고 했다. 스프린트 뒤에는 LC3-II와 beclin-1(봉투를 만들 때 필요한 단백질)이 40-60% 늘고 중강도 운동 뒤에는 뚜렷하게 늘지 않았다는 것이다. 사람 근육에서 두 방식을 비교한 연구를 찾아보니 다음과 같았다.</p>
+
+  <div class="tbl-scroll">
+    <table>
+      <thead><tr><th>연구</th><th>비교한 운동</th><th>결과</th></tr></thead>
+      <tbody>
+        <tr><td>Brandt 2018<sup><a href="#ref-8" aria-label="출처 8">8</a></sup></td><td>60분 중강도 사이클과, 운동량은 같게 하고 30초 스프린트를 섞은 사이클</td><td>LC3-II는 두 방식 모두 1.5-2배로 늘었고 차이가 없었다. beclin-1은 중강도 사이클에서만 약 1.3배로 늘었다. 스프린트를 섞은 쪽은 변화가 없었다.</td></tr>
+        <tr><td>Escobar 2021<sup><a href="#ref-12" aria-label="출처 12">12</a></sup></td><td>60분 연속 달리기와, 최고 속도로 1분씩 12회 달리기</td><td>근육에서 LC3-I(봉투에 붙기 전 형태) 대비 LC3-II의 비율은 연속 달리기 뒤에만 유의하게 달라졌다. 참가자는 10명이다.</td></tr>
+        <tr><td>Botella 2022<sup><a href="#ref-10" aria-label="출처 10">10</a></sup></td><td>운동량을 맞춘 세 가지 강도의 사이클</td><td>LC3-II는 강도와 관계없이 운동 직후 줄었다가 3.5시간 뒤 돌아왔다.</td></tr>
+        <tr><td>Botella 2025<sup><a href="#ref-13" aria-label="출처 13">13</a></sup></td><td>90분 중강도 사이클과, 30초 전력 스프린트 6회</td><td>LC3-II와 p62(버릴 것에 붙는 표시)는 두 집단 사이에 차이가 없었다. ULK1 신호는 스프린트 뒤에만 늘었다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>beclin-1 결과는 트윗과 정반대였다. 가장 비슷한 조건을 비교한 2025년 연구에서도 전반적인 자가포식 지표는 차이가 없었다. 게다가 이 실험들의 스프린트는 30초를 여섯 번 하거나 한 시간짜리 운동에 섞은 것이다. 8초를 한 번 뛰고 집에 간 사람의 자가포식을 잰 연구는 찾지 못했다.</p>
+
+  <p>트윗은 자가포식이 운동 시간에 의해 촉발되지 않는다고도 했다. 이것도 맞지 않는다. 운동이 자가포식을 일으킨다는 것을 보인 2012년 쥐 실험에서는 30분을 달리자 근육과 심장의 봉투가 늘었고 80분에 최고치에 이르렀다.<sup><a href="#ref-14" aria-label="출처 14">14</a></sup> Brandt 연구진은 사람 근육의 자가포식이 강도보다 총 운동량에 더 좌우될 수 있다고 보았다.<sup><a href="#ref-8" aria-label="출처 8">8</a></sup></p>
+
+  <h2 id="문턱은-85-90가-아니다" data-anchor="auto">문턱은 85-90%가 아니다<a class="h-anchor" href="#문턱은-85-90가-아니다" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+
+  <p>트윗은 최대 능력의 85-90%를 넘어야 AMPK가 자가포식을 켜고, 60-70%인 조깅은 거기에 못 미친다고 했다. 사람 근육에서 AMPK를 잰 실험을 최대산소섭취량(몸이 1분 동안 쓸 수 있는 산소의 최대치) 대비 강도로 놓고 보면 그 조깅 구간에서 이미 반응이 나온다.</p>
+
+  <figure class="chart">
+    <p class="legend">
+      <span><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="on" cx="7" cy="7" r="6"/></svg>AMPK 반응 증가</span>
+      <span><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="off" cx="7" cy="7" r="5"/></svg>증가하지 않았거나 보고되지 않음</span>
+    </p>
+    <svg role="img" aria-label="연구 다섯 편에서 AMPK 반응이 나온 운동 강도. 59, 60, 65, 70, 75, 79%에서 반응이 늘었고, 트윗이 말한 문턱 85-90%보다 모두 낮다">
+    <rect class="band" x="43.29%" y="22" width="13.43%" height="338"/><text x="50.00%" y="14" text-anchor="middle">트윗의 조깅</text>
+    <rect class="band" x="76.86%" y="22" width="6.71%" height="338"/><text x="80.21%" y="14" text-anchor="middle">트윗의 문턱</text>
+    <text class="name" x="0" y="44">Chen 2003, 20분씩</text><line class="line" x1="0" x2="100%" y1="68" y2="68"/>
+    <g><title>Chen 2003, 20분씩: 40%, AMPK 반응 증가하지 않았거나 보고되지 않음</title><circle class="off" cx="16.43%" cy="68" r="6"/><text x="16.43%" dx="10" y="63">40%</text></g>
+    <g><title>Chen 2003, 20분씩: 59%, AMPK 반응 증가</title><circle class="on" cx="41.94%" cy="68" r="7"/><text x="41.94%" dx="10" y="63">59%</text></g>
+    <g><title>Chen 2003, 20분씩: 79%, AMPK 반응 증가</title><circle class="on" cx="68.80%" cy="68" r="7"/><text x="68.80%" dx="10" y="63">79%</text></g>
+    <text class="name" x="0" y="98">Wojtaszewski 2000, 90분과 60분</text><line class="line" x1="0" x2="100%" y1="122" y2="122"/>
+    <g><title>Wojtaszewski 2000, 90분과 60분: 50%, AMPK 반응 증가하지 않았거나 보고되지 않음</title><circle class="off" cx="29.86%" cy="122" r="6"/><text x="29.86%" dx="10" y="117">50%</text></g>
+    <g><title>Wojtaszewski 2000, 90분과 60분: 75%, AMPK 반응 증가</title><circle class="on" cx="63.43%" cy="122" r="7"/><text x="63.43%" dx="10" y="117">75%</text></g>
+    <text class="name" x="0" y="152">Brandt 2018, 60분</text><line class="line" x1="0" x2="100%" y1="176" y2="176"/>
+    <g><title>Brandt 2018, 60분: 60%, AMPK 반응 증가</title><circle class="on" cx="43.29%" cy="176" r="7"/><text x="43.29%" dx="10" y="171">60%</text></g>
+    <text class="name" x="0" y="206">McConell 2020, 120분, 훈련하지 않은 사람</text><line class="line" x1="0" x2="100%" y1="230" y2="230"/>
+    <g><title>McConell 2020, 120분, 훈련하지 않은 사람: 65%, AMPK 반응 증가</title><circle class="on" cx="50.00%" cy="230" r="7"/><text x="50.00%" dx="10" y="225">65%</text></g>
+    <text class="name" x="0" y="260">McConell 2020, 120분, 지구력 훈련자</text><line class="line" x1="0" x2="100%" y1="284" y2="284"/>
+    <g><title>McConell 2020, 120분, 지구력 훈련자: 65%, AMPK 반응 증가하지 않았거나 보고되지 않음</title><circle class="off" cx="50.00%" cy="284" r="6"/><text x="50.00%" dx="10" y="279">65%</text></g>
+    <text class="name" x="0" y="314">Schwalm 2015, 120분, 훈련된 선수</text><line class="line" x1="0" x2="100%" y1="338" y2="338"/>
+    <g><title>Schwalm 2015, 120분, 훈련된 선수: 55%, AMPK 반응 증가하지 않았거나 보고되지 않음</title><circle class="off" cx="36.57%" cy="338" r="6"/><text x="36.57%" dx="10" y="333">55%</text></g>
+    <g><title>Schwalm 2015, 120분, 훈련된 선수: 70%, AMPK 반응 증가</title><circle class="on" cx="56.71%" cy="338" r="7"/><text x="56.71%" dx="10" y="333">70%</text></g>
+    <text x="16.43%" y="382" text-anchor="middle">40%</text>
+    <text x="43.29%" y="382" text-anchor="middle">60%</text>
+    <text x="70.14%" y="382" text-anchor="middle">80%</text>
+    <text x="100.00%" y="382" text-anchor="end">100%</text>
+    </svg>
+    <figcaption>가로축은 최대산소섭취량 대비 운동 강도(%). 회색 띠는 트윗이 말한 구간이다. 트윗의 '최대 운동 능력'을 최대산소섭취량으로 읽고 비교했다. 연구마다 AMPK를 잰 방법이 달라 반응의 크기는 비교할 수 없다. Chen 2003의 40%에서도 AMPK의 신호를 받는 효소인 ACC의 반응은 늘었다.<sup><a href="#ref-8" aria-label="출처 8">8</a>, <a href="#ref-15" aria-label="출처 15">15</a>, <a href="#ref-16" aria-label="출처 16">16</a>, <a href="#ref-17" aria-label="출처 17">17</a>, <a href="#ref-18" aria-label="출처 18">18</a></sup></figcaption>
+  </figure>
+
+  <p>지구력 선수가 아닌 사람은 60% 안팎에서도 AMPK가 반응했다. 반대로 지구력 훈련을 한 사람은 65% 강도로 자전거를 두 시간 타도 반응하지 않았다.<sup><a href="#ref-17" aria-label="출처 17">17</a></sup> 문턱은 훈련 상태와 운동 시간에 따라 달라진다.</p>
+
+  <p>강도가 중요하다는 근거로 꼽히는 2015년 연구도 스프린트 연구가 아니다. 훈련된 선수가 두 시간 동안 55%와 70%로 자전거를 탔을 때 70% 쪽에서 흐름이 늘었다는 신호가 나왔다.<sup><a href="#ref-18" aria-label="출처 18">18</a></sup> 트윗이 부족하다고 한 바로 그 강도다. 운동 시간이 같았으니 총 운동량은 70% 집단이 더 많았다. 그래서 운동량의 효과일 수 있다는 지적도 있다.<sup><a href="#ref-8" aria-label="출처 8">8</a></sup></p>
+
+  <h2 id="나머지-수치도-맞춰-봤다" data-anchor="auto">나머지 수치도 맞춰 봤다<a class="h-anchor" href="#나머지-수치도-맞춰-봤다" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+
+  <p>표에 나오는 ATP는 세포가 바로 꺼내 쓰는 에너지 물질이고, AMP는 ATP를 쓰고 나면 늘어나는 물질이다. 속근은 빠르고 강하게 힘을 내는 근섬유다.</p>
+
+  <div class="tbl-scroll">
+    <table>
+      <thead><tr><th>트윗의 주장</th><th>판정</th><th>확인한 내용</th></tr></thead>
+      <tbody>
+        <tr><td>8초 스프린트는 속근의 ATP를 35-40%, 45분 조깅은 10-15% 고갈시킨다</td><td class="v">일부만 근거 있음</td><td>25초 전력 사이클 뒤 속근의 ATP가 47-66% 줄었다.<sup><a href="#ref-19" aria-label="출처 19">19</a></sup> 8초 수치는 찾지 못했다. 75% 강도로 지칠 때까지(평균 77분) 타도 ATP는 비교적 높게 유지됐다.<sup><a href="#ref-20" aria-label="출처 20">20</a></sup></td></tr>
+        <tr><td>ATP가 30-40% 줄어야 AMPK가 켜진다</td><td class="v">맞지 않음</td><td>AMPK는 ATP가 바닥나기 전에 AMP와 ATP의 비율 변화에 반응한다. 59% 강도로 자전거를 20분만 타도 이 비율과 AMPK 활성이 올랐다.<sup><a href="#ref-15" aria-label="출처 15">15</a></sup></td></tr>
+        <tr><td>칼로리가 같아도 고강도 인터벌이 AMPK를 2-3배 더 활성화한다</td><td class="v">엇갈림</td><td>운동량을 맞춘 90% 인터벌과 70% 연속 달리기는 차이가 없었다.<sup><a href="#ref-21" aria-label="출처 21">21</a></sup> 같은 70% 강도를 1분씩 끊어 탔을 때 더 컸다는 연구는 있는데, 강도가 같았으니 끊어 탄 효과로 봐야 한다.<sup><a href="#ref-22" aria-label="출처 22">22</a></sup></td></tr>
+        <tr><td>효과가 스프린트는 4-6시간, 중강도는 1-2시간 간다</td><td class="v">근거 못 찾음</td><td>두 운동 뒤 자가포식의 지속 시간을 비교한 사람 연구를 찾지 못했다.</td></tr>
+        <tr><td>스프린트는 성장호르몬을 450-770% 늘린다</td><td class="v">비교 대상이 다름</td><td>450%는 30초 스프린트를 6초 스프린트와 비교한 논문의 수치로 보인다. 중강도 운동과 비교한 값이 아니다. 그 논문의 결론은 스프린트를 오래 할수록 반응이 크다는 것이어서, 8초면 된다는 주장과 어긋난다.<sup><a href="#ref-23" aria-label="출처 23">23</a></sup> 770%의 출처는 찾지 못했다.</td></tr>
+        <tr><td>성장호르몬은 mTOR를 억제해 자가포식을 돕는다</td><td class="v">반대 근거 있음</td><td>간암 세포 실험에서 성장호르몬은 mTOR를 활성화했다.<sup><a href="#ref-24" aria-label="출처 24">24</a></sup> 사람 몸에서도 그런지는 따로 확인해야 한다.</td></tr>
+        <tr><td>45분 운동과 8초 스프린트의 칼로리는 비슷하다</td><td class="v">틀림</td><td>논문에 나온 출력으로 계산하면 8초 스프린트는 약 7kJ(870W), 45분 중강도 사이클은 약 424kJ(157W)의 일을 한다. 약 60배 차이다. 몸의 효율이 비슷하다고 보면 칼로리 차이도 이 정도다.<sup><a href="#ref-8" aria-label="출처 8">8</a>, <a href="#ref-25" aria-label="출처 25">25</a></sup></td></tr>
+        <tr><td>스프린트 4-6분이면 유산소 90-120분과 같다</td><td class="v">근거 못 찾음</td><td>트윗이 권한 8-30초씩 4-6회를 다 더해도 32초에서 3분이다. 스스로 제시한 4-6분에도 못 미친다.</td></tr>
+        <tr><td>자가포식이 노화 세포를 제거한다</td><td class="v">개념 혼동</td><td>자가포식은 세포 안의 부품을 분해하는 일이지 늙은 세포를 통째로 없애는 일이 아니다. 자가포식이 세포의 노화를 늦출 수는 있다. 하지만 이미 노화한 세포는 살아남는 데 자가포식을 쓴다.<sup><a href="#ref-26" aria-label="출처 26">26</a></sup></td></tr>
+        <tr><td>편한 운동만 하면 운동하지 않는 사람과 같은 속도로 늙는다</td><td class="v">관찰 연구와 반대</td><td>약 41만 명을 추적한 연구에서 중강도로 하루 15분 정도 운동한 사람은 운동하지 않는 사람보다 사망 위험이 14% 낮고 기대수명이 3년 길었다.<sup><a href="#ref-27" aria-label="출처 27">27</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tilbot"><svg class="tilbot-mark" viewBox="0 0 100 100" role="img" aria-label="TIL봇"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg><p>범위까지 붙은 숫자는 누가 잰 것처럼 보인다. 트윗에는 잰 사람이 나오지 않는다.</p></div>
+
+  <h2 id="트윗에서-맞는-부분" data-anchor="auto">트윗에서 맞는 부분<a class="h-anchor" href="#트윗에서-맞는-부분" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+
+  <p>스프린트가 특별한 자극을 준다는 말에는 근거가 있다. 2025년 연구에서 30초 스프린트를 여섯 번 한 뒤에는 미토콘드리아의 약 16%에서 구조가 흐트러진 흔적이 보였고, 고장 난 미토콘드리아를 관리하는 신호도 늘었다. 90분 중강도 운동 뒤에는 이런 변화가 없었다.<sup><a href="#ref-13" aria-label="출처 13">13</a></sup> 고장 난 미토콘드리아를 골라 치우는 일이 스프린트 뒤에 더 활발할 가능성은 남아 있다. 연구진도 더 확인해야 한다고 적었다.</p>
+
+  <p>편한 유산소와 고강도 운동을 섞으라는 권고도 무리가 없다. 70-77세 1,567명을 5년 동안 추적한 임상시험에서 고강도 인터벌 집단의 사망률은 중강도 집단보다 낮은 경향이었다. 다만 통계적으로 확실한 차이는 아니었다.<sup><a href="#ref-28" aria-label="출처 28">28</a></sup></p>
+
+  <h2 id="그래서-운동은-어떻게-하나" data-anchor="auto">그래서 운동은 어떻게 하나<a class="h-anchor" href="#그래서-운동은-어떻게-하나" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+
+  <ul class="plain">
+    <li>편한 속도의 유산소를 하고 있다면 그대로 해도 된다. 하루 15분만 해도 사망 위험이 낮았다는 대규모 관찰 연구가 있다.</li>
+    <li>고강도 운동은 시간을 아끼고 다른 자극을 더하는 용도로 섞으면 된다. 자가포식을 켜기 위해 꼭 해야 한다고 볼 이유는 아직 없다.</li>
+    <li>심장 질환이 있거나 오래 쉬었다면 전력 질주부터 시작하지 말고 먼저 의사와 상의한다.</li>
+  </ul>
+
+  <h2 id="출처" data-anchor="auto">출처<a class="h-anchor" href="#출처" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+
+  <p>논문 8, 10, 11, 13, 22번의 수치는 공개된 본문에서, 나머지는 초록에서 확인했다. 14번의 30분·80분 수치는 본문을 열지 못해 검색 결과에 인용된 문장으로 확인했다.</p>
+
+  <ol class="refs">
+    <li id="ref-1"><a href="https://www.nobelprize.org/prizes/medicine/2016/press-release/">노벨위원회, 2016년 생리의학상 보도자료</a></li>
+    <li id="ref-2"><a href="https://doi.org/10.1038/nature04724">Hara 외, 2006, Nature. 신경세포에서 자가포식을 없앤 쥐</a></li>
+    <li id="ref-3"><a href="https://doi.org/10.1016/j.cmet.2009.10.008">Masiero 외, 2009, Cell Metabolism. 근육에서 자가포식을 없앤 쥐</a></li>
+    <li id="ref-4"><a href="https://doi.org/10.1038/nature03029">Kuma 외, 2004, Nature. 갓 태어난 쥐의 굶주림과 자가포식</a></li>
+    <li id="ref-5"><a href="https://doi.org/10.1038/ncomms3300">Pyo 외, 2013, Nature Communications. Atg5를 늘린 쥐의 수명</a></li>
+    <li id="ref-6"><a href="https://doi.org/10.1038/s41586-018-0162-7">Fernández 외, 2018, Nature. beclin 1 변이 쥐의 수명</a></li>
+    <li id="ref-7"><a href="https://doi.org/10.14336/ad.2026.1047">Dogsom 외, 2026, Aging and Disease. 노화한 근육의 자가포식 흐름 리뷰</a></li>
+    <li id="ref-8"><a href="https://doi.org/10.14814/phy2.13651">Brandt 외, 2018, Physiological Reports. 중강도 사이클과 스프린트를 섞은 사이클 비교</a></li>
+    <li id="ref-9"><a href="https://doi.org/10.1113/jp271405">Fritzen 외, 2016, Journal of Physiology. 한 다리 운동 뒤 사람 근육의 LC3</a></li>
+    <li id="ref-10"><a href="https://doi.org/10.3390/ijms23052619">Botella 외, 2022, International Journal of Molecular Sciences. 사람과 쥐의 운동 뒤 자가포식 지표와 흐름</a></li>
+    <li id="ref-11"><a href="https://doi.org/10.1080/27694127.2023.2190202">Chen 외, 2023, Autophagy Reports. 사람 연구 26편 메타분석</a></li>
+    <li id="ref-12"><a href="https://doi.org/10.1016/j.hnm.2020.200118">Escobar 외, 2021, Human Nutrition &amp; Metabolism. 고강도 인터벌과 연속 달리기 비교</a></li>
+    <li id="ref-13"><a href="https://doi.org/10.1038/s41467-025-66625-8">Botella 외, 2025, Nature Communications. 스프린트 인터벌과 중강도 지속 운동 비교</a></li>
+    <li id="ref-14"><a href="https://doi.org/10.1038/nature10758">He 외, 2012, Nature. 운동이 일으키는 쥐의 자가포식</a></li>
+    <li id="ref-15"><a href="https://doi.org/10.2337/diabetes.52.9.2205">Chen 외, 2003, Diabetes. 운동 강도와 AMPK</a></li>
+    <li id="ref-16"><a href="https://doi.org/10.1111/j.1469-7793.2000.t01-1-00221.x">Wojtaszewski 외, 2000, Journal of Physiology. 50%와 75% 강도의 AMPK</a></li>
+    <li id="ref-17"><a href="https://doi.org/10.1113/jp277619">McConell 외, 2020, Journal of Physiology. 훈련 여부와 AMPK</a></li>
+    <li id="ref-18"><a href="https://doi.org/10.1096/fj.14-267187">Schwalm 외, 2015, FASEB Journal. 운동 강도와 사람 근육의 자가포식</a></li>
+    <li id="ref-19"><a href="https://doi.org/10.1113/jphysiol.1996.sp021709">Sant'Ana Pereira 외, 1996, Journal of Physiology. 25초 전력 운동 뒤 근섬유별 ATP</a></li>
+    <li id="ref-20"><a href="https://doi.org/10.1152/ajpcell.1997.273.1.c172">Sahlin 외, 1997, American Journal of Physiology. 지칠 때까지 탄 뒤의 근섬유 ATP</a></li>
+    <li id="ref-21"><a href="https://doi.org/10.1152/japplphysiol.01040.2011">Bartlett 외, 2012, Journal of Applied Physiology. 운동량을 맞춘 인터벌과 연속 달리기</a></li>
+    <li id="ref-22"><a href="https://doi.org/10.14814/phy2.12462">Combes 외, 2015, Physiological Reports. 끊어 타기와 이어 타기의 AMPK</a></li>
+    <li id="ref-23"><a href="https://doi.org/10.1080/02640410252925152">Stokes 외, 2002, Journal of Sports Sciences. 6초와 30초 스프린트의 성장호르몬</a></li>
+    <li id="ref-24"><a href="https://doi.org/10.1152/ajpendo.00674.2006">Hayashi와 Proud, 2007, American Journal of Physiology. 성장호르몬과 mTOR</a></li>
+    <li id="ref-25"><a href="https://doi.org/10.1152/jappl.1993.75.2.712">Gaitanos 외, 1993, Journal of Applied Physiology. 6초 전력 스프린트의 출력과 대사</a></li>
+    <li id="ref-26"><a href="https://doi.org/10.1016/j.redox.2026.104079">Bahar 외, 2026, Redox Biology. 자가포식과 세포 노화 리뷰</a></li>
+    <li id="ref-27"><a href="https://doi.org/10.1016/s0140-6736(11)60749-6">Wen 외, 2011, Lancet. 운동량과 기대수명 코호트</a></li>
+    <li id="ref-28"><a href="https://doi.org/10.1136/bmj.m3485">Stensvold 외, 2020, BMJ. Generation 100 임상시험</a></li>
+  </ol>
+
+  <!-- PAGENAV:START -->
+<nav class="pagenav" aria-label="글 이동">
+  <a href="../ai-nonproliferation/"><span class="pn-label">이전</span>AI 선발국은 핵보유국을 닮아 가나: NPT의 1968년보다 맥마흔법의 1946년에 가깝다</a>
+  <p class="pn-topic"><a href="../../?topic=reading">읽을거리 글 더 보기 →</a></p>
+</nav>
+<!-- PAGENAV:END -->
+  <footer><p><a href="../../">← today i learned</a></p></footer>
+</main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "56f2ecb667db487b82dc24020c16d8a2"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
