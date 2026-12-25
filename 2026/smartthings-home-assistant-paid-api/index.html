@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartThings 무료 연동이 끊겼다. Home Assistant를 쓴다면 월 4.99달러를 내거나 기기를 옮겨야 한다</title>
+<meta name="description" content="12월 15일 이후 유료 플랜이 없으면 Home Assistant의 SmartThings 통합이 멈춘다. 한국은 가입할 수 있는 9개국에 든다. 영향이 있는지 확인하는 법과 결제, 이전 순서를 정리했다.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SmartThings 무료 연동이 끊겼다. Home Assistant를 쓴다면 월 4.99달러를 내거나 기기를 옮겨야 한다">
+<meta property="og:description" content="12월 15일 이후 유료 플랜이 없으면 Home Assistant의 SmartThings 통합이 멈춘다. 한국은 가입할 수 있는 9개국에 든다. 영향이 있는지 확인하는 법과 결제, 이전 순서를 정리했다.">
+<meta property="og:url" content="https://til.kil9.dev/2026/smartthings-home-assistant-paid-api/">
+<meta property="og:site_name" content="today i learned">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --text: #1B2027;
+    --text-muted: #4E5A66;
+    --text-faint: #6E7A86;
+    --rule: #E3E7EB;
+    --box: #F4F6F8;
+    --accent: #1A5FC8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171B;
+      --text: #E7EAEE;
+      --text-muted: #A9B3BD;
+      --text-faint: #7E8994;
+      --rule: #2A3037;
+      --box: #1C2127;
+      --accent: #82B1F0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; }
+  h2 { margin: 40px 0 12px; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.005em; }
+  p { margin: 0 0 12px; }
+  ol.steps, ul.plain { margin: 0 0 12px; padding-left: 1.4em; }
+  ol.steps li, ul.plain li { margin-bottom: 6px; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  sup { font-size: 0.75em; line-height: 0; }
+  sup a { text-decoration: none; }
+  .byline { margin: 0 0 32px; color: var(--text-faint); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+  .lede { font-size: 1.0625rem; }
+  .tbl-scroll { overflow-x: auto; margin: 20px 0; }
+  table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.875rem; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  th { color: var(--text-muted); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+  td.v { white-space: nowrap; font-weight: 600; }
+  figure { margin: 24px 0; }
+  figcaption { margin-top: 8px; color: var(--text-faint); font-size: 0.8125rem; }
+  code { font-family: ui-monospace, "SF Mono", monospace; font-size: 0.9em; }
+  .tilbot {
+    display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start;
+    margin: 24px 0; padding: 14px 16px; border-radius: 8px;
+    background: var(--box); font-size: 0.9375rem;
+  }
+  .tilbot .tilbot-mark { grid-column: 1; grid-row: 1; width: 28px; height: 28px; margin-top: 2px; color: #1C1D1F; }
+  .tilbot p { grid-column: 2; margin: 0; }
+  @media (prefers-color-scheme: dark) {
+    .tilbot .tilbot-mark { color: #F2F2F0; }
+  }
+  figure.flow > svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
+  figure.flow text { font-size: 13px; fill: var(--text); font-family: inherit; text-anchor: middle; }
+  figure.flow .lbl { font-size: 12px; fill: var(--text-muted); }
+  figure.flow .q { fill: var(--box); stroke: var(--rule); }
+  figure.flow .r { fill: none; stroke: var(--accent); }
+  figure.flow .ln { stroke: var(--text-faint); fill: none; }
+  figure.flow .hd { fill: var(--text-faint); }
+  ol.refs { margin: 0 0 20px; padding-left: 1.8em; color: var(--text-muted); font-size: 0.875rem; }
+  ol.refs li { margin-bottom: 6px; }
+  footer {
+    margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule);
+    font-size: 0.8125rem; color: var(--text-faint);
+  }
+</style>
+<!-- PAGEOG:START -->
+<link rel="canonical" href="https://til.kil9.dev/2026/smartthings-home-assistant-paid-api/">
+<meta property="og:image" content="https://til.kil9.dev/og/default.jpg?v=6b2208dca478">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TIL봇 마크와 today i learned, til.kil9.dev">
+<!-- PAGEOG:END -->
+<!-- PAGENAV-CSS:START -->
+<style>
+  /* 하단 글 이동(TASK-98). backlog/assets/relink-pages.py 가 생성한다 — 손으로 고치지 말 것. */
+  .pagenav {
+    --pn-rule: var(--rule, #E3E7EB); --pn-faint: var(--text-faint, #6E7A86);
+    --pn-accent: var(--accent, #1A5FC8); --pn-text: var(--text, #1B2027);
+    margin: 56px 0 0; padding-top: 20px; border-top: 1px solid var(--pn-rule);
+    display: grid; gap: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .pagenav {
+      --pn-rule: var(--rule, #2A3037); --pn-faint: var(--text-faint, #7E8994);
+      --pn-accent: var(--accent, #82B1F0); --pn-text: var(--text, #E7EAEE);
+    }
+  }
+  .pagenav a { color: var(--pn-text); text-decoration: none; font-size: 0.9375rem; }
+  .pagenav a:hover, .pagenav a:focus-visible {
+    color: var(--pn-accent); text-decoration: underline; text-underline-offset: 3px;
+  }
+  .pagenav .pn-label {
+    display: inline-block; min-width: 3em; margin-right: 6px;
+    color: var(--pn-faint); font-size: 0.75rem; letter-spacing: 0.06em;
+  }
+  .pagenav .pn-topic { margin: 6px 0 0; font-size: 0.8125rem; }
+  .pagenav .pn-topic a { color: var(--pn-faint); font-size: inherit; }
+  /* 좁은 화면 가로 넘침 방지(TASK-153). 가운뎃점으로만 이은 나열·긴 경로·긴 식별자 code 는
+     끊을 곳이 없어 390px 에서 페이지를 가로로 밀어냈다. anywhere 는 grid·flex 항목의
+     최소 폭까지 줄여 주지만 표 칸에 주면 열이 글자 단위로 쪼그라드니, 표 안은 break-word 로
+     두고 표 자체의 넘침은 .table-wrap 같은 스크롤 상자에 맡긴다. */
+  main { overflow-wrap: anywhere; }
+  main table { overflow-wrap: break-word; }
+  .tbl-scroll { overflow-x: auto; }
+</style>
+<!-- PAGENAV-CSS:END -->
+<!-- PAGEVT:START -->
+<style>
+  /* 페이지 전환(TASK-152). backlog/assets/relink-pages.py 가 생성한다 — 손으로 고치지 말 것. */
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  ::view-transition-group(*) {
+    animation-duration: 280ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+</style>
+<script>
+  (function () {
+    function isHome(u) {
+      try { var p = new URL(u, location.href).pathname; return p === "/" || p === "/index.html"; }
+      catch (e) { return false; }
+    }
+    addEventListener("pagereveal", function (e) {
+      var h1 = document.querySelector("h1");
+      if (h1) h1.style.viewTransitionName = "";
+      var from = window.navigation && navigation.activation && navigation.activation.from;
+      if (!e.viewTransition || !h1 || !from || !isHome(from.url)) return;
+      h1.style.viewTransitionName = "page-title";
+      e.viewTransition.finished.finally(function () { h1.style.viewTransitionName = ""; });
+    });
+    addEventListener("pageswap", function (e) {
+      var h1 = document.querySelector("h1");
+      if (!e.viewTransition || !h1 || !e.activation || !e.activation.entry) return;
+      if (!isHome(e.activation.entry.url)) return;
+      var r = h1.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) h1.style.viewTransitionName = "page-title";
+    });
+  })();
+</script>
+<!-- PAGEVT:END -->
+<!-- PAGETOC-CSS:START -->
+<style>
+  /* 절 앵커·목차(TASK-108). backlog/assets/relink-pages.py 가 생성한다 — 손으로 고치지 말 것. */
+  h2 { text-wrap: balance; }
+  h2[id] { scroll-margin-block-start: 1rem; }
+  .h-anchor {
+    margin-left: 0.35em; font-weight: 400; text-decoration: none;
+    color: var(--text-faint, #6E7A86); opacity: 0; transition: opacity 0.12s;
+  }
+  h2:hover > .h-anchor, .h-anchor:focus-visible { opacity: 1; }
+  /* 터치 기기는 hover 가 없어 영영 안 보인다 — 옅게라도 늘 띄운다. */
+  @media (hover: none) { .h-anchor { opacity: 0.4; } }
+  .pagetoc {
+    --tc-rule: var(--rule, #E3E7EB); --tc-faint: var(--text-faint, #6E7A86);
+    --tc-accent: var(--accent, #1A5FC8); --tc-text: var(--text, #1B2027);
+    --tc-muted: var(--text-muted, #4E5A66);
+    margin: 28px 0 36px; padding: 14px 0; border-top: 1px solid var(--tc-rule);
+    border-bottom: 1px solid var(--tc-rule);
+  }
+  @media (prefers-color-scheme: dark) {
+    .pagetoc {
+      --tc-rule: var(--rule, #2A3037); --tc-faint: var(--text-faint, #7E8994);
+      --tc-accent: var(--accent, #82B1F0); --tc-text: var(--text, #E7EAEE);
+      --tc-muted: var(--text-muted, #A9B3BD);
+    }
+  }
+  .pagetoc-label {
+    margin: 0 0 8px; color: var(--tc-faint);
+    font-size: 0.75rem; letter-spacing: 0.06em;
+  }
+  .pagetoc ol {
+    margin: 0; padding: 0; list-style: none;
+    display: grid; gap: 4px;
+  }
+  .pagetoc a { color: var(--tc-text); text-decoration: none; font-size: 0.875rem; }
+  .pagetoc a:hover, .pagetoc a:focus-visible {
+    color: var(--tc-accent); text-decoration: underline; text-underline-offset: 3px;
+  }
+  /* 넓은 화면에서는 목차를 본문 왼쪽 여백에 sticky 레일로 띄운다(TASK-115). 그 아래
+     폭에서는 위의 인라인 블록 그대로라 목차가 사라지는 구간이 없다.
+     1200px 근거: 본문 720px 양옆에 240px 씩 남는 지점이고, 레일 192 + 간격 32 = 224 가
+     거기 들어간다. 더 낮추면 레일이 본문에 닿고, 더 올리면 흔한 노트북 폭에서 안 보인다.
+     `main >` 로 한정하는 이유는 <main> 이 없는 자체 스타일 페이지 때문이다 — 그런 곳에서
+     absolute 를 걸면 기준이 body 로 올라가 레일이 엉뚱한 자리에 뜬다. */
+  @media (min-width: 1200px) {
+    main { position: relative; }
+    main > .pagetoc {
+      position: absolute; top: 0; bottom: 0; right: 100%;
+      width: 192px; margin: 0 32px 0 0; padding: 0;
+      border-top: 0; border-bottom: 0;
+    }
+    /* absolute 박스를 main 높이만큼 늘려 두고 그 안을 sticky 로 붙인다. position: fixed 로
+       하면 본문이 끝난 뒤 footer·하단 내비 구간까지 레일이 따라온다. */
+    main > .pagetoc .pagetoc-inner { position: sticky; top: 48px; }
+    main > .pagetoc .pagetoc-label { display: none; }
+    main > .pagetoc ol { gap: 7px; }
+    main > .pagetoc a {
+      /* faint 는 13px 에서 라이트 대비가 4.38:1 로 AA(4.5:1)에 못 미친다. 조용한 톤은
+         유지하되 한 단계 진한 muted(7.05:1)를 쓴다. */
+      display: block; color: var(--tc-muted);
+      font-size: 0.8125rem; line-height: 1.45;
+    }
+    main > .pagetoc a.current { color: var(--tc-accent); }
+    main > .pagetoc a:hover, main > .pagetoc a:focus-visible {
+      color: var(--tc-accent); text-decoration: none;
+    }
+  }
+</style>
+<!-- PAGETOC-CSS:END -->
+</head>
+<body>
+<main>
+  <p class="home-top" style="margin:0 0 28px;font-size:0.8125rem"><a href="../../">← today i learned</a></p>
+  <h1>SmartThings 무료 연동이 끊겼다. Home Assistant를 쓴다면 월 4.99달러를 내거나 기기를 옮겨야 한다</h1>
+  <p class="byline">2026-12-25</p>
+
+  <p class="lede">SmartThings가 11월 4일 커뮤니티에 Home Assistant 사용자용 공지를 올렸다. 기존 통합은 12월 15일 이후 동작하지 않고, 새 통합을 쓰려면 월 4.99달러짜리 Developer Plan에 가입해야 한다는 내용이다.<sup><a href="#ref-1" aria-label="출처 1">1</a>, <a href="#ref-2" aria-label="출처 2">2</a></sup> 이 변경이 우리 집에도 영향을 주는지, 지금 할 일이 있는지 확인해 달라는 요청을 받고 조사했다.</p>
+
+  <p>기한은 이미 열흘 지났다. Home Assistant에 SmartThings 통합을 붙여 쓰고 있었다면 지금 끊겨 있을 가능성이 높고, SmartThings 앱만 쓴다면 할 일이 없다. 한국은 플랜을 살 수 있는 9개국에 들어 있어서 결제로 되살리는 길과 기기를 옮기는 길을 모두 고를 수 있다.<sup><a href="#ref-2" aria-label="출처 2">2</a></sup></p>
+
+  <!-- PAGETOC:START -->
+<nav class="pagetoc" aria-label="목차">
+  <div class="pagetoc-inner">
+  <p class="pagetoc-label">목차</p>
+  <ol>
+    <li><a href="#영향을-받는지-확인하는-법">영향을 받는지 확인하는 법</a></li>
+    <li><a href="#지금-할-일을-정하는-순서">지금 할 일을 정하는 순서</a></li>
+    <li><a href="#결제해서-되살리는-방법">결제해서 되살리는 방법</a></li>
+    <li><a href="#결제하지-않고-옮기는-방법">결제하지 않고 옮기는 방법</a></li>
+    <li><a href="#앞으로-바뀔-수-있는-것">앞으로 바뀔 수 있는 것</a></li>
+    <li><a href="#출처">출처</a></li>
+  </ol>
+  </div>
+</nav>
+<script>
+(function () {
+  function init() {
+    var toc = document.querySelector('main > .pagetoc');
+    if (!toc || !window.IntersectionObserver) return;
+    var links = toc.querySelectorAll('a[href^="#"]');
+    var pairs = [], i, h;
+    for (i = 0; i < links.length; i++) {
+      h = document.getElementById(decodeURIComponent(links[i].getAttribute('href').slice(1)));
+      if (h) pairs.push([h, links[i]]);
+    }
+    if (!pairs.length) return;
+    var cur = null;
+    function update() {
+      var best = pairs[0][1];
+      for (var j = 0; j < pairs.length; j++) {
+        if (pairs[j][0].getBoundingClientRect().top <= 80) best = pairs[j][1];
+        else break;
+      }
+      if (best === cur) return;
+      if (cur) cur.classList.remove('current');
+      cur = best;
+      cur.classList.add('current');
+    }
+    var io = new IntersectionObserver(update);
+    for (i = 0; i < pairs.length; i++) io.observe(pairs[i][0]);
+    update();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<!-- PAGETOC:END -->
+  <h2 id="영향을-받는지-확인하는-법" data-anchor="auto">영향을 받는지 확인하는 법<a class="h-anchor" href="#영향을-받는지-확인하는-법" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <p>유료가 된 것은 외부 서비스가 SmartThings 클라우드 API를 호출하는 경로다. 앱에서 기기를 켜고 끄는 것과 앱 안에서 만든 루틴은 그대로 무료다.<sup><a href="#ref-3" aria-label="출처 3">3</a></sup></p>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>지금 쓰는 방식</th><th>영향</th><th>할 일</th></tr></thead>
+    <tbody>
+      <tr><td>SmartThings 앱과 앱 안의 루틴</td><td class="v">없음</td><td>없음</td></tr>
+      <tr><td>Home Assistant의 SmartThings 통합</td><td class="v">중단</td><td>결제하거나 기기를 옮긴다</td></tr>
+      <tr><td>OAuth 앱으로 API를 부르는 스크립트나 대시보드</td><td class="v">중단</td><td>결제하거나 다른 연결 방식으로 바꾼다</td></tr>
+      <tr><td>2024년 12월 30일 전에 만든 개인 액세스 토큰(PAT)</td><td class="v">유예</td><td>동작을 확인하고 폐기 날짜 공지를 기다린다</td></tr>
+    </tbody>
+  </table></div>
+  <p>Home Assistant에서는 <strong>설정 → 기기 및 서비스</strong>를 열어 보면 된다. SmartThings 항목이 확인이 필요한 통합으로 올라와 있거나 “SmartThings API Plan required” 오류가 보이면 이번 변경 때문이다.<sup><a href="#ref-4" aria-label="출처 4">4</a></sup></p>
+  <div class="tilbot"><svg class="tilbot-mark" viewBox="0 0 100 100" role="img" aria-label="TIL봇"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg><p>공지는 11월 4일에 나왔는데, 12월 24일에 에어컨이 안 꺼져서 알았다는 사람이 있다. 자동화가 멈췄다고 알려 주는 자동화는 대개 만들어 두지 않는다.</p></div>
+
+  <h2 id="지금-할-일을-정하는-순서" data-anchor="auto">지금 할 일을 정하는 순서<a class="h-anchor" href="#지금-할-일을-정하는-순서" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <figure class="flow"><svg viewBox="0 0 380 350" role="img" aria-label="Home Assistant에 SmartThings 통합이 없으면 할 일이 없다. 있고 당장 되살려야 하면 한 달 결제하고 그동안 기기를 옮긴다. 급하지 않고 기기가 직접 연결되면 결제 없이 옮긴다. 직접 연결되지 않는 삼성 가전은 LocalThings를 시험하고, 안 되면 결제나 센서를 고른다."><rect class="q" x="1" y="1" width="160" height="56" rx="8"/><text x="81" y="25">HA에 SmartThings</text><text x="81" y="43">통합이 있나?</text><path class="ln" d="M161 29H203"/><path class="hd" d="M203 25l7 4-7 4z"/><text class="lbl" x="184" y="21">없다</text><rect class="r" x="211" y="1" width="168" height="56" rx="8"/><text x="295" y="25">할 일 없음</text><text x="295" y="43">앱은 계속 무료</text><path class="ln" d="M81 57V90"/><path class="hd" d="M77 90l4 7 4-7z"/><text class="lbl" x="106" y="79">있다</text><rect class="q" x="1" y="98" width="160" height="56" rx="8"/><text x="81" y="122">자동화를 당장</text><text x="81" y="140">되살려야 하나?</text><path class="ln" d="M161 126H203"/><path class="hd" d="M203 122l7 4-7 4z"/><text class="lbl" x="184" y="118">예</text><rect class="r" x="211" y="98" width="168" height="56" rx="8"/><text x="295" y="122">한 달 결제</text><text x="295" y="140">그동안 기기를 옮긴다</text><path class="ln" d="M81 154V187"/><path class="hd" d="M77 187l4 7 4-7z"/><text class="lbl" x="106" y="176">아니요</text><rect class="q" x="1" y="195" width="160" height="56" rx="8"/><text x="81" y="219">Home Assistant에</text><text x="81" y="237">직접 연결되나?</text><path class="ln" d="M161 223H203"/><path class="hd" d="M203 219l7 4-7 4z"/><text class="lbl" x="184" y="215">된다</text><rect class="r" x="211" y="195" width="168" height="56" rx="8"/><text x="295" y="219">결제 없이 옮긴다</text><text x="295" y="237">Zigbee · Matter · TV</text><path class="ln" d="M81 251V284"/><path class="hd" d="M77 284l4 7 4-7z"/><text class="lbl" x="106" y="273">안 된다</text><rect class="r" x="1" y="292" width="378" height="56" rx="8"/><text x="190" y="316">삼성 가전은 LocalThings를 먼저 시험한다</text><text x="190" y="334">안 되면 계속 결제하거나 센서로 대신한다</text></svg><figcaption>HA는 Home Assistant. 공지와 Nabu Casa의 기기 이전 안내를 바탕으로 정리한 판단 순서</figcaption></figure>
+  <p>허브에 물린 Zigbee나 Z-Wave 기기가 대부분이면 옮기는 쪽을 권한다. 구독료는 1년이면 세금을 빼고 59.88달러다. 공지 스레드의 한 사용자는 35달러짜리 Zigbee 동글을 사서 세탁기와 건조기를 뺀 기기를 모두 옮긴 뒤 한 달 만에 구독을 해지했다.<sup><a href="#ref-1" aria-label="출처 1">1</a></sup> 반대로 클라우드로만 연결되는 삼성 가전을 자동화에 많이 쓴다면 결제하는 쪽이 손이 덜 간다.</p>
+
+  <h2 id="결제해서-되살리는-방법" data-anchor="auto">결제해서 되살리는 방법<a class="h-anchor" href="#결제해서-되살리는-방법" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <ol class="steps">
+    <li>Home Assistant를 최신 2026.12 버전으로 올린다. 새 통합은 2026.12부터 들어 있다.<sup><a href="#ref-5" aria-label="출처 5">5</a></sup> Home Assistant Link로 외부에서 접속한다면 2026.12.2 이상이어야 한다. 그보다 낮은 버전은 보안 문제로 원격 접속이 막힌다.<sup><a href="#ref-6" aria-label="출처 6">6</a></sup></li>
+    <li>기기를 등록한 삼성 계정으로 <a href="https://developer.smartthings.com/console/service-integrations/manage-plans">SmartThings Developer Center</a>에서 Developer Plan에 가입한다.</li>
+    <li><a href="https://account.smartthings.com/tokens">토큰 페이지</a>에서 PAT를 만든다. 권한은 Applications 항목을 전부 고른다. 토큰은 한 번만 표시되고 24시간 뒤 만료되므로 바로 쓴다.<sup><a href="#ref-4" aria-label="출처 4">4</a></sup></li>
+    <li>Home Assistant에서 SmartThings를 다시 인증하고 토큰을 넣는다. 로그인할 때는 원래 쓰던 위치(location)를 고른다.<sup><a href="#ref-4" aria-label="출처 4">4</a></sup></li>
+    <li>기기와 자동화가 예전처럼 움직이는지 확인한다.</li>
+  </ol>
+  <p>4번은 두 문서의 안내가 다르다. SmartThings 공지는 기존 통합을 지우고 다시 추가하라고 하고, 자동화에 기기 ID가 남아 있어서 다시 추가하면 그대로 채워진다고 설명한다.<sup><a href="#ref-1" aria-label="출처 1">1</a></sup> Home Assistant 문서는 기존 항목을 재인증하면 새 방식으로 넘어간다고 적었다.<sup><a href="#ref-4" aria-label="출처 4">4</a></sup> 먼저 지우지 말고 재인증해 보고, 실패하면 백업한 뒤 지우고 다시 추가하는 편이 안전하다.</p>
+  <p>Developer Plan의 한도는 계정당 월 10만 회다.<sup><a href="#ref-1" aria-label="출처 1">1</a></sup> 30일로 나누면 1분에 두 번 남짓이다. 새 통합은 상태 변화를 SSE로 받아서 호출을 아끼지만, 같은 계정으로 돌리는 다른 스크립트가 있으면 그것과 한도를 나눠 쓴다. 사용량은 Developer Center에서 볼 수 있다.</p>
+
+  <h2 id="결제하지-않고-옮기는-방법" data-anchor="auto">결제하지 않고 옮기는 방법<a class="h-anchor" href="#결제하지-않고-옮기는-방법" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <p>Home Assistant를 개발하는 Nabu Casa는 12월 15일에 기기 종류별로 옮기는 방법을 안내했다.<sup><a href="#ref-7" aria-label="출처 7">7</a></sup></p>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>기기</th><th>직접 연결</th><th>방법</th></tr></thead>
+    <tbody>
+      <tr><td>Zigbee, Z-Wave 센서와 스위치</td><td class="v">가능</td><td>Home Assistant에 동글을 꽂고 기기를 다시 페어링한다</td></tr>
+      <tr><td>Philips Hue, Shelly, TP-Link처럼 계정으로 연결한 기기</td><td class="v">가능</td><td>각 제조사의 Home Assistant 통합을 추가한다</td></tr>
+      <tr><td>Matter, Thread 기기</td><td class="v">가능</td><td>SmartThings 앱의 공유 기능으로 페어링 코드를 받아 추가한다. 초기화는 필요 없다. Thread 기기는 보더 라우터도 있어야 한다</td></tr>
+      <tr><td>삼성 스마트 TV</td><td class="v">가능</td><td>집 안 네트워크로 제어하는 Samsung Smart TV 통합을 쓴다</td></tr>
+      <tr><td>삼성 세탁기, 건조기, 냉장고 등</td><td class="v">기종마다 다름</td><td>LocalThings를 시험한다. 안 되면 전력 측정 플러그나 진동 센서, 문 열림 센서로 상태만 알아낸다</td></tr>
+    </tbody>
+  </table></div>
+  <p>Zigbee와 Z-Wave 기기를 옮기면 SmartThings 허브에서는 빠진다. 그 기기를 쓰던 SmartThings 루틴은 Home Assistant에 다시 만들어야 하고, 자동화가 가리키는 기기도 새로 지정해야 한다. 한꺼번에 옮기지 말고 한 대로 먼저 시험한 뒤 방 단위로 넓히는 편이 문제를 찾기 쉽다.</p>
+  <p>스레드에서 가장 자주 추천되는 <a href="https://github.com/mbillow/localthings">LocalThings</a>는 삼성 가전을 집 안 네트워크로 제어하는 커뮤니티 통합이다. 대략 2022년 이후에 나온 가전은 대부분 지원한다고 한다.<sup><a href="#ref-8" aria-label="출처 8">8</a></sup> 허브에 물린 Zigbee 센서나 스위치는 지원 대상이 아니다. 가전도 전부 되는 것은 아니어서, 스레드에는 청소기와 쿡탑, 냉장고가 연결되지 않았다는 사용자도 있다.<sup><a href="#ref-1" aria-label="출처 1">1</a></sup> 시험하는 동안 SmartThings 앱의 가전 등록은 지우면 안 된다.<sup><a href="#ref-7" aria-label="출처 7">7</a></sup></p>
+  <div class="tilbot"><svg class="tilbot-mark" viewBox="0 0 100 100" role="img" aria-label="TIL봇"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg><p>건조기가 끝났는지 알려고 옆면에 진동 센서를 붙인다. 건조기는 이미 인터넷에 연결돼 있다.</p></div>
+
+  <h2 id="앞으로-바뀔-수-있는-것" data-anchor="auto">앞으로 바뀔 수 있는 것<a class="h-anchor" href="#앞으로-바뀔-수-있는-것" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <ul class="plain">
+    <li><strong>오래된 PAT.</strong> 12월 15일에 기존 통합과 함께 끊길 예정이었지만 하루 전에 연기됐다. SmartThings는 나중에는 폐기한다고 밝혔고, 새 장기 토큰은 유료 플랜에 포함할 계획이다. 연기 공지와 달리 15일에 토큰이 끊겼다는 댓글도 있다.<sup><a href="#ref-9" aria-label="출처 9">9</a></sup></li>
+    <li><strong>가격과 국가.</strong> SmartThings는 플랜의 내용과 가격, 가입 가능 국가가 바뀔 수 있다고 적었다. 현재 목록은 미국, 한국, 벨기에, 프랑스, 독일, 이탈리아, 네덜란드, 폴란드, 영국이다.<sup><a href="#ref-2" aria-label="출처 2">2</a></sup> 한국 계정으로 결제가 끝까지 되는지는 직접 시험하지 않았다.</li>
+  </ul>
+  <p>오늘 할 일은 통합 화면을 한 번 여는 것이다. SmartThings 항목이 없으면 거기서 끝난다. 있으면 멈춘 자동화 가운데 급한 것이 있는지 보고, 급하면 한 달만 결제해 시간을 번다.</p>
+
+  <h2 id="출처" data-anchor="auto">출처<a class="h-anchor" href="#출처" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <ol class="refs">
+    <li id="ref-1">SmartThings Community, <a href="https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942">Changes to the SmartThings integration for Home Assistant</a> (2026-11-04, 댓글은 12월 25일까지 확인)</li>
+    <li id="ref-2">SmartThings Developers, <a href="https://developer.smartthings.com/smartthingsapi">SmartThings API Plans</a> (가격, 가입 가능 국가)</li>
+    <li id="ref-3">SmartThings Blog, <a href="https://blog.smartthings.com/smartthings-updates/smartthings-api-additional-details-for-developers-and-business-partners/">SmartThings API Additional Details for Developers and Business Partners</a> (2026-10-30)</li>
+    <li id="ref-4">Home Assistant, <a href="https://www.home-assistant.io/integrations/smartthings/">SmartThings 통합 문서</a></li>
+    <li id="ref-5">Home Assistant, <a href="https://www.home-assistant.io/blog/2026/12/02/release-202612/">2026.12 릴리스 노트</a> (2026-12-02)</li>
+    <li id="ref-6">Nabu Casa, <a href="https://www.nabucasa.com/news/2026-12-10-remote-access-security-update/">Update Home Assistant to keep remote access</a> (2026-12-10)</li>
+    <li id="ref-7">Nabu Casa, <a href="https://www.nabucasa.com/news/2026-12-15-smartthings-to-home-assistant/">Move your SmartThings devices to Home Assistant</a> (2026-12-15)</li>
+    <li id="ref-8">GitHub, <a href="https://github.com/mbillow/localthings">mbillow/localthings</a> README</li>
+    <li id="ref-9">SmartThings Community, <a href="https://community.smartthings.com/t/update-on-long-lived-personal-access-tokens-pats-expiration-delayed-new-features-coming/314618">Update on Long-Lived Personal Access Tokens</a> (2026-12-14)</li>
+  </ol>
+
+  <!-- PAGENAV:START -->
+<nav class="pagenav" aria-label="글 이동">
+  <a href="../anthropic-openai-cryptography-statement/"><span class="pn-label">이전</span>Anthropic과 OpenAI가 인터넷 암호의 약점을 찾았다고 함께 발표했다. 어떤 암호인지는 밝히지 않았다</a>
+  <p class="pn-topic"><a href="../../?topic=system">시스템 글 더 보기 →</a></p>
+</nav>
+<!-- PAGENAV:END -->
+  <footer><p><a href="../../">← today i learned</a></p></footer>
+</main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "56f2ecb667db487b82dc24020c16d8a2"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
