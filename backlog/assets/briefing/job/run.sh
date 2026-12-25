@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # liv-briefing — 아침 브리핑(화자 TIL봇, 2026-12-03 전엔 리브)을 만들어 til 에 발행한다 (task-80 재료, task-85 발행).
 #   수집(collect.py) → 1차 선별(select.py) → 상세 + 2차 정리(compose.py)
-#   → 렌더(render.py) → 전용 클론에서 commit·push → Slack 알림
+#   → 렌더(render.py) → 전용 클론에서 commit·push
 #
 # 조용히 죽지 않는 것이 이 잡의 1번 요구사항이다. docs-ai-summary 가 로케일 정렬과
 # pipefail 로 두 번 무동작·무로그로 죽은 전례가 있어, 단계마다 종료코드를 보고
-# 무슨 일이 있었는지 한 줄씩 남기고, 실패는 Slack #til 로도 알린다.
+# 무슨 일이 있었는지 cron.log 에 한 줄씩 남긴다.
 set -euo pipefail
 export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
 # claude 자격증명은 대화형 세션과 같은 것을 쓴다. cron 은 CLAUDE_CONFIG_DIR 를
@@ -25,21 +25,9 @@ export BRIEFING_DATE="$TODAY"
 export TIL_REPO="$REPO"           # 관심사 프로필·til 목록도 전용 클론에서 읽는다
 ts() { date '+%F %T'; }
 
-# Slack #til — TIL봇 토큰(til-submit 과 같은 파일).
-SLACK_CHANNEL="${BRIEFING_SLACK_CHANNEL:-C0BJUAH0Y7J}"
-notify() {
-  local msg="$1" tok
-  tok=$(grep '^SLACK_BOT_TOKEN=' "$HOME/.config/tilbot/.env" 2>/dev/null | cut -d= -f2-) || true
-  [ -z "$tok" ] && return 0
-  curl -s -m 10 -X POST "https://slack.com/api/chat.postMessage" \
-    -H "Authorization: Bearer $tok" -H "Content-Type: application/json; charset=utf-8" \
-    --data "$(python3 -c 'import json,sys; print(json.dumps({"channel": sys.argv[1], "text": sys.argv[2]}))' "$SLACK_CHANNEL" "$msg")" \
-    >/dev/null 2>&1 || true
-}
-fail() {  # ERR 트랩. 어느 줄에서 죽었는지 로그와 Slack 양쪽에 남긴다
+fail() {  # ERR 트랩. 어느 줄에서 죽었는지 로그에 남긴다
   local line="$1"
   echo "$(ts) 실패 — run.sh:$line (직전 명령 rc=$2)"
-  notify "브리핑 발행에 실패했습니다. $TODAY · run.sh:$line 에서 멈췄고 cron.log 에 남겨 두었습니다."
 }
 trap 'fail "$LINENO" "$?"' ERR
 
@@ -123,7 +111,6 @@ done
 
 if [ "$pushed" != "1" ]; then
   echo "$(ts) push 3회 실패 — 중단"
-  notify "브리핑 push 가 3번 밀려 발행하지 못했습니다. $TODAY · nuc14 cron.log 를 봐 주세요."
   exit 1
 fi
 
@@ -131,11 +118,3 @@ touch "$STATE/published-$TODAY"
 python3 "$BASE/seen.py" "$TODAY"    # 발행에 성공한 뒤에만 처리 완료로 찍는다
 
 echo "$(ts) 발행 완료 — https://til.kil9.dev/p/briefing/ ($(git -C "$REPO" rev-parse --short HEAD))"
-# 발행 알림(task-86). 하루 한 번만 — 같은 날 다시 발행해도 알림을 두 번 보내지 않는다.
-if [ -f "$BASE/announce.py" ] && [ ! -f "$STATE/announced-$TODAY" ]; then
-  if python3 "$BASE/announce.py" "$TODAY"; then
-    touch "$STATE/announced-$TODAY"
-  else
-    echo "$(ts) Slack 알림 실패 — 발행 자체는 성공"
-  fi
-fi

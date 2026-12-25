@@ -56,7 +56,7 @@
 매 시도 `origin/main` 으로 reset 하므로 템플릿만 먼저 배포되는 경로가 있다. 조각을 템플릿에서
 조립하면 그 상태에서 리터럴 `{{PERCENTILE}}` 이 라이브 페이지에 그대로 노출된다.
 `render.py` 의 `assert_filled()` 가 미치환 토큰을 발견하면 발행을 실패시키므로(run.sh 의 ERR
-트랩이 Slack 으로 알린다) 조용히 깨지지는 않는다. **템플릿 토큰을 고칠 때는 잡 코드와 같은
+트랩이 cron.log 에 남긴다) 조용히 깨지지는 않는다. **템플릿 토큰을 고칠 때는 잡 코드와 같은
 때에 배포한다.**
 
 ```html
@@ -282,4 +282,4 @@
 
 ## 발행 잡 코드 (`job/`)
 
-이 템플릿을 채우는 잡(run.sh·collect/select/compose/render/announce.py·thread-watch.py·recap.sh)은 `job/` 에 있다. nuc14 의 `~/jobs/liv-briefing` 이 이 디렉터리의 심링크이고 crontab 이 그 경로로 08:40·09:00·5분마다·일요일 09:20 에 돈다. 런타임 산출물(`state/`·`out/`·전용 클론 `repo/`·`repo-recap/`·`cron.log`)은 `job/.gitignore` 로 제외된다 — 이 저장소는 public 이고 루트가 Pages 로 서빙되므로 비밀은 코드에 두지 않고 `~/.config/tilbot/.env` 에서 읽는다.
+이 템플릿을 채우는 잡(run.sh·collect/select/compose/render·recap.sh)은 `job/` 에 있다. nuc14 의 `~/jobs/liv-briefing` 이 이 디렉터리의 심링크이고 crontab 이 그 경로로 08:40·09:00·일요일 09:20 에 돈다. 런타임 산출물(`state/`·`out/`·전용 클론 `repo/`·`repo-recap/`·`cron.log`)은 `job/.gitignore` 로 제외된다 — 이 저장소는 public 이고 루트가 Pages 로 서빙되므로 비밀은 코드에 두지 않는다. 발행 알림은 보내지 않는다.

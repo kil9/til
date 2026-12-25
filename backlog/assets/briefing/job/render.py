@@ -66,7 +66,7 @@ def assert_filled(page, where):
     템플릿은 repo 에 있고 잡 코드는 머신 로컬이라 둘의 버전이 어긋난 상태가 실제로 존재할
     수 있다 — 전용 클론이 매 시도 origin/main 으로 reset 하므로 템플릿만 먼저 배포되는
     경로가 있다. fill() 은 모르는 토큰을 조용히 남기므로 그때 라이브 페이지에 리터럴
-    {{TOKEN}} 이 그대로 노출된다. 발행이 실패하고 Slack 으로 알림이 가는 편이 낫다.
+    {{TOKEN}} 이 그대로 노출된다. 발행이 실패하는 편이 낫다.
     """
     left = sorted(set(LEFTOVER_RE.findall(page)))
     if left:

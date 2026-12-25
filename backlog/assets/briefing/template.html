@@ -332,7 +332,7 @@ document.querySelectorAll('button.go').forEach(function (b) {
     inboxCreate(title, body, 'pending').then(function (r) {
       if (r.ok) {
         b.textContent = 'TIL봇이 작업 중';
-        s.textContent = '접수했습니다 (#' + r.number + '). 완성되면 til 에 올리고 Slack 으로 알려 드리겠습니다.';
+        s.textContent = '접수했습니다 (#' + r.number + '). 완성되면 til 에 올려 두겠습니다.';
         return;
       }
       // 토큰이 없거나 거부당한 브라우저 — 이슈 작성 화면을 미리 채워 여는 쪽으로 넘긴다.

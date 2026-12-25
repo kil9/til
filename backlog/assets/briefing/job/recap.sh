@@ -55,4 +55,3 @@ done
 [ "$pushed" = "1" ] || { echo "$(ts) push 3회 실패"; exit 1; }
 touch "$BASE/state/recap-published-$TODAY"
 echo "$(ts) 리캡 발행 완료 — https://til.kil9.dev/p/briefing/recap/$TODAY/"
-python3 "$BASE/recap.py" "$REPO" "$TODAY" --announce || echo "$(ts) Slack 알림 실패 — 발행 자체는 성공"

@@ -12,8 +12,7 @@
   이야기     2편 이상. 여기만 모델이 쓰고, 주장의 근거는 그 주 데일리 회차의 항목
              앵커로 링크한다. 링크는 대조표로 검증해 지어낸 것을 떼어 낸다.
 
-잘 나오면 til 정식 페이지로 승격할 만하다. 다만 자동으로 갤러리에 올리지는 않는다.
-모델이 승격 여부를 판단해 근거와 함께 Slack 으로 제안하고, 결정은 관리자가 한다.
+갤러리에는 올리지 않는다.
 
 사용법: python3 recap.py <til-repo> [YYYY-MM-DD]   (일요일 cron)
 """
@@ -24,11 +23,9 @@ import json
 import os
 import re
 import sys
-import urllib.parse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-import announce
 import llm
 import render as R
 
@@ -38,7 +35,6 @@ KST = timezone(timedelta(hours=9))
 DAYS = 7
 MIN_BRIEFINGS = 3        # 이보다 적으면 관통할 흐름이 없다
 MIN_STORIES = 2          # 이야기가 이보다 적으면 일간 회차와 다를 것이 없다
-INBOX = "https://github.com/kil9/til-inbox/issues/new"
 
 # 이야기 본문의 근거 링크. 모델은 [[2026-08-04#i03|링크 글자]] 로만 쓰고,
 # 렌더가 그 주 회차의 실제 앵커와 대조해 통과한 것만 <a> 로 세운다.
@@ -133,10 +129,6 @@ def build_prompt(days, rng):
 - title 은 이번 주를 한 문장으로 잡아채는 제목이다. 날짜를 넣지 않는다.
   description 은 그 아래 한 줄로, 제목이 말하지 않은 것을 보탠다. 둘이 같은 말을 하지 않게 한다.
 
-# 승격 판단
-이 글이 til 아카이브에 정식 페이지로 올릴 값이 있는지 판단하라. 기준은
-"브리핑을 안 읽은 사람이 읽어도 남는 것이 있는가" 다. 주간 소식 요약에 그치면 승격하지 않는다.
-
 # 출력 (JSON 만, 설명·코드블록 금지)
 {{
   "title": "이번 주를 잡아채는 제목(날짜 없이)",
@@ -145,8 +137,7 @@ def build_prompt(days, rng):
     {{"heading": "이야기 소제목",
       "body": ["<p>본문 문단. 근거는 [[2026-08-04#i03|이런 식]]으로 링크한다.</p>"]}}
   ],
-  "closing": "마무리 한두 문장",
-  "promote": {{"recommend": false, "why": "왜 그렇게 판단했는지 한 줄", "slug": "kebab-case-슬러그-영문"}}
+  "closing": "마무리 한두 문장"
 }}"""
 
 
@@ -185,34 +176,6 @@ def render_page(repo, data, days, date, rng):
     return out
 
 
-def promote_url(data, date):
-    """승격 요청 프리필 — 누르는 것은 관리자다. 자동 게시하지 않는다."""
-    body = (f"SOURCE: briefing-recap ({date})\nREQUEST:\n{data['title']} — "
-            f"https://til.kil9.dev/p/briefing/recap/{date}/\n"
-            "이 주간 리캡을 til 정식 페이지로 옮겨 주세요. 슬러그 제안: "
-            f"{data['promote'].get('slug', '')}\n"
-            "브리핑을 안 읽은 사람도 읽을 수 있게 배경을 보충하고, 근거 링크를 확인해 주세요.")
-    return (INBOX + "?labels=pending&title="
-            + urllib.parse.quote(f"[submit] {data['title'][:60]}")
-            + "&body=" + urllib.parse.quote(body))
-
-
-def announce_recap(data, days, date, rng):
-    """리캡 링크와 승격 제안을 Slack 으로. 승격 여부를 정하는 것은 관리자다."""
-    p = data.get("promote") or {}
-    msg = (f"*이번 주 리캡* 올려 두었습니다. {rng} 브리핑 {len(days)}회를 관통해서 봤습니다.\n"
-           f"{data['title']}\nhttps://til.kil9.dev/p/briefing/recap/{date}/")
-    if p.get("recommend"):
-        msg += (f"\n\n이건 til 정식 페이지로 올릴 값이 있어 보입니다. {p.get('why', '')}\n"
-                f"승격하시려면: {promote_url(data, date)}")
-    else:
-        msg += f"\n\n정식 페이지로 올릴 정도는 아니라고 봤습니다. {p.get('why', '')}"
-    if os.environ.get("BRIEFING_DRYRUN") == "1":
-        print(msg)
-        return 0
-    return 0 if announce.post(msg) else 1
-
-
 def main():
     if len(sys.argv) < 2:
         print(__doc__, file=sys.stderr)
@@ -233,9 +196,6 @@ def main():
     else:
         data = llm.ask_json(build_prompt(days, rng))
         cache.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    if "--announce" in sys.argv:      # 발행이 끝난 뒤에 부른다. 링크가 살아 있어야 한다
-        return announce_recap(data, days, date, rng)
 
     n = len(data.get("stories") or [])
     if n < MIN_STORIES:

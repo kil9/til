@@ -4,7 +4,7 @@ title: Slack 봇을 TIL봇으로 바꾸기
 status: Blocked
 assignee: []
 created_date: '2026-12-03T13:24:00Z'
-updated_date: '2026-12-03T14:28:00Z'
+updated_date: '2026-12-25T18:54:00Z'
 labels: []
 milestone: m-17
 dependencies: []
@@ -31,4 +31,6 @@ ordinal: 11000
 관리자가 할 일: (1) 리브 Slack 앱을 찾아 표시 이름을 TIL봇으로, 아이콘을 위 PNG 로 바꾼다(앱이 없으면 새로 만든다). (2) 봇 토큰을 nuc14 의 ~/.config/tilbot/.env(권한 600)에 SLACK_BOT_TOKEN= 으로 둔다.
 그 뒤 에이전트가 할 일: run.sh·announce.py·til-submit/run.sh 의 알림 문구를 TIL봇 '-요' 말투로 고친 뒤, 알림 한 번을 실제로 보내 확인한다.
 2026-12-26: 세 스크립트의 토큰 경로를 ~/.config/tilbot/.env 하나로 바꿨다(~/.hermes 폴백 삭제).
+
+2026-12-26 사용자 결정: Slack 알림은 되살리지 않고 코드를 지운다. 브리핑 announce.py 와 스레드 답글 접수(thread-watch.py, cron), 리캡 알림, til-submit 워처의 notify 를 걷었다. 토큰 배치와 앱 이름·아이콘 변경은 하지 않으므로 이 태스크는 아카이브한다.
 <!-- SECTION:NOTES:END -->
