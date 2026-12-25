@@ -53,6 +53,7 @@ GitHub Pages 는 `main` 브랜치 루트를 그대로 서빙한다(별도 빌드
 
 | 날짜 | 페이지 | 경로 |
 | --- | --- | --- |
+| 2026-12-25 | OpenAI Skydive는 화면을 영상으로 보면서 컴퓨터를 조작한다. 빠르지만 맡겨 두고 자리를 뜨기는 이르다 | [/2026/openai-skydive/](https://til.kil9.dev/2026/openai-skydive/) |
 | 2026-12-25 | SmartThings 무료 연동이 끊겼다. Home Assistant를 쓴다면 월 4.99달러를 내거나 기기를 옮겨야 한다 | [/2026/smartthings-home-assistant-paid-api/](https://til.kil9.dev/2026/smartthings-home-assistant-paid-api/) |
 | 2026-12-25 | Anthropic과 OpenAI가 인터넷 암호의 약점을 찾았다고 함께 발표했다. 어떤 암호인지는 밝히지 않았다 | [/2026/anthropic-openai-cryptography-statement/](https://til.kil9.dev/2026/anthropic-openai-cryptography-statement/) |
 | 2026-12-25 | 17년 만의 ACSM 근력운동 지침, 논문에는 ‘차이 없음’과 ‘모름’이 따로 적혀 있다 | [/2026/acsm-2026-resistance-training/](https://til.kil9.dev/2026/acsm-2026-resistance-training/) |
