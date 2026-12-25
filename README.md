@@ -53,6 +53,7 @@ GitHub Pages 는 `main` 브랜치 루트를 그대로 서빙한다(별도 빌드
 
 | 날짜 | 페이지 | 경로 |
 | --- | --- | --- |
+| 2026-12-25 | 17년 만의 ACSM 근력운동 지침, 논문에는 ‘차이 없음’과 ‘모름’이 따로 적혀 있다 | [/2026/acsm-2026-resistance-training/](https://til.kil9.dev/2026/acsm-2026-resistance-training/) |
 | 2026-12-24 | Claude Code를 만든 사람은 이제 CLI를 거의 쓰지 않는다. Boris Cherny의 사용법 12가지 | [/2026/boris-cherny-claude-code-tips/](https://til.kil9.dev/2026/boris-cherny-claude-code-tips/) |
 | 2026-12-23 | 8초 질주가 45분 조깅보다 세포를 더 청소한다는 트윗, 근거를 찾지 못했다 | [/2026/autophagy-sprint-vs-zone2/](https://til.kil9.dev/2026/autophagy-sprint-vs-zone2/) |
 | 2026-12-22 | AI 선발국은 핵보유국을 닮아 가나: NPT의 1968년보다 맥마흔법의 1946년에 가깝다 | [/2026/ai-nonproliferation/](https://til.kil9.dev/2026/ai-nonproliferation/) |
