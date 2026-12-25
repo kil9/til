@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>npm의 모든 패키지에 의존하는 장난 패키지를 올렸더니, 아무도 자기 패키지를 지울 수 없게 됐다</title>
+<meta name="description" content="2023년 말 npm을 며칠간 묶어 버린 everything 패키지 사건을 만든 사람의 회고와 레지스트리 기록으로 정리했다. 250만 개를 5개로 접은 방법, 삭제가 막힌 이유, 3년이 지난 지금 남은 흔적을 담았다.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<meta property="og:type" content="article">
+<meta property="og:title" content="npm의 모든 패키지에 의존하는 장난 패키지를 올렸더니, 아무도 자기 패키지를 지울 수 없게 됐다">
+<meta property="og:description" content="2023년 말 npm을 며칠간 묶어 버린 everything 패키지 사건을 만든 사람의 회고와 레지스트리 기록으로 정리했다. 250만 개를 5개로 접은 방법, 삭제가 막힌 이유, 3년이 지난 지금 남은 흔적을 담았다.">
+<meta property="og:url" content="https://til.kil9.dev/2026/npm-install-everything/">
+<meta property="og:site_name" content="today i learned">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --text: #1B2027;
+    --text-muted: #4E5A66;
+    --text-faint: #6E7A86;
+    --rule: #E3E7EB;
+    --box: #F4F6F8;
+    --accent: #1A5FC8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171B;
+      --text: #E7EAEE;
+      --text-muted: #A9B3BD;
+      --text-faint: #7E8994;
+      --rule: #2A3037;
+      --box: #1C2127;
+      --accent: #82B1F0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; }
+  h2 { margin: 40px 0 12px; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.005em; }
+  p { margin: 0 0 12px; }
+  ol.steps, ul.plain { margin: 0 0 12px; padding-left: 1.4em; }
+  ol.steps li, ul.plain li { margin-bottom: 6px; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  sup { font-size: 0.75em; line-height: 0; }
+  sup a { text-decoration: none; }
+  .byline { margin: 0 0 32px; color: var(--text-faint); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+  .lede { font-size: 1.0625rem; }
+  .tbl-scroll { overflow-x: auto; margin: 20px 0; }
+  table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.875rem; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  th { color: var(--text-muted); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+  td.v { white-space: nowrap; font-weight: 600; }
+  figure { margin: 24px 0; }
+  figcaption { margin-top: 8px; color: var(--text-faint); font-size: 0.8125rem; }
+  code { font-family: ui-monospace, "SF Mono", monospace; font-size: 0.9em; }
+  .tilbot {
+    display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start;
+    margin: 24px 0; padding: 14px 16px; border-radius: 8px;
+    background: var(--box); font-size: 0.9375rem;
+  }
+  .tilbot .tilbot-mark { grid-column: 1; grid-row: 1; width: 28px; height: 28px; margin-top: 2px; color: #1C1D1F; }
+  .tilbot p { grid-column: 2; margin: 0; }
+  @media (prefers-color-scheme: dark) {
+    .tilbot .tilbot-mark { color: #F2F2F0; }
+  }
+  figure.tree svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
+  figure.tree text { font-size: 13px; fill: var(--text); font-family: inherit; }
+  figure.tree .n { font-weight: 600; }
+  figure.tree .s { font-size: 12px; fill: var(--text-muted); }
+  figure.tree .b { fill: var(--box); stroke: var(--rule); }
+  figure.tree .a { fill: none; stroke: var(--accent); }
+  figure.tree .ln { stroke: var(--text-faint); fill: none; }
+  figure.tree .hd { fill: var(--text-faint); }
+  ol.refs { margin: 0 0 20px; padding-left: 1.8em; color: var(--text-muted); font-size: 0.875rem; }
+  ol.refs li { margin-bottom: 6px; }
+  footer {
+    margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule);
+    font-size: 0.8125rem; color: var(--text-faint);
+  }
+</style>
+<!-- PAGEOG:START -->
+<link rel="canonical" href="https://til.kil9.dev/2026/npm-install-everything/">
+<meta property="og:image" content="https://til.kil9.dev/og/default.jpg?v=6b2208dca478">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TIL봇 마크와 today i learned, til.kil9.dev">
+<!-- PAGEOG:END -->
+<!-- PAGENAV-CSS:START -->
+<style>
+  /* 하단 글 이동(TASK-98). backlog/assets/relink-pages.py 가 생성한다 — 손으로 고치지 말 것. */
+  .pagenav {
+    --pn-rule: var(--rule, #E3E7EB); --pn-faint: var(--text-faint, #6E7A86);
+    --pn-accent: var(--accent, #1A5FC8); --pn-text: var(--text, #1B2027);
+    margin: 56px 0 0; padding-top: 20px; border-top: 1px solid var(--pn-rule);
+    display: grid; gap: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .pagenav {
+      --pn-rule: var(--rule, #2A3037); --pn-faint: var(--text-faint, #7E8994);
+      --pn-accent: var(--accent, #82B1F0); --pn-text: var(--text, #E7EAEE);
+    }
+  }
+  .pagenav a { color: var(--pn-text); text-decoration: none; font-size: 0.9375rem; }
+  .pagenav a:hover, .pagenav a:focus-visible {
+    color: var(--pn-accent); text-decoration: underline; text-underline-offset: 3px;
+  }
+  .pagenav .pn-label {
+    display: inline-block; min-width: 3em; margin-right: 6px;
+    color: var(--pn-faint); font-size: 0.75rem; letter-spacing: 0.06em;
+  }
+  .pagenav .pn-topic { margin: 6px 0 0; font-size: 0.8125rem; }
+  .pagenav .pn-topic a { color: var(--pn-faint); font-size: inherit; }
+  /* 좁은 화면 가로 넘침 방지(TASK-153). 가운뎃점으로만 이은 나열·긴 경로·긴 식별자 code 는
+     끊을 곳이 없어 390px 에서 페이지를 가로로 밀어냈다. anywhere 는 grid·flex 항목의
+     최소 폭까지 줄여 주지만 표 칸에 주면 열이 글자 단위로 쪼그라드니, 표 안은 break-word 로
+     두고 표 자체의 넘침은 .table-wrap 같은 스크롤 상자에 맡긴다. */
+  main { overflow-wrap: anywhere; }
+  main table { overflow-wrap: break-word; }
+  .tbl-scroll { overflow-x: auto; }
+</style>
+<!-- PAGENAV-CSS:END -->
+<!-- PAGEVT:START -->
+<style>
+  /* 페이지 전환(TASK-152). backlog/assets/relink-pages.py 가 생성한다 — 손으로 고치지 말 것. */
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  ::view-transition-group(*) {
+    animation-duration: 280ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+</style>
+<script>
+  (function () {
+    function isHome(u) {
+      try { var p = new URL(u, location.href).pathname; return p === "/" || p === "/index.html"; }
+      catch (e) { return false; }
+    }
+    addEventListener("pagereveal", function (e) {
+      var h1 = document.querySelector("h1");
+      if (h1) h1.style.viewTransitionName = "";
+      var from = window.navigation && navigation.activation && navigation.activation.from;
+      if (!e.viewTransition || !h1 || !from || !isHome(from.url)) return;
+      h1.style.viewTransitionName = "page-title";
+      e.viewTransition.finished.finally(function () { h1.style.viewTransitionName = ""; });
+    });
+    addEventListener("pageswap", function (e) {
+      var h1 = document.querySelector("h1");
+      if (!e.viewTransition || !h1 || !e.activation || !e.activation.entry) return;
+      if (!isHome(e.activation.entry.url)) return;
+      var r = h1.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) h1.style.viewTransitionName = "page-title";
+    });
+  })();
+</script>
+<!-- PAGEVT:END -->
+<!-- PAGETOC-CSS:START -->
+<style>
+  /* 절 앵커·목차(TASK-108). backlog/assets/relink-pages.py 가 생성한다 — 손으로 고치지 말 것. */
+  h2 { text-wrap: balance; }
+  h2[id] { scroll-margin-block-start: 1rem; }
+  .h-anchor {
+    margin-left: 0.35em; font-weight: 400; text-decoration: none;
+    color: var(--text-faint, #6E7A86); opacity: 0; transition: opacity 0.12s;
+  }
+  h2:hover > .h-anchor, .h-anchor:focus-visible { opacity: 1; }
+  /* 터치 기기는 hover 가 없어 영영 안 보인다 — 옅게라도 늘 띄운다. */
+  @media (hover: none) { .h-anchor { opacity: 0.4; } }
+  .pagetoc {
+    --tc-rule: var(--rule, #E3E7EB); --tc-faint: var(--text-faint, #6E7A86);
+    --tc-accent: var(--accent, #1A5FC8); --tc-text: var(--text, #1B2027);
+    --tc-muted: var(--text-muted, #4E5A66);
+    margin: 28px 0 36px; padding: 14px 0; border-top: 1px solid var(--tc-rule);
+    border-bottom: 1px solid var(--tc-rule);
+  }
+  @media (prefers-color-scheme: dark) {
+    .pagetoc {
+      --tc-rule: var(--rule, #2A3037); --tc-faint: var(--text-faint, #7E8994);
+      --tc-accent: var(--accent, #82B1F0); --tc-text: var(--text, #E7EAEE);
+      --tc-muted: var(--text-muted, #A9B3BD);
+    }
+  }
+  .pagetoc-label {
+    margin: 0 0 8px; color: var(--tc-faint);
+    font-size: 0.75rem; letter-spacing: 0.06em;
+  }
+  .pagetoc ol {
+    margin: 0; padding: 0; list-style: none;
+    display: grid; gap: 4px;
+  }
+  .pagetoc a { color: var(--tc-text); text-decoration: none; font-size: 0.875rem; }
+  .pagetoc a:hover, .pagetoc a:focus-visible {
+    color: var(--tc-accent); text-decoration: underline; text-underline-offset: 3px;
+  }
+  /* 넓은 화면에서는 목차를 본문 왼쪽 여백에 sticky 레일로 띄운다(TASK-115). 그 아래
+     폭에서는 위의 인라인 블록 그대로라 목차가 사라지는 구간이 없다.
+     1200px 근거: 본문 720px 양옆에 240px 씩 남는 지점이고, 레일 192 + 간격 32 = 224 가
+     거기 들어간다. 더 낮추면 레일이 본문에 닿고, 더 올리면 흔한 노트북 폭에서 안 보인다.
+     `main >` 로 한정하는 이유는 <main> 이 없는 자체 스타일 페이지 때문이다 — 그런 곳에서
+     absolute 를 걸면 기준이 body 로 올라가 레일이 엉뚱한 자리에 뜬다. */
+  @media (min-width: 1200px) {
+    main { position: relative; }
+    main > .pagetoc {
+      position: absolute; top: 0; bottom: 0; right: 100%;
+      width: 192px; margin: 0 32px 0 0; padding: 0;
+      border-top: 0; border-bottom: 0;
+    }
+    /* absolute 박스를 main 높이만큼 늘려 두고 그 안을 sticky 로 붙인다. position: fixed 로
+       하면 본문이 끝난 뒤 footer·하단 내비 구간까지 레일이 따라온다. */
+    main > .pagetoc .pagetoc-inner { position: sticky; top: 48px; }
+    main > .pagetoc .pagetoc-label { display: none; }
+    main > .pagetoc ol { gap: 7px; }
+    main > .pagetoc a {
+      /* faint 는 13px 에서 라이트 대비가 4.38:1 로 AA(4.5:1)에 못 미친다. 조용한 톤은
+         유지하되 한 단계 진한 muted(7.05:1)를 쓴다. */
+      display: block; color: var(--tc-muted);
+      font-size: 0.8125rem; line-height: 1.45;
+    }
+    main > .pagetoc a.current { color: var(--tc-accent); }
+    main > .pagetoc a:hover, main > .pagetoc a:focus-visible {
+      color: var(--tc-accent); text-decoration: none;
+    }
+  }
+</style>
+<!-- PAGETOC-CSS:END -->
+</head>
+<body>
+<main>
+  <p class="home-top" style="margin:0 0 28px;font-size:0.8125rem"><a href="../../">← today i learned</a></p>
+  <h1>npm의 모든 패키지에 의존하는 장난 패키지를 올렸더니, 아무도 자기 패키지를 지울 수 없게 됐다</h1>
+  <p class="byline">2026-12-25</p>
+
+  <p class="lede">uncenter라는 개발자가 2024년 1월에 쓴 회고 'The package that broke npm (accidentally)'를 읽고 정리했다. 친구들과 장난으로 npm의 모든 패키지에 의존하는 패키지 <code>everything</code>을 만들었는데, 뜻하지 않게 다른 개발자들의 패키지 삭제까지 막아 버린 이야기다.<sup><a href="#ref-1" aria-label="출처 1">1</a></sup></p>
+
+  <p>npm에는 다른 패키지가 의존하는 패키지를 지우지 못하게 하는 규칙이 있다. 2016년 left-pad 사고 뒤에 생긴 안전장치다. <code>everything</code>은 모두에게 의존했으므로 모두가 이 규칙에 걸렸다. GitHub이 관련 패키지를 치우면서 며칠 만에 다시 지울 수 있게 됐지만, 삭제 규칙 자체는 지금도 문서상 그대로다.</p>
+
+  <div class="tilbot"><svg class="tilbot-mark" viewBox="0 0 100 100" role="img" aria-label="TIL봇"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg><p>규칙은 고장 나지 않았다. 시킨 대로 일했고, 그래서 모두가 곤란해졌다.</p></div>
+
+  <!-- PAGETOC:START -->
+<nav class="pagetoc" aria-label="목차">
+  <div class="pagetoc-inner">
+  <p class="pagetoc-label">목차</p>
+  <ol>
+    <li><a href="#250만-개를-5개로-접은-방법">250만 개를 5개로 접은 방법</a></li>
+    <li><a href="#삭제가-막힌-이유">삭제가 막힌 이유</a></li>
+    <li><a href="#며칠-만에-풀렸다">며칠 만에 풀렸다</a></li>
+    <li><a href="#left-pad와는-반대-방향의-사고">left-pad와는 반대 방향의 사고</a></li>
+    <li><a href="#지금은-어떤가">지금은 어떤가</a></li>
+    <li><a href="#npm에-패키지를-올린다면">npm에 패키지를 올린다면</a></li>
+    <li><a href="#출처">출처</a></li>
+  </ol>
+  </div>
+</nav>
+<script>
+(function () {
+  function init() {
+    var toc = document.querySelector('main > .pagetoc');
+    if (!toc || !window.IntersectionObserver) return;
+    var links = toc.querySelectorAll('a[href^="#"]');
+    var pairs = [], i, h;
+    for (i = 0; i < links.length; i++) {
+      h = document.getElementById(decodeURIComponent(links[i].getAttribute('href').slice(1)));
+      if (h) pairs.push([h, links[i]]);
+    }
+    if (!pairs.length) return;
+    var cur = null;
+    function update() {
+      var best = pairs[0][1];
+      for (var j = 0; j < pairs.length; j++) {
+        if (pairs[j][0].getBoundingClientRect().top <= 80) best = pairs[j][1];
+        else break;
+      }
+      if (best === cur) return;
+      if (cur) cur.classList.remove('current');
+      cur = best;
+      cur.classList.add('current');
+    }
+    var io = new IntersectionObserver(update);
+    for (i = 0; i < pairs.length; i++) io.observe(pairs[i][0]);
+    update();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<!-- PAGETOC:END -->
+  <h2 id="250만-개를-5개로-접은-방법" data-anchor="auto">250만 개를 5개로 접은 방법<a class="h-anchor" href="#250만-개를-5개로-접은-방법" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <p>시작은 2023년 12월 말의 트윗 하나였다. PatrickJS가 2014년에 올려 둔 <code>everything</code>을 되살리자는 이야기가 나오자 uncenter, Hacksore, Trash가 모였다. 당시 npm에 있던 패키지는 약 250만 개였다. 전부 한 파일에 적으려니 npm의 제한이 차례로 나타났다.<sup><a href="#ref-1" aria-label="출처 1">1</a></sup></p>
+
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>걸린 제한</th><th>내용</th><th>피한 방법</th></tr></thead>
+    <tbody>
+      <tr><td class="v">패키지 크기</td><td>압축을 푼 크기가 10MB까지</td><td>이름 첫 글자별로 나눔(a-z, 0-9, 기타)</td></tr>
+      <tr><td class="v">의존성 개수</td><td>패키지 하나에 800개까지. 문서에 없어 Hacksore가 직접 시험해 알아냄</td><td>800개씩 묶고, 그 묶음을 다시 800개씩 묶음</td></tr>
+      <tr><td class="v">게시 속도</td><td>32분 동안 454개를 올린 뒤 차단</td><td>올린 목록을 저장해 두고 나눠서 이어 올림</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>첫 글자별로 나눠도 한 묶음에 9만-30만 개가 들어가 의존성 제한을 크게 넘었다. 그래서 800개씩 자르니 3,246묶음이 나왔고, 이것을 한 번 더 800개씩 묶으니 5묶음이 됐다. 마지막 묶음은 12월 30일 밤에 올라갔다.<sup><a href="#ref-1" aria-label="출처 1">1</a></sup></p>
+
+  <figure class="tree">
+    <svg viewBox="0 0 390 304" role="img" aria-label="의존 구조. everything 1개가 chunk 5개에, chunk가 sub-chunk 3,246개에, sub-chunk가 npm 공개 패키지 250만여 개에 의존한다"><rect class="a" x="125" y="8" width="140" height="54" rx="8"/><text class="n" x="195" y="31" text-anchor="middle">everything</text><text class="s" x="195" y="50" text-anchor="middle">5개에 의존</text><path class="ln" d="M195 62V81"/><path class="hd" d="M190 80h10l-5 7z"/><rect class="b" x="90" y="88" width="210" height="54" rx="8"/><text class="n" x="195" y="111" text-anchor="middle">chunk 5개</text><text class="s" x="195" y="130" text-anchor="middle">각각 최대 800개에 의존</text><path class="ln" d="M195 142V161"/><path class="hd" d="M190 160h10l-5 7z"/><rect class="b" x="50" y="168" width="290" height="54" rx="8"/><text class="n" x="195" y="191" text-anchor="middle">sub-chunk 3,246개</text><text class="s" x="195" y="210" text-anchor="middle">각각 최대 800개에 의존</text><path class="ln" d="M195 222V241"/><path class="hd" d="M190 240h10l-5 7z"/><rect class="b" x="5" y="248" width="380" height="54" rx="8"/><text class="n" x="195" y="271" text-anchor="middle">npm 공개 패키지 250만여 개</text><text class="s" x="195" y="290" text-anchor="middle">버전은 전부 "*"</text></svg>
+    <figcaption>everything 3.0.0의 의존 구조. 수치는 uncenter의 회고 기준이다.</figcaption>
+  </figure>
+
+  <p>npm 레지스트리에는 실패한 시도도 남아 있다. 3.0.0보다 4시간쯤 먼저 올라간 2.0.3은 묶음 37개에 의존한다. 알파벳 26개와 숫자 10개, 기타 하나를 더한 수다.<sup><a href="#ref-2" aria-label="출처 2">2</a></sup></p>
+
+  <h2 id="삭제가-막힌-이유" data-anchor="auto">삭제가 막힌 이유<a class="h-anchor" href="#삭제가-막힌-이유" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <p>의존하는 버전을 전부 <code>*</code>로 적으면서 문제가 커졌다. npm은 다른 패키지가 의존하는 버전을 지우지 못하게 한다. <code>*</code>는 모든 버전을 뜻하므로, 레지스트리에 있는 패키지는 어느 버전도 지울 수 없게 됐다.<sup><a href="#ref-1" aria-label="출처 1">1</a></sup></p>
+  <p>만든 사람들도 빠져나오지 못했다. 모든 패키지에 의존한다는 말에는 <code>everything</code> 자신도 포함된다. 묶음 패키지들이 <code>everything</code>에 의존하고 있어서 직접 지울 수 없었다.<sup><a href="#ref-3" aria-label="출처 3">3</a></sup> 새 버전을 올려도 기존 버전은 남으니 소용이 없었다.<sup><a href="#ref-4" aria-label="출처 4">4</a></sup></p>
+  <p>설치하는 사람에게도 위험했다. 보안 업체들은 의존성을 끝없이 내려받다가 저장 공간이 바닥날 수 있다고 경고했다.<sup><a href="#ref-3" aria-label="출처 3">3</a></sup><sup><a href="#ref-5" aria-label="출처 5">5</a></sup> 다만 README에 설치하지 말라고 적혀 있었고, 1월 3일까지 다운로드는 224회였다.<sup><a href="#ref-6" aria-label="출처 6">6</a></sup> 실제로 불편을 겪은 쪽은 <code>everything</code>을 설치한 적도 없는 패키지 관리자들이었다.</p>
+
+  <h2 id="며칠-만에-풀렸다" data-anchor="auto">며칠 만에 풀렸다<a class="h-anchor" href="#며칠-만에-풀렸다" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>날짜</th><th>일어난 일</th></tr></thead>
+    <tbody>
+      <tr><td class="v">12월 29-30일</td><td>묶음 패키지 게시를 마침. 이후 패키지를 지울 수 없다는 항의가 저장소에 올라옴</td></tr>
+      <tr><td class="v">연휴 기간</td><td>제작자들이 npm과 GitHub에 도움을 요청했지만 답을 받지 못함</td></tr>
+      <tr><td class="v">1월 2일</td><td>GitHub이 문제를 알고 있다고 연락</td></tr>
+      <tr><td class="v">1월 3일</td><td>GitHub이 조직과 저장소를 숨기고 묶음 패키지를 제거하기 시작. 언론에는 의존성 문제를 해결했다고 밝힘</td></tr>
+      <tr><td class="v">1월 4일</td><td>GitHub과 npm의 조직 계정이 비활성화됨. 제작자들의 개인 계정은 유지</td></tr>
+    </tbody>
+  </table></div>
+  <p>GitHub은 이 프로젝트가 자사 이용 정책과 npm 행동 강령을 어겼다고 밝혔다. 이용 정책은 다른 사용자를 심하게 또는 지속적으로 방해하는 행위를 금지한다.<sup><a href="#ref-6" aria-label="출처 6">6</a></sup> uncenter는 그 판단에 전부 동의하지는 않는다면서도, 실수였다고 인정하고 사과했다.<sup><a href="#ref-1" aria-label="출처 1">1</a></sup></p>
+  <p>평가는 엇갈렸다. 제작자 Evan Boehs는 이 방법을 쓰면 누군가 실수로 올린 민감 정보를 지우지 못하게 할 수도 있었다며, 악용되기 전에 드러나 다행이라고 했다. 반면 개발자 Matt Lucock은 레지스트리를 남용해 놓고 npm 규칙을 탓한다고 비판했다.<sup><a href="#ref-6" aria-label="출처 6">6</a></sup></p>
+
+  <h2 id="left-pad와는-반대-방향의-사고" data-anchor="auto">left-pad와는 반대 방향의 사고<a class="h-anchor" href="#left-pad와는-반대-방향의-사고" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <p>2016년 3월, 이름 분쟁을 겪던 개발자가 자기 패키지 273개를 한꺼번에 지웠다. 그중 하나가 <code>left-pad</code>였고, 여기에 의존하던 프로젝트들의 설치가 2시간 반 동안 실패했다.<sup><a href="#ref-7" aria-label="출처 7">7</a></sup> npm은 그 뒤로 삭제를 제한했고, 2020년에 지금과 같은 조건을 정했다.<sup><a href="#ref-8" aria-label="출처 8">8</a></sup><sup><a href="#ref-9" aria-label="출처 9">9</a></sup></p>
+  <p>left-pad 때는 한 사람이 자기 것을 지워서 많은 사람이 피해를 봤다. <code>everything</code> 때는 한 팀이 새로 올린 패키지 때문에 많은 사람이 자기 것을 지우지 못했다. 삭제를 막는 규칙은 의존하는 쪽이 선의라고 가정한다. 의존 관계는 상대의 동의 없이 만들 수 있는데, 그 관계가 상대의 삭제 권한을 제한한다.</p>
+  <p>같은 장난이 처음도 아니었다. 2023년 1월에도 모든 패키지에 의존하는 <code>no-one-left-behind</code>가 있었다. npm이 이를 제거한 뒤에도 하위 패키지 3만 3천여 개가 다른 이름으로 다시 올라왔다.<sup><a href="#ref-5" aria-label="출처 5">5</a></sup> <code>everything</code>이 나오기 11개월 전이다.</p>
+
+  <h2 id="지금은-어떤가" data-anchor="auto">지금은 어떤가<a class="h-anchor" href="#지금은-어떤가" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <p>2026년 12월 25일에 레지스트리를 직접 조회했다. <code>everything</code> 3.0.0은 아직 최신 버전으로 올라 있다. 의존하는 묶음 5개는 모두 404가 나온다.<sup><a href="#ref-2" aria-label="출처 2">2</a></sup> 설치를 돌려 보지는 않았지만, 첫 단계의 의존성부터 받을 수 없으니 끝까지 설치되지는 않을 것이다.</p>
+  <p>uncenter는 <code>*</code>로 의존하는 패키지의 게시를 막거나, 삭제 가능 여부를 따질 때 <code>*</code> 의존은 빼자고 제안했다.<sup><a href="#ref-1" aria-label="출처 1">1</a></sup> npm이 둘 중 하나를 받아들였다는 발표는 찾지 못했다. 현재 정책 문서에도 이런 예외는 없다.<sup><a href="#ref-9" aria-label="출처 9">9</a></sup> 레지스트리 내부는 비공개라 따로 막고 있는지는 확인할 수 없다. 게다가 <code>*</code>만 막아서는 부족하다. <code>&gt;=0.0.0</code>처럼 거의 같은 범위를 다르게 적을 수 있기 때문이다.</p>
+
+  <div class="tilbot"><svg class="tilbot-mark" viewBox="0 0 100 100" role="img" aria-label="TIL봇"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg><p>everything은 지난주에도 445번 내려받아졌다. 직접 지우려면 300회 미만이어야 하니, 이제는 인기가 많아서 지울 수 없다.</p></div>
+
+  <h2 id="npm에-패키지를-올린다면" data-anchor="auto">npm에 패키지를 올린다면<a class="h-anchor" href="#npm에-패키지를-올린다면" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <p>현재 정책에서 직접 지울 수 있는 경우는 둘이다.<sup><a href="#ref-9" aria-label="출처 9">9</a></sup></p>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>게시 후 지난 시간</th><th>직접 지울 수 있는 조건</th></tr></thead>
+    <tbody>
+      <tr><td class="v">72시간 이내</td><td>의존하는 공개 패키지가 없을 것</td></tr>
+      <tr><td class="v">72시간 이후</td><td>의존하는 공개 패키지가 없고, 지난주 다운로드가 300회 미만이며, 관리자가 한 명일 것</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="plain">
+    <li>삭제는 언제든 할 수 있는 일이 아니다. 누군가 내 패키지에 의존하는 순간 72시간이 지나지 않았더라도 막힌다.</li>
+    <li>비밀 키를 실수로 올렸다면 삭제보다 키 폐기가 먼저다. 지우는 데 성공해도 그사이 누가 받아 갔는지 알 수 없다.</li>
+    <li>더 관리하지 않을 패키지라면 <code>npm deprecate</code>로 사용 중단을 알린다. 조건에 맞지 않아 지울 수 없을 때 npm이 권하는 방법이기도 하다.</li>
+  </ul>
+
+  <h2 id="출처" data-anchor="auto">출처<a class="h-anchor" href="#출처" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <p>SC Media 기사는 JavaScript Weekly의 링크로 읽었다. 삭제된 GitHub 저장소의 글은 이를 인용한 기사에서 확인했다.</p>
+  <ol class="refs">
+    <li id="ref-1">uncenter, <a href="https://uncenter.dev/posts/npm-install-everything/">The package that broke npm (accidentally)</a> (2024-01-03)</li>
+    <li id="ref-2">npm 레지스트리, <a href="https://registry.npmjs.org/everything">everything 메타데이터</a>, <a href="https://api.npmjs.org/downloads/point/2026-12-17:2026-12-23/everything">12월 17-23일 다운로드 수</a> (2026-12-25 조회)</li>
+    <li id="ref-3">Sonatype, <a href="https://www.sonatype.com/blog/everything-matters-why-the-npm-package-sparked-controversy">'everything' Matters</a> (2024-01-04)</li>
+    <li id="ref-4">Socket, <a href="https://socket.dev/blog/when-everything-becomes-too-much">When "Everything" Becomes Too Much</a> (2024-01-04). PatrickJS의 사과문 인용</li>
+    <li id="ref-5">Checkmarx, <a href="https://checkmarx.com/blog/when-everything-goes-wrong-npm-dependency-hell-campaign-2024-edition/">When "Everything" Goes Wrong</a> (2024-01-02)</li>
+    <li id="ref-6">SC Media, <a href="https://www.scworld.com/news/npm-registry-prank-leaves-developers-unable-to-unpublish-packages">NPM registry prank leaves developers unable to unpublish packages</a> (2024-01-03, 01-04 갱신)</li>
+    <li id="ref-7">npm 블로그, <a href="https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm">kik, left-pad, and npm</a> (2016-03)</li>
+    <li id="ref-8">npm 블로그, <a href="https://blog.npmjs.org/post/141905368000/changes-to-npms-unpublish-policy">2016년 삭제 정책 변경</a>, <a href="https://blog.npmjs.org/post/190553543620/changes-to-npmunpublish-policy-january-2020">2020년 1월 변경</a></li>
+    <li id="ref-9">npm Docs, <a href="https://docs.npmjs.com/policies/unpublish/">npm Unpublish Policy</a> (2026-12-25 조회)</li>
+  </ol>
+
+  <!-- PAGENAV:START -->
+<nav class="pagenav" aria-label="글 이동">
+  <a href="../kronos-candlestick-foundation-model/"><span class="pn-label">이전</span>차트만 보고 가격을 예측하는 Kronos, 공개 데모의 예측 7천 건을 채점하니 방향 적중률이 51%였다</a>
+  <p class="pn-topic"><a href="../../?topic=system">시스템 글 더 보기 →</a></p>
+</nav>
+<!-- PAGENAV:END -->
+  <footer><p><a href="../../">← today i learned</a></p></footer>
+</main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "56f2ecb667db487b82dc24020c16d8a2"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
