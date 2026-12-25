@@ -22,13 +22,13 @@ PAGE = "https://til.kil9.dev/p/briefing/"
 
 
 def token():
-    """til-submit 과 같은 순서: 리브 프로필 토큰 먼저, 기본 프로필은 폴백."""
-    for p in (Path.home() / ".hermes/profiles/liv/.env", Path.home() / ".hermes/.env"):
-        if not p.exists():
-            continue
-        for line in p.read_text(encoding="utf-8").splitlines():
-            if line.startswith("SLACK_BOT_TOKEN="):
-                return line.split("=", 1)[1].strip()
+    """til-submit 과 같은 파일에서 TIL봇 토큰을 읽는다."""
+    p = Path.home() / ".config/tilbot/.env"
+    if not p.exists():
+        return ""
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if line.startswith("SLACK_BOT_TOKEN="):
+            return line.split("=", 1)[1].strip()
     return ""
 
 

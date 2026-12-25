@@ -25,12 +25,11 @@ export BRIEFING_DATE="$TODAY"
 export TIL_REPO="$REPO"           # 관심사 프로필·til 목록도 전용 클론에서 읽는다
 ts() { date '+%F %T'; }
 
-# Slack #til — 화자는 리브여야 하므로 liv 프로필 토큰을 먼저 쓴다(til-submit 과 같은 배관).
+# Slack #til — TIL봇 토큰(til-submit 과 같은 파일).
 SLACK_CHANNEL="${BRIEFING_SLACK_CHANNEL:-C0BJUAH0Y7J}"
 notify() {
   local msg="$1" tok
-  tok=$(grep '^SLACK_BOT_TOKEN=' "$HOME/.hermes/profiles/liv/.env" 2>/dev/null | cut -d= -f2-) || true
-  [ -z "$tok" ] && tok=$(grep '^SLACK_BOT_TOKEN=' "$HOME/.hermes/.env" 2>/dev/null | cut -d= -f2-) || true
+  tok=$(grep '^SLACK_BOT_TOKEN=' "$HOME/.config/tilbot/.env" 2>/dev/null | cut -d= -f2-) || true
   [ -z "$tok" ] && return 0
   curl -s -m 10 -X POST "https://slack.com/api/chat.postMessage" \
     -H "Authorization: Bearer $tok" -H "Content-Type: application/json; charset=utf-8" \
