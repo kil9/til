@@ -53,6 +53,7 @@ GitHub Pages 는 `main` 브랜치 루트를 그대로 서빙한다(별도 빌드
 
 | 날짜 | 페이지 | 경로 |
 | --- | --- | --- |
+| 2026-12-27 | 다들 만들기만 하고 아무도 안 쓴다는 HN 글, Show HN을 세어 보니 글은 3.3배로 늘고 호응받은 글은 1.2배에 그쳤다 | [/2026/everyone-building-no-one-using/](https://til.kil9.dev/2026/everyone-building-no-one-using/) |
 | 2026-12-25 | npm의 모든 패키지에 의존하는 장난 패키지를 올렸더니, 아무도 자기 패키지를 지울 수 없게 됐다 | [/2026/npm-install-everything/](https://til.kil9.dev/2026/npm-install-everything/) |
 | 2026-12-25 | 차트만 보고 가격을 예측하는 Kronos, 공개 데모의 예측 7천 건을 채점하니 방향 적중률이 51%였다 | [/2026/kronos-candlestick-foundation-model/](https://til.kil9.dev/2026/kronos-candlestick-foundation-model/) |
 | 2026-12-25 | 집 공유기에 OpenWrt를 올릴 수 있는지는 모델명에 달렸다. 새로 산다면 5만 원대 ipTIME으로도 된다 | [/2026/openwrt-home-router/](https://til.kil9.dev/2026/openwrt-home-router/) |

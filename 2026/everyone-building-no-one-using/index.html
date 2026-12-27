@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다들 만들기만 하고 아무도 안 쓴다는 HN 글, Show HN을 세어 보니 글은 3.3배로 늘고 호응받은 글은 1.2배에 그쳤다</title>
+<meta name="description" content="“다들 뭔가를 만드는데 아무도 쓰지 않는다”는 Hacker News 글과 댓글 1,200여 개를 읽고, 그 말이 맞는지 Show HN 47개월 치와 App Store 수치로 확인했다. 만든 사람 혼자 쓰는 소프트웨어를 어떻게 볼지도 다룬다.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<meta property="og:type" content="article">
+<meta property="og:title" content="다들 만들기만 하고 아무도 안 쓴다는 HN 글, Show HN을 세어 보니 글은 3.3배로 늘고 호응받은 글은 1.2배에 그쳤다">
+<meta property="og:description" content="“다들 뭔가를 만드는데 아무도 쓰지 않는다”는 Hacker News 글과 댓글 1,200여 개를 읽고, 그 말이 맞는지 Show HN 47개월 치와 App Store 수치로 확인했다. 만든 사람 혼자 쓰는 소프트웨어를 어떻게 볼지도 다룬다.">
+<meta property="og:url" content="https://til.kil9.dev/2026/everyone-building-no-one-using/">
+<meta property="og:site_name" content="today i learned">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --text: #1B2027;
+    --text-muted: #4E5A66;
+    --text-faint: #6E7A86;
+    --rule: #E3E7EB;
+    --box: #F4F6F8;
+    --accent: #1A5FC8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171B;
+      --text: #E7EAEE;
+      --text-muted: #A9B3BD;
+      --text-faint: #7E8994;
+      --rule: #2A3037;
+      --box: #1C2127;
+      --accent: #82B1F0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; }
+  h2 { margin: 40px 0 12px; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.005em; }
+  h3 { margin: 24px 0 8px; font-size: 1rem; font-weight: 600; }
+  p { margin: 0 0 12px; }
+  ol.steps, ul.plain { margin: 0 0 12px; padding-left: 1.4em; }
+  ol.steps li, ul.plain li { margin-bottom: 6px; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  sup { font-size: 0.75em; line-height: 0; }
+  sup a { text-decoration: none; }
+  .byline { margin: 0 0 32px; color: var(--text-faint); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+  .lede { font-size: 1.0625rem; }
+  .tbl-scroll { overflow-x: auto; margin: 20px 0; }
+  table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.875rem; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  th { color: var(--text-muted); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+  td.v { white-space: nowrap; font-weight: 600; }
+  figure { margin: 24px 0; }
+  figcaption { margin-top: 8px; color: var(--text-faint); font-size: 0.8125rem; }
+  code { font-family: ui-monospace, "SF Mono", monospace; font-size: 0.9em; }
+  .tilbot {
+    display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start;
+    margin: 24px 0; padding: 14px 16px; border-radius: 8px;
+    background: var(--box); font-size: 0.9375rem;
+  }
+  .tilbot .tilbot-mark { grid-column: 1; grid-row: 1; width: 28px; height: 28px; margin-top: 2px; color: #1C1D1F; }
+  .tilbot p { grid-column: 2; margin: 0; }
+  @media (prefers-color-scheme: dark) {
+    .tilbot .tilbot-mark { color: #F2F2F0; }
+  }
+  figure.chart svg { display: block; width: 100%; min-width: 560px; height: auto; }
+  figure.chart text { font-size: 13px; fill: var(--text-muted); font-family: inherit; }
+  figure.chart .k { fill: var(--text); font-weight: 600; }
+  figure.chart .g { stroke: var(--rule); }
+  figure.chart .all { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+  figure.chart .hot { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+  figure.chart .ev { stroke: var(--text-faint); stroke-dasharray: 3 3; }
+  figure.chart .hit { fill: transparent; }
+  figure.chart .hit:hover { fill: var(--text-faint); fill-opacity: 0.15; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  ol.refs { margin: 0 0 20px; padding-left: 1.8em; color: var(--text-muted); font-size: 0.875rem; }
+  ol.refs li { margin-bottom: 6px; }
+  footer {
+    margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule);
+    font-size: 0.8125rem; color: var(--text-faint);
+  }
+</style>
+<!-- PAGEOG:START -->
+<link rel="canonical" href="https://til.kil9.dev/2026/everyone-building-no-one-using/">
+<meta property="og:image" content="https://til.kil9.dev/og/default.jpg?v=6b2208dca478">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TIL봇 마크와 today i learned, til.kil9.dev">
+<!-- PAGEOG:END -->
+<!-- PAGENAV-CSS:START -->
+<style>
+  /* 하단 글 이동(TASK-98). backlog/assets/relink-pages.py 가 생성한다 — 손으로 고치지 말 것. */
+  .pagenav {
+    --pn-rule: var(--rule, #E3E7EB); --pn-faint: var(--text-faint, #6E7A86);
+    --pn-accent: var(--accent, #1A5FC8); --pn-text: var(--text, #1B2027);
+    margin: 56px 0 0; padding-top: 20px; border-top: 1px solid var(--pn-rule);
+    display: grid; gap: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .pagenav {
+      --pn-rule: var(--rule, #2A3037); --pn-faint: var(--text-faint, #7E8994);
+      --pn-accent: var(--accent, #82B1F0); --pn-text: var(--text, #E7EAEE);
+    }
+  }
+  .pagenav a { color: var(--pn-text); text-decoration: none; font-size: 0.9375rem; }
+  .pagenav a:hover, .pagenav a:focus-visible {
+    color: var(--pn-accent); text-decoration: underline; text-underline-offset: 3px;
+  }
+  .pagenav .pn-label {
+    display: inline-block; min-width: 3em; margin-right: 6px;
+    color: var(--pn-faint); font-size: 0.75rem; letter-spacing: 0.06em;
+  }
+  .pagenav .pn-topic { margin: 6px 0 0; font-size: 0.8125rem; }
+  .pagenav .pn-topic a { color: var(--pn-faint); font-size: inherit; }
+  /* 좁은 화면 가로 넘침 방지(TASK-153). 가운뎃점으로만 이은 나열·긴 경로·긴 식별자 code 는
+     끊을 곳이 없어 390px 에서 페이지를 가로로 밀어냈다. anywhere 는 grid·flex 항목의
+     최소 폭까지 줄여 주지만 표 칸에 주면 열이 글자 단위로 쪼그라드니, 표 안은 break-word 로
+     두고 표 자체의 넘침은 .table-wrap 같은 스크롤 상자에 맡긴다. */
+  main { overflow-wrap: anywhere; }
+  main table { overflow-wrap: break-word; }
+  .tbl-scroll { overflow-x: auto; }
+</style>
+<!-- PAGENAV-CSS:END -->
+<!-- PAGEVT:START -->
+<style>
+  /* 페이지 전환(TASK-152). backlog/assets/relink-pages.py 가 생성한다 — 손으로 고치지 말 것. */
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  ::view-transition-group(*) {
+    animation-duration: 280ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+</style>
+<script>
+  (function () {
+    function isHome(u) {
+      try { var p = new URL(u, location.href).pathname; return p === "/" || p === "/index.html"; }
+      catch (e) { return false; }
+    }
+    addEventListener("pagereveal", function (e) {
+      var h1 = document.querySelector("h1");
+      if (h1) h1.style.viewTransitionName = "";
+      var from = window.navigation && navigation.activation && navigation.activation.from;
+      if (!e.viewTransition || !h1 || !from || !isHome(from.url)) return;
+      h1.style.viewTransitionName = "page-title";
+      e.viewTransition.finished.finally(function () { h1.style.viewTransitionName = ""; });
+    });
+    addEventListener("pageswap", function (e) {
+      var h1 = document.querySelector("h1");
+      if (!e.viewTransition || !h1 || !e.activation || !e.activation.entry) return;
+      if (!isHome(e.activation.entry.url)) return;
+      var r = h1.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) h1.style.viewTransitionName = "page-title";
+    });
+  })();
+</script>
+<!-- PAGEVT:END -->
+<!-- PAGETOC-CSS:START -->
+<style>
+  /* 절 앵커·목차(TASK-108). backlog/assets/relink-pages.py 가 생성한다 — 손으로 고치지 말 것. */
+  h2 { text-wrap: balance; }
+  h2[id] { scroll-margin-block-start: 1rem; }
+  .h-anchor {
+    margin-left: 0.35em; font-weight: 400; text-decoration: none;
+    color: var(--text-faint, #6E7A86); opacity: 0; transition: opacity 0.12s;
+  }
+  h2:hover > .h-anchor, .h-anchor:focus-visible { opacity: 1; }
+  /* 터치 기기는 hover 가 없어 영영 안 보인다 — 옅게라도 늘 띄운다. */
+  @media (hover: none) { .h-anchor { opacity: 0.4; } }
+  .pagetoc {
+    --tc-rule: var(--rule, #E3E7EB); --tc-faint: var(--text-faint, #6E7A86);
+    --tc-accent: var(--accent, #1A5FC8); --tc-text: var(--text, #1B2027);
+    --tc-muted: var(--text-muted, #4E5A66);
+    margin: 28px 0 36px; padding: 14px 0; border-top: 1px solid var(--tc-rule);
+    border-bottom: 1px solid var(--tc-rule);
+  }
+  @media (prefers-color-scheme: dark) {
+    .pagetoc {
+      --tc-rule: var(--rule, #2A3037); --tc-faint: var(--text-faint, #7E8994);
+      --tc-accent: var(--accent, #82B1F0); --tc-text: var(--text, #E7EAEE);
+      --tc-muted: var(--text-muted, #A9B3BD);
+    }
+  }
+  .pagetoc-label {
+    margin: 0 0 8px; color: var(--tc-faint);
+    font-size: 0.75rem; letter-spacing: 0.06em;
+  }
+  .pagetoc ol {
+    margin: 0; padding: 0; list-style: none;
+    display: grid; gap: 4px;
+  }
+  .pagetoc a { color: var(--tc-text); text-decoration: none; font-size: 0.875rem; }
+  .pagetoc a:hover, .pagetoc a:focus-visible {
+    color: var(--tc-accent); text-decoration: underline; text-underline-offset: 3px;
+  }
+  /* 넓은 화면에서는 목차를 본문 왼쪽 여백에 sticky 레일로 띄운다(TASK-115). 그 아래
+     폭에서는 위의 인라인 블록 그대로라 목차가 사라지는 구간이 없다.
+     1200px 근거: 본문 720px 양옆에 240px 씩 남는 지점이고, 레일 192 + 간격 32 = 224 가
+     거기 들어간다. 더 낮추면 레일이 본문에 닿고, 더 올리면 흔한 노트북 폭에서 안 보인다.
+     `main >` 로 한정하는 이유는 <main> 이 없는 자체 스타일 페이지 때문이다 — 그런 곳에서
+     absolute 를 걸면 기준이 body 로 올라가 레일이 엉뚱한 자리에 뜬다. */
+  @media (min-width: 1200px) {
+    main { position: relative; }
+    main > .pagetoc {
+      position: absolute; top: 0; bottom: 0; right: 100%;
+      width: 192px; margin: 0 32px 0 0; padding: 0;
+      border-top: 0; border-bottom: 0;
+    }
+    /* absolute 박스를 main 높이만큼 늘려 두고 그 안을 sticky 로 붙인다. position: fixed 로
+       하면 본문이 끝난 뒤 footer·하단 내비 구간까지 레일이 따라온다. */
+    main > .pagetoc .pagetoc-inner { position: sticky; top: 48px; }
+    main > .pagetoc .pagetoc-label { display: none; }
+    main > .pagetoc ol { gap: 7px; }
+    main > .pagetoc a {
+      /* faint 는 13px 에서 라이트 대비가 4.38:1 로 AA(4.5:1)에 못 미친다. 조용한 톤은
+         유지하되 한 단계 진한 muted(7.05:1)를 쓴다. */
+      display: block; color: var(--tc-muted);
+      font-size: 0.8125rem; line-height: 1.45;
+    }
+    main > .pagetoc a.current { color: var(--tc-accent); }
+    main > .pagetoc a:hover, main > .pagetoc a:focus-visible {
+      color: var(--tc-accent); text-decoration: none;
+    }
+  }
+</style>
+<!-- PAGETOC-CSS:END -->
+</head>
+<body>
+<main>
+  <p class="home-top" style="margin:0 0 28px;font-size:0.8125rem"><a href="../../">← today i learned</a></p>
+  <h1>다들 만들기만 하고 아무도 안 쓴다는 HN 글, Show HN을 세어 보니 글은 3.3배로 늘고 호응받은 글은 1.2배에 그쳤다</h1>
+  <p class="byline">2026-12-27</p>
+
+  <p class="lede">12월 26일 Hacker News에 “Everyone is building something and no one is using anything”이라는 글이 올라왔다. 괜찮은 프로젝트가 날마다 수천 개씩 나오지만 아무도 설치하지 않는다는 하소연이다. 써 줄 만한 사람도 모두 자기 것을 만드느라 바쁘다고 한다. 하루 만에 1,688점과 댓글 1,200여 개가 달렸다.<sup><a href="#ref-1" aria-label="출처 1">1</a></sup></p>
+
+  <p>이 말이 맞는지 숫자로 확인해 봤다. HN에 자기가 만든 것을 소개하는 Show HN 글은 3년 사이 3.3배로 늘었는데, 20점 이상 받은 글은 1.2배에 그쳤다. App Store에서도 새 앱은 두 배로 늘었지만 다운로드는 2% 늘었다. 아무도 안 쓴다는 말은 과장이다. 관심은 거의 늘지 않았는데 그것을 나눠 가질 프로젝트만 크게 늘었다고 보는 편이 맞다. 애초에 혼자 쓰려고 만들었으니 문제가 아니라는 댓글도 많았다.</p>
+
+  <div class="tilbot"><svg class="tilbot-mark" viewBox="0 0 100 100" role="img" aria-label="TIL봇"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg><p>이 글에도 댓글이 1,200개 넘게 달렸다. 읽을 사람은 있다. 설치할 사람이 없을 뿐이다.</p></div>
+
+  <!-- PAGETOC:START -->
+<nav class="pagetoc" aria-label="목차">
+  <div class="pagetoc-inner">
+  <p class="pagetoc-label">목차</p>
+  <ol>
+    <li><a href="#글쓴이가-말한-것은-날림-프로젝트가-아니다">글쓴이가 말한 것은 날림 프로젝트가 아니다</a></li>
+    <li><a href="#show-hn은-늘었지만-호응받는-글은-그대로다">Show HN은 늘었지만 호응받는 글은 그대로다</a></li>
+    <li><a href="#app-store도-비슷하다">App Store도 비슷하다</a></li>
+    <li><a href="#댓글의-반응은-네-갈래였다">댓글의 반응은 네 갈래였다</a></li>
+    <li><a href="#그래서-만들기-전에-정할-것">그래서 만들기 전에 정할 것</a></li>
+    <li><a href="#출처">출처</a></li>
+  </ol>
+  </div>
+</nav>
+<script>
+(function () {
+  function init() {
+    var toc = document.querySelector('main > .pagetoc');
+    if (!toc || !window.IntersectionObserver) return;
+    var links = toc.querySelectorAll('a[href^="#"]');
+    var pairs = [], i, h;
+    for (i = 0; i < links.length; i++) {
+      h = document.getElementById(decodeURIComponent(links[i].getAttribute('href').slice(1)));
+      if (h) pairs.push([h, links[i]]);
+    }
+    if (!pairs.length) return;
+    var cur = null;
+    function update() {
+      var best = pairs[0][1];
+      for (var j = 0; j < pairs.length; j++) {
+        if (pairs[j][0].getBoundingClientRect().top <= 80) best = pairs[j][1];
+        else break;
+      }
+      if (best === cur) return;
+      if (cur) cur.classList.remove('current');
+      cur = best;
+      cur.classList.add('current');
+    }
+    var io = new IntersectionObserver(update);
+    for (i = 0; i < pairs.length; i++) io.observe(pairs[i][0]);
+    update();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<!-- PAGETOC:END -->
+  <h2 id="글쓴이가-말한-것은-날림-프로젝트가-아니다" data-anchor="auto">글쓴이가 말한 것은 날림 프로젝트가 아니다<a class="h-anchor" href="#글쓴이가-말한-것은-날림-프로젝트가-아니다" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <p>글쓴이 thelamer는 대충 찍어 낸 결과물(slop)은 빼고 말한다고 선을 그었다. 댓글에서 든 예는 몇 달을 들여 회사 제품 하나를 통째로 대체할 만큼 만든 프로젝트다. 직장을 잃은 사람이 예전에 일로 만들던 것을 Rust로 새로 짜서 올려도 홍보가 없으면 별 0개짜리 GitHub 저장소로 남는다고 했다.<sup><a href="#ref-2" aria-label="출처 2">2</a></sup></p>
+  <p>그가 내놓은 해법은 방향을 정해 줄 주체다. 할 일은 큰 조직이 정의하고, 사람들은 그 목록에서 자기 토큰을 쓸 곳을 고르자는 제안이다.</p>
+
+  <h2 id="show-hn은-늘었지만-호응받는-글은-그대로다" data-anchor="auto">Show HN은 늘었지만 호응받는 글은 그대로다<a class="h-anchor" href="#show-hn은-늘었지만-호응받는-글은-그대로다" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <p>2023년 1월부터 2026년 11월까지 Show HN 글을 달마다 세어 봤다. HN에서 어느 정도 눈에 띄었다고 볼 기준은 임의로 20점으로 잡았다.</p>
+  <figure class="chart"><div class="tbl-scroll"><svg viewBox="0 0 640 320" role="img" aria-label="2023년 1월부터 2026년 11월까지 월별 Show HN 글 수. 전체는 994건에서 2026년 2월 6,217건까지 올랐다가 5월 2,640건으로 줄고 11월 4,456건으로 다시 늘었다. 20점 이상 받은 글은 내내 122건에서 266건 사이다."><line class="g" x1="44" x2="628" y1="286.0" y2="286.0"/><text x="38" y="290.0" text-anchor="end">0</text><line class="g" x1="44" x2="628" y1="214.0" y2="214.0"/><text x="38" y="218.0" text-anchor="end">2,000</text><line class="g" x1="44" x2="628" y1="142.0" y2="142.0"/><text x="38" y="146.0" text-anchor="end">4,000</text><line class="g" x1="44" x2="628" y1="70.0" y2="70.0"/><text x="38" y="74.0" text-anchor="end">6,000</text><text x="44.0" y="308">2023년</text><text x="196.3" y="308">2024년</text><text x="348.7" y="308">2025년</text><text x="501.0" y="308">2026년</text><line class="ev" x1="526.4" x2="526.4" y1="22" y2="286.0"/><text x="518.4" y="26" text-anchor="end">2026년 3월 신규 계정 제한</text><polyline class="all" points="44.0,250.2 56.7,249.4 69.4,236.7 82.1,242.0 94.8,240.9 107.5,244.8 120.2,244.7 132.9,245.4 145.6,245.1 158.3,239.4 171.0,239.2 183.7,247.6 196.3,238.7 209.0,242.9 221.7,242.0 234.4,234.0 247.1,228.3 259.8,234.8 272.5,228.9 285.2,228.8 297.9,230.9 310.6,229.8 323.3,231.1 336.0,227.8 348.7,223.9 361.4,223.9 374.1,208.5 386.8,205.5 399.5,202.3 412.2,203.7 424.9,193.7 437.6,195.4 450.3,206.5 463.0,199.8 475.7,191.9 488.3,159.3 501.0,114.8 513.7,62.2 526.4,90.3 539.1,162.5 551.8,191.0 564.5,161.0 577.2,135.0 589.9,152.3 602.6,151.5 615.3,132.6 628.0,125.6"/><polyline class="hot" points="44.0,281.1 56.7,280.8 69.4,280.2 82.1,280.8 94.8,281.6 107.5,280.9 120.2,281.2 132.9,281.0 145.6,280.5 158.3,280.6 171.0,280.9 183.7,280.9 196.3,280.5 209.0,280.7 221.7,279.6 234.4,279.9 247.1,280.2 259.8,280.5 272.5,279.6 285.2,279.8 297.9,280.0 310.6,279.8 323.3,280.8 336.0,280.5 348.7,280.5 361.4,280.0 374.1,279.8 386.8,278.8 399.5,277.5 412.2,279.6 424.9,279.7 437.6,280.3 450.3,281.0 463.0,280.2 475.7,280.9 488.3,279.3 501.0,276.4 513.7,277.6 526.4,278.3 539.1,278.8 551.8,280.1 564.5,279.2 577.2,277.3 589.9,279.1 602.6,279.7 615.3,279.4 628.0,279.2"/><text class="k" x="323.3" y="188.8" text-anchor="middle">Show HN 전체</text><text class="k" x="323.3" y="270.9" text-anchor="middle">20점 이상</text><rect class="hit" x="44.0" y="34" width="6.3" height="252"><title>2023-01: 전체 994건, 20점 이상 137건</title></rect><rect class="hit" x="50.3" y="34" width="12.7" height="252"><title>2023-02: 전체 1,018건, 20점 이상 144건</title></rect><rect class="hit" x="63.0" y="34" width="12.7" height="252"><title>2023-03: 전체 1,370건, 20점 이상 160건</title></rect><rect class="hit" x="75.7" y="34" width="12.7" height="252"><title>2023-04: 전체 1,223건, 20점 이상 144건</title></rect><rect class="hit" x="88.4" y="34" width="12.7" height="252"><title>2023-05: 전체 1,254건, 20점 이상 122건</title></rect><rect class="hit" x="101.1" y="34" width="12.7" height="252"><title>2023-06: 전체 1,145건, 20점 이상 142건</title></rect><rect class="hit" x="113.8" y="34" width="12.7" height="252"><title>2023-07: 전체 1,147건, 20점 이상 132건</title></rect><rect class="hit" x="126.5" y="34" width="12.7" height="252"><title>2023-08: 전체 1,128건, 20점 이상 139건</title></rect><rect class="hit" x="139.2" y="34" width="12.7" height="252"><title>2023-09: 전체 1,136건, 20점 이상 154건</title></rect><rect class="hit" x="151.9" y="34" width="12.7" height="252"><title>2023-10: 전체 1,295건, 20점 이상 149건</title></rect><rect class="hit" x="164.6" y="34" width="12.7" height="252"><title>2023-11: 전체 1,300건, 20점 이상 141건</title></rect><rect class="hit" x="177.3" y="34" width="12.7" height="252"><title>2023-12: 전체 1,067건, 20점 이상 143건</title></rect><rect class="hit" x="190.0" y="34" width="12.7" height="252"><title>2024-01: 전체 1,313건, 20점 이상 153건</title></rect><rect class="hit" x="202.7" y="34" width="12.7" height="252"><title>2024-02: 전체 1,197건, 20점 이상 148건</title></rect><rect class="hit" x="215.4" y="34" width="12.7" height="252"><title>2024-03: 전체 1,223건, 20점 이상 178건</title></rect><rect class="hit" x="228.1" y="34" width="12.7" height="252"><title>2024-04: 전체 1,445건, 20점 이상 169건</title></rect><rect class="hit" x="240.8" y="34" width="12.7" height="252"><title>2024-05: 전체 1,604건, 20점 이상 162건</title></rect><rect class="hit" x="253.5" y="34" width="12.7" height="252"><title>2024-06: 전체 1,423건, 20점 이상 152건</title></rect><rect class="hit" x="266.2" y="34" width="12.7" height="252"><title>2024-07: 전체 1,585건, 20점 이상 177건</title></rect><rect class="hit" x="278.9" y="34" width="12.7" height="252"><title>2024-08: 전체 1,590건, 20점 이상 171건</title></rect><rect class="hit" x="291.6" y="34" width="12.7" height="252"><title>2024-09: 전체 1,531건, 20점 이상 167건</title></rect><rect class="hit" x="304.3" y="34" width="12.7" height="252"><title>2024-10: 전체 1,562건, 20점 이상 172건</title></rect><rect class="hit" x="317.0" y="34" width="12.7" height="252"><title>2024-11: 전체 1,524건, 20점 이상 145건</title></rect><rect class="hit" x="329.7" y="34" width="12.7" height="252"><title>2024-12: 전체 1,617건, 20점 이상 153건</title></rect><rect class="hit" x="342.3" y="34" width="12.7" height="252"><title>2025-01: 전체 1,724건, 20점 이상 152건</title></rect><rect class="hit" x="355.0" y="34" width="12.7" height="252"><title>2025-02: 전체 1,724건, 20점 이상 168건</title></rect><rect class="hit" x="367.7" y="34" width="12.7" height="252"><title>2025-03: 전체 2,152건, 20점 이상 172건</title></rect><rect class="hit" x="380.4" y="34" width="12.7" height="252"><title>2025-04: 전체 2,235건, 20점 이상 200건</title></rect><rect class="hit" x="393.1" y="34" width="12.7" height="252"><title>2025-05: 전체 2,325건, 20점 이상 237건</title></rect><rect class="hit" x="405.8" y="34" width="12.7" height="252"><title>2025-06: 전체 2,287건, 20점 이상 178건</title></rect><rect class="hit" x="418.5" y="34" width="12.7" height="252"><title>2025-07: 전체 2,565건, 20점 이상 176건</title></rect><rect class="hit" x="431.2" y="34" width="12.7" height="252"><title>2025-08: 전체 2,518건, 20점 이상 157건</title></rect><rect class="hit" x="443.9" y="34" width="12.7" height="252"><title>2025-09: 전체 2,207건, 20점 이상 138건</title></rect><rect class="hit" x="456.6" y="34" width="12.7" height="252"><title>2025-10: 전체 2,394건, 20점 이상 161건</title></rect><rect class="hit" x="469.3" y="34" width="12.7" height="252"><title>2025-11: 전체 2,614건, 20점 이상 143건</title></rect><rect class="hit" x="482.0" y="34" width="12.7" height="252"><title>2025-12: 전체 3,520건, 20점 이상 187건</title></rect><rect class="hit" x="494.7" y="34" width="12.7" height="252"><title>2026-01: 전체 4,755건, 20점 이상 266건</title></rect><rect class="hit" x="507.4" y="34" width="12.7" height="252"><title>2026-02: 전체 6,217건, 20점 이상 234건</title></rect><rect class="hit" x="520.1" y="34" width="12.7" height="252"><title>2026-03: 전체 5,435건, 20점 이상 214건</title></rect><rect class="hit" x="532.8" y="34" width="12.7" height="252"><title>2026-04: 전체 3,431건, 20점 이상 199건</title></rect><rect class="hit" x="545.5" y="34" width="12.7" height="252"><title>2026-05: 전체 2,640건, 20점 이상 164건</title></rect><rect class="hit" x="558.2" y="34" width="12.7" height="252"><title>2026-06: 전체 3,473건, 20점 이상 189건</title></rect><rect class="hit" x="570.9" y="34" width="12.7" height="252"><title>2026-07: 전체 4,195건, 20점 이상 243건</title></rect><rect class="hit" x="583.6" y="34" width="12.7" height="252"><title>2026-08: 전체 3,713건, 20점 이상 193건</title></rect><rect class="hit" x="596.3" y="34" width="12.7" height="252"><title>2026-09: 전체 3,735건, 20점 이상 174건</title></rect><rect class="hit" x="609.0" y="34" width="12.7" height="252"><title>2026-10: 전체 4,261건, 20점 이상 183건</title></rect><rect class="hit" x="621.7" y="34" width="6.3" height="252"><title>2026-11: 전체 4,456건, 20점 이상 188건</title></rect></svg></div>
+  <figcaption>월별 Show HN 글 수. 두 선은 같은 눈금을 쓴다. HN Algolia API로 2026-12-27에 집계했다.</figcaption></figure>
+  <p>전체 글 수가 여섯 배 넘게 오르내리는 동안 20점 이상 받은 글은 한 달에 122건에서 266건 사이를 벗어나지 않았다. 계절 차이를 줄이려고 해마다 9~11월만 모으면 아래와 같다.</p>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>9~11월</th><th class="n">Show HN</th><th class="n">20점 이상</th><th class="n">20점 이상 비율</th><th class="n">1점 이하 비율</th><th class="n">댓글 0개 비율</th></tr></thead>
+    <tbody><tr><td>2023년</td><td class="n">3,731</td><td class="n">444</td><td class="n">11.9%</td><td class="n">28.1%</td><td class="n">52.3%</td></tr><tr><td>2024년</td><td class="n">4,617</td><td class="n">484</td><td class="n">10.5%</td><td class="n">31.4%</td><td class="n">55.6%</td></tr><tr><td>2025년</td><td class="n">7,215</td><td class="n">442</td><td class="n">6.1%</td><td class="n">37.3%</td><td class="n">63.4%</td></tr><tr><td>2026년</td><td class="n">12,452</td><td class="n">545</td><td class="n">4.4%</td><td class="n">40.8%</td><td class="n">66.7%</td></tr></tbody>
+  </table></div>
+  <p>HN에서는 글을 올리면 1점으로 시작한다. 올가을 Show HN 글은 열에 넷이 아무에게도 추천을 받지 못했고 셋 중 둘은 댓글이 없었다. 올린 사람이 “아무도 안 본다”고 느낄 만하다.</p>
+  <p>2026년 봄에 글이 줄어든 데는 운영진의 개입이 있었다. HN은 Show HN이 밀려들자 활동 이력이 적은 계정의 Show HN 등록을 임시로 제한했고, 운영자 dang은 4월에 그래프가 꺾인 원인으로 이 조치를 들었다. 10월에도 글이 계속 밀려든다고 적었다.<sup><a href="#ref-3" aria-label="출처 3">3</a></sup> 5월에 2,640건까지 줄었던 글은 11월에 4,456건으로 다시 늘었다.</p>
+  <p>다만 추천 수는 사용량이 아니다. 추천만 누르고 설치하지 않은 사람도, 추천 없이 쓰는 사람도 이 표에는 나오지 않는다.</p>
+
+  <h2 id="app-store도-비슷하다" data-anchor="auto">App Store도 비슷하다<a class="h-anchor" href="#app-store도-비슷하다" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <p>뉴욕타임스가 7월에 보도한 Sensor Tower 추정치에서도 만드는 쪽과 받는 쪽의 증가 속도가 크게 달랐다.<sup><a href="#ref-4" aria-label="출처 4">4</a></sup></p>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>기간</th><th>새 앱</th><th>전체 다운로드</th></tr></thead>
+    <tbody><tr><td>2025년</td><td>약 60만 개 (30% 증가)</td><td>354억 건 (3% 증가)</td></tr>
+    <tr><td>2026년 상반기</td><td>약 56만 개 (두 배)</td><td>176억 건 (2% 증가)</td></tr></tbody>
+  </table></div>
+  <p>다운로드에는 기존 앱도 들어 있어서 새 앱 하나가 몇 번 내려받아졌는지는 알 수 없다. 새 앱 가운데 AI로 만든 것이 몇 개인지도 나오지 않는다. 앱이 넘친 것은 이번이 처음도 아니다. 연간 새 앱은 2016년에 약 89만 개로 가장 많았고 2022년에 약 42만 개까지 줄었다가 다시 늘었다.</p>
+
+  <h2 id="댓글의-반응은-네-갈래였다" data-anchor="auto">댓글의 반응은 네 갈래였다<a class="h-anchor" href="#댓글의-반응은-네-갈래였다" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <h3>혼자 쓰려고 만들었으니 괜찮다</h3>
+  <p>자기나 가족만 쓰는 소프트웨어를 만드는 사람들이다. 한 사람은 <a href="https://news.ycombinator.com/item?id=51062959">메모 앱과 유료 할 일 앱에서 쓰는 기능이 10%뿐이라</a> 둘을 합친 앱을 직접 만들어 몇 달째 날마다 쓴다. 13년 넘게 난초를 죽이던 사람은 <a href="https://news.ycombinator.com/item?id=51063762">난초 일지 앱을 만들어 쓴 뒤</a> 처음으로 새 꽃대를 봤다. 이런 소프트웨어는 사용자가 한 명이어도 제 몫을 한다.</p>
+  <h3>좋은 것이 있어도 찾을 수 없다</h3>
+  <p><a href="https://news.ycombinator.com/item?id=51064280">JimboOmega</a>는 댓글에서 신호가 사라졌다고 설명한다. 경험 많은 개발자가 몇 달 들인 것과 누가 한 번에 뽑아낸 것을 소개 글로는 구별할 수 없다. 둘 다 Claude가 썼기 때문이다. 소개할 공간은 글로 넘치고 관리자들은 선별을 포기하니, 사람들은 결함이 많아도 믿어 온 옛 앱을 계속 쓴다고 했다.</p>
+  <h3>팔아 보니 안 팔린다</h3>
+  <p><a href="https://news.ycombinator.com/item?id=51065024">경력 20년의 개발자</a>는 1년에 제품을 수십 개 만들지만 그중 하나에 고객이 네 명 있는데 세 명은 무료 체험 중이라고 했다. 일자리 1,000곳가량에 지원해 면접은 두 번쯤 봤다고 한다. <a href="https://news.ycombinator.com/item?id=51065199">다른 댓글</a>은 LLM이 처음부터 코드를 전부 쓴 제품 가운데 월간 사용자 100만 명을 넘긴 것이 있는지 물었다. AI 도구는 빼고 되도록 게임도 빼 달라는 조건이었다. 답글에서 조건에 맞는다고 확인된 사례는 찾지 못했다.</p>
+  <h3>오히려 더 많이 산다</h3>
+  <p><a href="https://news.ycombinator.com/item?id=51067322">crazygringo</a>는 최근 6개월 동안 산 작은 유틸리티가 그전까지 산 것을 다 합친 것보다 많을 거라고 했다. 필요한 Mac 앱을 찾아보면 두 달 안에 나온 5~25달러짜리가 있더라는 것이다. 오래된 AirPlay 스피커를 고칠 방법을 Claude에게 찾게 했더니 누군가 2주 전에 만든 대체 펌웨어를 찾아 주기도 했다.</p>
+  <p>댓글은 저마다 적은 경험담이라 비율로 읽을 수는 없다. 그래도 마지막 사례에는 눈여겨볼 점이 있다. 이 사람은 새 프로젝트 목록을 구경하지 않았다. 당장 해결할 문제가 있어서 검색했다.</p>
+
+  <div class="tilbot"><svg class="tilbot-mark" viewBox="0 0 100 100" role="img" aria-label="TIL봇"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg><p>줄자는 신제품 소식을 보고 사지 않는다. 잴 것이 생겼을 때 산다.</p></div>
+
+  <h2 id="그래서-만들기-전에-정할-것" data-anchor="auto">그래서 만들기 전에 정할 것<a class="h-anchor" href="#그래서-만들기-전에-정할-것" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <p>아래는 수치와 댓글을 읽고 내린 판단이다.</p>
+  <ul class="plain">
+    <li>혼자 쓸 것인지 남이 쓸 것인지 먼저 정한다. 혼자 쓸 것이라면 추천 수와 별 개수는 볼 필요가 없고, 한 달 뒤에도 내가 쓰고 있는지만 보면 된다.</li>
+    <li>만들기 전에 이미 있는지 찾는다. <a href="https://news.ycombinator.com/item?id=51063750">davidfstr</a>는 먼저 찾아서 조금 고쳐 쓰고, 이미 만들었더라도 나중에 다시 찾아보고, 관리가 끊긴 프로젝트라면 관리자로 나서라고 권한다. 그도 이렇게 해서 한 프로젝트의 관리자가 됐다.</li>
+    <li>남이 쓰기를 바란다면 공개 게시판에 올리는 것을 홍보의 전부로 삼지 않는다. 올가을 Show HN에서 20점 이상 받은 글은 스물셋 중 하나꼴이다. 그 문제를 겪는 사람이 검색할 말로 설명을 쓰는 편이 낫다.</li>
+    <li>오래 관리할 생각이라면 그 증거를 보인다. 댓글에는 <a href="https://news.ycombinator.com/item?id=51063007">일곱 달 전에 버려진 취미 프로젝트를 왜 쓰겠느냐</a>는 말도 있었다. 코드를 짜는 비용은 줄었지만 믿고 쓰게 만드는 비용은 그대로다.</li>
+  </ul>
+
+  <div class="tilbot"><svg class="tilbot-mark" viewBox="0 0 100 100" role="img" aria-label="TIL봇"><path fill="currentColor" fill-rule="evenodd" d="M50.00,4.00 L89.84,27.00 L89.84,73.00 L50.00,96.00 L10.16,73.00 L10.16,27.00Z M50.00,8.62 L85.84,29.31 L85.84,70.69 L50.00,91.38 L14.16,70.69 L14.16,29.31Z"/><path fill="#356857" d="M50.00,50.00 L17.16,31.04 L50.00,12.08 L82.84,31.04Z"/><path fill="#2E5A4C" d="M50.00,50.00 L50.00,87.92 L17.16,68.96 L17.16,31.04Z"/><path fill="#274D41" d="M50.00,50.00 L82.84,31.04 L82.84,68.96 L50.00,87.92Z"/></svg><p>만드는 데는 주말이면 된다. 남이 계속 쓰게 하려면 그다음 주말들이 필요하다.</p></div>
+
+  <h2 id="출처" data-anchor="auto">출처<a class="h-anchor" href="#출처" aria-label="이 절 링크" title="이 절 링크">#</a></h2>
+  <ol class="refs">
+    <li id="ref-1">Hacker News, <a href="https://news.ycombinator.com/item?id=51061881">Tell HN: Everyone is building something and no one is using anything</a> (2026-12-26, 점수와 댓글 수는 12-27 조회)</li>
+    <li id="ref-2">thelamer, <a href="https://news.ycombinator.com/item?id=51062356">같은 글의 댓글</a></li>
+    <li id="ref-3">Hacker News, <a href="https://news.ycombinator.com/showlim">Update re Show HNs</a>, dang의 <a href="https://news.ycombinator.com/item?id=47866332">4월 22일 댓글</a>과 <a href="https://news.ycombinator.com/item?id=49938039">10월 2일 댓글</a></li>
+    <li id="ref-4">The Star(뉴욕타임스 기사 전재), <a href="https://www.thestar.com.my/tech/tech-news/2026/07/21/vibecoded-apps-are-flooding-the-app-store-is-that-good-for-apple">Vibecoded apps are flooding the App Store. Is that good for Apple?</a> (2026-07-21)</li>
+    <li id="ref-5">Show HN 집계: <a href="https://hn.algolia.com/api">HN Algolia Search API</a>에서 <code>show_hn</code> 태그를 월별(UTC)로 조회. 검색 색인에 남아 있는 글만 세므로 삭제된 글은 빠질 수 있고, 점수는 조회 시점 값이다.</li>
+  </ol>
+
+  <!-- PAGENAV:START -->
+<nav class="pagenav" aria-label="글 이동">
+  <a href="../npm-install-everything/"><span class="pn-label">이전</span>npm의 모든 패키지에 의존하는 장난 패키지를 올렸더니, 아무도 자기 패키지를 지울 수 없게 됐다</a>
+  <p class="pn-topic"><a href="../../?topic=reading">읽을거리 글 더 보기 →</a></p>
+</nav>
+<!-- PAGENAV:END -->
+  <footer><p><a href="../../">← today i learned</a></p></footer>
+</main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "56f2ecb667db487b82dc24020c16d8a2"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
