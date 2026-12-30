@@ -86,6 +86,15 @@
     color: var(--text-faint); font-size: 0.8125rem; font-weight: 500;
   }
   .link-btn:hover, .link-btn:focus-visible { color: var(--accent); }
+  .image-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 12px; margin-top: 8px; }
+  .image-row .link-btn { min-height: 32px; color: var(--accent); }
+  .image-row .link-btn:hover, .image-row .link-btn:focus-visible { color: var(--accent-strong); }
+  .image-hint { font-size: 0.8125rem; color: var(--text-faint); }
+  .thumbs { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; }
+  .thumbs:empty { display: none; }
+  .thumbs li { width: 88px; text-align: center; }
+  .thumbs img { display: block; width: 88px; height: 88px; object-fit: cover; border: 1px solid var(--rule); border-radius: 8px; background: var(--box); }
+  .thumbs .link-btn { min-height: 32px; padding: 0 12px; }
   button { font: inherit; cursor: pointer; }
   /* 주 행동 버튼. 파란 면 대신 --box 면에 파란 글자로 누를 수 있음을 알린다(One Blue Rule). */
   button[type="submit"] {
@@ -186,6 +195,12 @@
           </div>
         </div>
         <textarea id="source" rows="2" placeholder="조사할 URL 이나 주제를 적어 주세요."></textarea>
+        <div class="image-row">
+          <button type="button" class="link-btn" id="image-pick">이미지 고르기</button>
+          <span class="image-hint">붙여넣어도 됩니다. 조사에만 참고하고 글에는 싣지 않습니다.</span>
+        </div>
+        <input type="file" id="image-file" accept="image/*" multiple hidden>
+        <ul class="thumbs" id="thumbs" aria-label="붙인 이미지"></ul>
       </div>
       <div>
         <label for="note">조사 방향</label>
@@ -354,8 +369,152 @@
   document.getElementById('received-edit').addEventListener('click', function () { openSource(false); });
   document.getElementById('received-clear').addEventListener('click', function () { openSource(true); });
 
+  // ---- 이미지 ----
+  // 제출용 토큰은 Issues 권한뿐이라, 줄인 이미지를 base64 조각으로 이슈 코멘트에 나눠 싣는다.
+  // 코멘트 형식은 til-inbox watcher/fetch-images.py 와 짝이다.
+  var MAX_IMAGES = 4;
+  var MAX_PIXELS = 3200000;
+  var MAX_SIDE = 7900;               // Claude API 는 한 변이 8000px 을 넘는 이미지를 거부한다
+  var MAX_IMAGE_BASE64 = 320000;
+  var CHUNK = 64000;                 // GitHub 코멘트 상한은 65536자
+  var submitBtn = document.getElementById('submit-btn');
+  var fileEl = document.getElementById('image-file');
+  var thumbs = document.getElementById('thumbs');
+  var images = [];                   // data URL
+  var converting = 0;
+  var sending = false;
+
+  function syncButtons() {
+    submitBtn.disabled = sending || converting > 0;
+    document.getElementById('image-pick').disabled = sending;
+    thumbs.querySelectorAll('button').forEach(function (b) { b.disabled = sending; });
+  }
+
+  function renderThumbs() {
+    thumbs.textContent = '';
+    images.forEach(function (dataUrl, i) {
+      var li = document.createElement('li');
+      var img = document.createElement('img');
+      img.src = dataUrl;
+      img.alt = '붙인 이미지 ' + (i + 1);
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'link-btn';
+      del.textContent = '빼기';
+      del.setAttribute('aria-label', '이미지 ' + (i + 1) + ' 빼기');
+      del.addEventListener('click', function () { images.splice(i, 1); renderThumbs(); });
+      li.appendChild(img);
+      li.appendChild(del);
+      thumbs.appendChild(li);
+    });
+    syncButtons();
+  }
+
+  function encode(bitmap, scale, quality) {
+    var canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    var out = canvas.toDataURL('image/webp', quality);
+    // Safari 는 WebP 로 못 굽고 PNG 를 돌려준다.
+    return out.indexOf('data:image/webp') === 0 ? out : canvas.toDataURL('image/jpeg', quality);
+  }
+
+  function shrink(file) {
+    return createImageBitmap(file).then(function (bitmap) {
+      var scale = Math.min(1, Math.sqrt(MAX_PIXELS / (bitmap.width * bitmap.height)),
+        MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+      var out = encode(bitmap, scale, 0.8);
+      if (out.length > MAX_IMAGE_BASE64) out = encode(bitmap, scale, 0.6);
+      while (out.length > MAX_IMAGE_BASE64) { scale *= 0.8; out = encode(bitmap, scale, 0.6); }
+      bitmap.close();
+      return out;
+    });
+  }
+
+  function addImages(files) {
+    if (sending) return;
+    var room = MAX_IMAGES - images.length - converting;
+    var over = files.length > room;
+    files = files.slice(0, Math.max(0, room));
+    converting += files.length;
+    syncButtons();
+    setStatus(submitStatus, over ? '이미지는 ' + MAX_IMAGES + '장까지 붙일 수 있습니다.' : '', over ? 'err' : '');
+    files.forEach(function (file) {
+      shrink(file).then(function (dataUrl) { images.push(dataUrl); }, function () {
+        setStatus(submitStatus, '읽지 못하는 이미지 형식입니다. 스크린샷이나 JPEG, PNG 로 붙여 주세요.', 'err');
+      }).then(function () { converting--; renderThumbs(); });
+    });
+  }
+
+  function imageFiles(list) {
+    return Array.prototype.filter.call(list || [], function (f) { return f.type.indexOf('image/') === 0; });
+  }
+
+  document.getElementById('image-pick').addEventListener('click', function () { fileEl.click(); });
+  fileEl.addEventListener('change', function () {
+    var files = imageFiles(fileEl.files);
+    fileEl.value = '';
+    addImages(files);
+  });
+  document.addEventListener('paste', function (e) {
+    if (submitPanel.classList.contains('hidden') || !e.clipboardData) return;
+    var files = imageFiles(e.clipboardData.files);
+    // 표·문서를 복사하면 글과 그 그림이 함께 온다. 그때는 글을 붙여넣으려는 것이다.
+    if (!files.length || e.clipboardData.getData('text/plain')) return;
+    e.preventDefault();
+    addImages(files);
+  });
+
+  function imageComments(list) {
+    var out = [];
+    list.forEach(function (dataUrl, i) {
+      var data = dataUrl.slice(dataUrl.indexOf(',') + 1);
+      var parts = Math.ceil(data.length / CHUNK);
+      for (var p = 0; p < parts; p++) {
+        out.push('붙인 이미지 ' + (i + 1) + '/' + list.length + ' (조각 ' + (p + 1) + '/' + parts + ')\n' +
+          '<!-- til-image ' + (i + 1) + ' ' + (p + 1) + '/' + parts + '\n' +
+          data.slice(p * CHUNK, (p + 1) * CHUNK) + '\n-->');
+      }
+    });
+    return out;
+  }
+
+  function api(method, path, pat, payload) {
+    return fetch(API + path, { method: method, headers: headers(pat), body: JSON.stringify(payload) }).then(function (res) {
+      if (!res.ok) { var err = new Error('HTTP ' + res.status); err.status = res.status; throw err; }
+      return res.json();
+    });
+  }
+
+  // 이미지가 있으면 다 올린 뒤에 pending 을 붙인다. 먼저 붙이면 워처가 덜 올라간 접수를 집어 간다.
+  function createIssue(pat, title, body, list) {
+    if (!list.length) return api('POST', '/issues', pat, { title: title, body: body, labels: ['pending'] });
+    var comments = imageComments(list);
+    return api('POST', '/issues', pat, { title: title, body: body }).then(function (issue) {
+      var path = '/issues/' + issue.number;
+      return comments.reduce(function (prev, comment, i) {
+        return prev.then(function () {
+          setStatus(submitStatus, '이미지를 올리는 중입니다… (' + (i + 1) + '/' + comments.length + ')', 'busy');
+          return api('POST', path + '/comments', pat, { body: comment });
+        });
+      }, Promise.resolve()).then(function () {
+        return api('POST', path + '/labels', pat, { labels: ['pending'] });
+      }).then(function () { return issue; }, function (err) {
+        // 덜 올라간 이슈는 닫는다. 다시 접수하면 새 이슈로 처음부터 올린다.
+        return api('PATCH', path, pat, { state: 'closed', state_reason: 'not_planned' })
+          .catch(function () {}).then(function () { throw err; });
+      });
+    });
+  }
+
   function resetForm() {
     document.getElementById('submit-form').reset();
+    images = [];
+    renderThumbs();
     hide(received);
     show(sourceEl);
     // 공유 쿼리를 지운다. 남겨 두면 새로고침에 같은 내용이 다시 채워져 중복 접수를 부른다.
@@ -402,38 +561,34 @@
     e.preventDefault();
     var source = sourceEl.value.trim();
     var note = noteEl.value.trim();
-    if (!source && !note) {
-      setStatus(submitStatus, '받은 내용이나 조사 방향 중 하나는 적어 주세요.', 'err');
+    if (sending || converting) return;
+    if (!source && !note && !images.length) {
+      setStatus(submitStatus, '받은 내용이나 조사 방향을 적거나 이미지를 붙여 주세요.', 'err');
       return;
     }
-    var request = source && note ? source + '\n\n' + NOTE_LABEL + '\n' + note : source || note;
+    var request = source && note ? source + '\n\n' + NOTE_LABEL + '\n' + note
+      : source || note || '붙인 이미지에 담긴 내용을 조사해 주세요.';
     var pat = localStorage.getItem(KEY);
     if (!pat) { refresh(); return; }
-    var btn = document.getElementById('submit-btn');
-    btn.disabled = true;
+    sending = true;
+    syncButtons();
     setStatus(submitStatus, '접수하는 중입니다…', 'busy');
     var firstLine = request.split('\n')[0].trim();
     var title = '[submit] ' + (firstLine.length > 60 ? firstLine.slice(0, 60) + '…' : firstLine);
-    var body = 'SOURCE: ' + (shareEntry ? 'share-sheet' : 'admin-page') + '\nREQUEST:\n' + request;
-    fetch(API + '/issues', {
-      method: 'POST',
-      headers: headers(pat),
-      body: JSON.stringify({ title: title, body: body, labels: ['pending'] })
-    }).then(function (res) {
-      if (res.status === 201) {
-        return res.json().then(function (data) {
-          resetForm();
-          setStatus(submitStatus, '접수했습니다 (#' + data.number + '). 처리되는 대로 접수함 이슈에 남기겠습니다.', 'ok');
-        });
+    var body = 'SOURCE: ' + (shareEntry ? 'share-sheet' : 'admin-page') +
+      (images.length ? '\nIMAGES: ' + images.length : '') + '\nREQUEST:\n' + request;
+    createIssue(pat, title, body, images).then(function (issue) {
+      resetForm();
+      setStatus(submitStatus, '접수했습니다 (#' + issue.number + '). 처리되는 대로 접수함 이슈에 남기겠습니다.', 'ok');
+    }).catch(function (err) {
+      if (err.status === 401 || err.status === 403) {
+        setStatus(submitStatus, '토큰이 거부당했습니다 (HTTP ' + err.status + '). 만료됐을 수 있으니 오른쪽 위 설정에서 재설정해 주세요.', 'err');
+      } else if (err.status) {
+        setStatus(submitStatus, '접수에 실패했습니다 (HTTP ' + err.status + '). 잠시 후 다시 시도해 주세요.', 'err');
+      } else {
+        setStatus(submitStatus, '네트워크 오류로 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'err');
       }
-      if (res.status === 401 || res.status === 403) {
-        setStatus(submitStatus, '토큰이 거부당했습니다 (HTTP ' + res.status + '). 만료됐을 수 있으니 아래에서 재설정해 주세요.', 'err');
-        return;
-      }
-      setStatus(submitStatus, '접수에 실패했습니다 (HTTP ' + res.status + '). 잠시 후 다시 시도해 주세요.', 'err');
-    }).catch(function () {
-      setStatus(submitStatus, '네트워크 오류로 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'err');
-    }).finally(function () { btn.disabled = false; });
+    }).then(function () { sending = false; syncButtons(); });
   });
 
   // 공유로 들어오면 받은 내용은 채워져 있으니 조사 방향 칸에서 바로 쓰게 한다.
